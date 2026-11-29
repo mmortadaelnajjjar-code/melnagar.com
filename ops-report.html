@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Towers A–C Operations Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --font-anthropic-sans:"Inter";--font-anthropic-serif:"Source Serif 4";
+  --color-fg:#14171c;--color-fg-muted:#5f6670;--color-bg:#f6f5f1;--color-panel:#ffffff;--color-border-line:#e4e2db;
+  --color-ok:#1d7a46;--color-bad:#c2362b;--color-warn:#b86e00;
+  --cds-gap-xs:6px;--cds-gap-sm:10px;--cds-gap-md:16px;--cds-gap-lg:24px;
+  --cds-pad-xs:6px;--cds-pad-sm:12px;--cds-pad-lg:18px;--cds-radius:10px;
+  --cds-font-size-title:30px;--cds-font-size-heading:16px;--cds-font-size-body:14.5px;--cds-font-size-caption:12.5px;--cds-font-weight-medium:600;
+  --cds-chart-muted:#b9bec6;--cds-chart-axis:#c9ccd1;--cds-chart-grid:#eceae4;--cds-chart-status-critical:#c2362b;
+  --cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.12);--cds-text-secondary:#5f6670;--cds-dur-slow:.3s;
+}
+html,body{margin:0;background:var(--color-bg)}
+body{padding:28px 20px 80px}
+.dash-skeleton{opacity:.35}
+.aw [hidden]{display:none!important}
+.aw .aw-kpi{display:flex;flex-direction:column;gap:4px}
+.pf-back{position:fixed;right:14px;bottom:14px;z-index:99;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#0b1f33;color:#fff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);border:1px solid rgba(201,162,39,.7)}
+.pf-back:hover{background:#13304d}
+.aw-demo{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8a6a10;background:#fbf3dc;border:1px solid #ecd9a0;border-radius:999px;padding:2px 10px;width:max-content}
+.aw{font-family:var(--font-anthropic-sans),"Segoe UI",sans-serif;color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg);max-width:1240px;margin-inline:auto}
+.aw .aw-head{display:flex;flex-direction:column;gap:var(--cds-gap-xs)}
+.aw .aw-title{font-family:var(--font-anthropic-serif),Georgia,serif;font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.3}
+.aw .aw-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.aw .aw-take{font-size:var(--cds-font-size-body);margin:0;max-width:80ch;line-height:1.7}
+.aw .aw-take b,.aw .aw-num b{font-weight:600}
+.aw .aw-tabs{display:flex;gap:var(--cds-gap-xs);overflow-x:auto;border-bottom:1px solid var(--color-border-line);scrollbar-width:none}
+.aw .aw-tab{font:inherit;font-size:var(--cds-font-size-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--color-fg-muted);padding:var(--cds-pad-xs) var(--cds-pad-sm);cursor:pointer;white-space:nowrap}
+.aw .aw-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+.aw .aw-page{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.aw .aw-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.aw .aw-grid{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.aw .aw-kpis{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.aw .aw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.aw .aw-card-t{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.aw .aw-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.aw .aw-kpi .aw-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aw .aw-kpi .aw-big{font-family:var(--font-anthropic-serif),Georgia,serif;font-size:28px;font-weight:400;line-height:1.3;font-variant-numeric:tabular-nums;min-height:1.3em}
+.aw .aw-kpi .aw-d{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aw .aw-d b{font-weight:600;display:inline-block}
+.aw .good{color:var(--color-ok)} .aw .bad{color:var(--color-bad)} .aw .flat{color:var(--color-fg-muted)}
+.aw .aw-n{font-variant-numeric:tabular-nums;display:inline-block}
+.aw .aw-chart{position:relative;min-height:240px;width:100%}
+.aw .aw-chart.aw-tall{min-height:auto}
+.aw .aw-chart svg{display:block}
+.aw .aw-chart text{fill:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans),sans-serif}
+.aw .aw-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aw .aw-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.aw .aw-tip{position:absolute;z-index:5;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;line-height:1.7}
+.aw .aw-tip .aw-tk{color:var(--cds-text-secondary)}
+.aw .aw-bars{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.aw .aw-bar{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:10px;align-items:center;font-size:var(--cds-font-size-caption)}
+.aw .aw-bar .aw-bl{overflow-wrap:anywhere;line-height:1.4}
+.aw .aw-track{height:12px;border-radius:3px;display:flex;overflow:hidden;background:color-mix(in srgb,var(--cds-chart-muted) 35%,transparent)}
+.aw .aw-track span{display:block;height:100%}
+.aw .aw-bv{font-variant-numeric:tabular-nums;min-width:72px;text-align:right}
+.aw .aw-tower{display:flex;flex-direction:column;gap:2px;max-width:460px}
+.aw .aw-fl{display:grid;grid-template-columns:28px repeat(var(--cols,12),1fr);gap:2px;align-items:center}
+.aw .aw-fl b{font-size:10px;font-weight:400;color:var(--color-fg-muted);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.aw .aw-u{height:10px;border-radius:1.5px;background:color-mix(in srgb,var(--cds-chart-muted) 45%,transparent)}
+.aw .aw-u:hover{outline:2px solid var(--color-fg)}
+.aw .aw-twtabs{display:flex;gap:6px}.aw .aw-twt{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--color-border-line);background:var(--color-bg);border-radius:8px;padding:4px 12px;color:var(--color-fg-muted)}.aw .aw-twt.on{background:var(--color-fg);color:#fff;border-color:transparent}
+.aw .aw-tools{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.aw .aw-search{font:inherit;font-size:var(--cds-font-size-body);padding:6px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);flex:1 1 220px;min-width:0}
+.aw .aw-scroll{overflow:auto;max-height:520px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.aw .aw-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.aw .aw-table th,.aw .aw-table td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.aw .aw-table th{position:sticky;top:0;background:var(--color-panel);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);z-index:1}
+.aw .aw-table th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.aw .aw-table th[aria-sort="ascending"] button::after{content:" ↑"}
+.aw .aw-table th[aria-sort="descending"] button::after{content:" ↓"}
+.aw .aw-table td.n{font-variant-numeric:tabular-nums;text-align:right}
+.aw .aw-table th.n{text-align:right}
+.aw .aw-table td.wrap{white-space:normal;min-width:180px}
+.aw .aw-table tbody tr:hover{background:color-mix(in srgb,var(--cds-chart-muted) 18%,transparent)}
+.aw .pill{display:inline-block;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:color-mix(in srgb,var(--cds-chart-muted) 30%,transparent)}
+.aw .pill.bad{background:color-mix(in srgb,var(--color-bad) 15%,transparent);color:var(--color-bad)}
+.aw .pill.warn{background:color-mix(in srgb,var(--color-warn) 18%,transparent);color:var(--color-warn)}
+.aw .pill.good{background:color-mix(in srgb,var(--color-ok) 15%,transparent);color:var(--color-ok)}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body>
+<a class="pf-back" href="index.html#projects">← Portfolio</a>
+<div class="aw" lang="en">
+  <header class="aw-head" id="top">
+    <span class="aw-demo">Portfolio demo · synthetic data</span>
+    <h1 class="aw-title">Towers A, B &amp; C — Operations Report</h1>
+    <p class="aw-sub">Snapshot of the operations control panel as of <b data-draw="v" data-source="summary" data-field="asof" data-fmt="date">—</b>, compared with the report of <b data-draw="v" data-source="summary" data-field="prevAsof" data-fmt="date">—</b>. Amounts in AED.</p>
+    <p class="aw-take">Overdues stand at <b data-draw="v" data-source="summary" data-field="overdue" data-fmt="aed">—</b> AED across <b data-draw="v" data-source="summary" data-field="overN" data-fmt="int">—</b> instalments in <b data-draw="v" data-source="summary" data-field="overContracts" data-fmt="int">—</b> contracts, a change of <b data-draw="v" data-source="changes" data-field="overdue" data-fmt="dAed" data-good="down">—</b> since the previous report. Details and customers are in the Overdues tab.</p>
+  </header>
+
+  <nav class="aw-tabs" role="tablist">
+    <button class="aw-tab" role="tab" aria-selected="true" aria-controls="summary">Summary</button>
+    <button class="aw-tab" role="tab" aria-selected="false" aria-controls="collections">Collections</button>
+    <button class="aw-tab" role="tab" aria-selected="false" aria-controls="overdue">Overdues</button>
+    <button class="aw-tab" role="tab" aria-selected="false" aria-controls="sales">Sales &amp; inventory</button>
+    <button class="aw-tab" role="tab" aria-selected="false" aria-controls="contracts">Contracts</button>
+    <button class="aw-tab" role="tab" aria-selected="false" aria-controls="health">Data health</button>
+  </nav>
+
+  <!-- Summary -->
+  <section class="aw-page" id="summary" role="tabpanel">
+    <div class="aw-kpis">
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Active contract value</span>
+        <span class="aw-big" data-draw="v" data-source="summary" data-field="value" data-fmt="m">—</span>
+        <span class="aw-d"><b data-draw="v" data-source="summary" data-field="active" data-fmt="int">—</b> contracts · <b data-draw="v" data-source="changes" data-field="value" data-fmt="dM" data-good="up">—</b> vs previous</span>
+      </div>
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Total collected</span>
+        <span class="aw-big" data-draw="v" data-source="summary" data-field="collected" data-fmt="m">—</span>
+        <span class="aw-d"><b data-draw="v" data-source="changes" data-field="collected" data-fmt="dM" data-good="up">—</b> since the previous report</span>
+      </div>
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Collection rate vs due</span>
+        <span class="aw-big" data-draw="v" data-source="summary" data-field="rate" data-fmt="pct">—</span>
+        <span class="aw-d"><b data-draw="v" data-source="changes" data-field="ratePts" data-fmt="dPts" data-good="up">—</b> pts vs previous</span>
+      </div>
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Overdues</span>
+        <span class="aw-big" data-draw="v" data-source="summary" data-field="overdue" data-fmt="m">—</span>
+        <span class="aw-d"><b data-draw="v" data-source="summary" data-field="overN" data-fmt="int">—</b> instalments · average <b data-draw="v" data-source="summary" data-field="avgDaysLate" data-fmt="int">—</b> days</span>
+      </div>
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Outstanding on contracts</span>
+        <span class="aw-big" data-draw="v" data-source="summary" data-field="outstanding" data-fmt="m">—</span>
+        <span class="aw-d">Mostly not yet due</span>
+      </div>
+      <div class="aw-card aw-kpi">
+        <span class="aw-l">Units sold + reserved</span>
+        <span class="aw-big"><span data-draw="v" data-source="summary" data-field="sold" data-fmt="int">—</span> + <span data-draw="v" data-source="summary" data-field="reserved" data-fmt="int">—</span></span>
+        <span class="aw-d"><b data-draw="v" data-source="summary" data-field="avail" data-fmt="int">—</b> of <b data-draw="v" data-source="summary" data-field="units" data-fmt="int">—</b> units available</span>
+      </div>
+    </div>
+
+    <div class="aw-grid">
+      <div class="aw-card">
+        <h3 class="aw-card-t">This month's instalments</h3>
+        <p class="aw-note"><span data-draw="v" data-source="summary" data-field="asof" data-fmt="monY">—</span> — every instalment due this month</p>
+        <div class="aw-kpis">
+          <div class="aw-kpi"><span class="aw-l">Due this month</span><span class="aw-big" data-draw="v" data-source="summary" data-field="dueMonth" data-fmt="m">—</span></div>
+          <div class="aw-kpi"><span class="aw-l">Paid</span><span class="aw-big" data-draw="v" data-source="summary" data-field="paidMonth" data-fmt="m">—</span></div>
+          <div class="aw-kpi"><span class="aw-l">Remaining</span><span class="aw-big" data-draw="v" data-source="summary" data-field="remMonth" data-fmt="m">—</span></div>
+        </div>
+        <p class="aw-note">Next 7 days: <b data-draw="v" data-source="summary" data-field="due7n" data-fmt="int">—</b> instalments worth <b data-draw="v" data-source="summary" data-field="due7" data-fmt="aed">—</b> AED. Cancellation settlements pending: <b data-draw="v" data-source="summary" data-field="pendingSettle" data-fmt="aed">—</b> AED.</p>
+      </div>
+      <div class="aw-card">
+        <h3 class="aw-card-t">Overdue aging</h3>
+        <p class="aw-note">Remaining amount by days late</p>
+        <div class="aw-bars" data-draw="aging"></div>
+      </div>
+    </div>
+
+    <div class="aw-card">
+      <h3 class="aw-card-t">Alerts and actions</h3>
+      <p class="aw-note"><b data-draw="v" data-source="summary" data-field="alerts" data-fmt="int">—</b> open alerts, against <b data-draw="v" data-source="summary" data-field="prevAlerts" data-fmt="int">—</b> in the previous report</p>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="alerts">
+          <thead><tr>
+            <th data-field="alert"><button>Alert</button></th>
+            <th data-field="count" class="n" data-fmt="int"><button>Count</button></th>
+            <th data-field="amount" class="n" data-fmt="aed"><button>Amount</button></th>
+            <th data-field="action"><button>Action</button></th>
+            <th data-field="owner"><button>Owner</button></th>
+            <th data-field="priority" data-fmt="pill"><button>Priority</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="aw-page" id="collections" role="tabpanel" hidden>
+    <h2 class="aw-h2">Collections</h2>
+    <div class="aw-card">
+      <h3 class="aw-card-t">Due vs collected by month</h3>
+      <p class="aw-note">Collected here means what was paid against that month's own instalments</p>
+      <div class="aw-legend"><span><i class="aw-sw" style="background:var(--cds-chart-muted)"></i>Due</span><span><i class="aw-sw lg0"></i>Collected on the month's instalments</span></div>
+      <div class="aw-chart" data-draw="flow"></div>
+    </div>
+    <div class="aw-grid">
+      <div class="aw-card">
+        <h3 class="aw-card-t">Cumulative cash received</h3>
+        <p class="aw-note">From the first sale to today · all receipts, including later-cancelled contracts</p>
+        <div class="aw-chart" data-draw="cash"></div>
+      </div>
+      <div class="aw-card">
+        <h3 class="aw-card-t">Collection forecast — 12 months</h3>
+        <p class="aw-note">Expected = scheduled × current collection rate, plus recovering half of the overdues. Total expected <b class="aw-n" data-draw="v" data-source="summary" data-field="fcExpected12m" data-fmt="m">—</b></p>
+        <div class="aw-legend"><span><i class="aw-sw" style="background:var(--cds-chart-muted)"></i>Scheduled</span><span><i class="aw-sw lg0"></i>Expected</span></div>
+        <div class="aw-chart" data-draw="forecast"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overdues -->
+  <section class="aw-page" id="overdue" role="tabpanel" hidden>
+    <h2 class="aw-h2">Overdues</h2>
+    <div class="aw-grid">
+      <div class="aw-card">
+        <h3 class="aw-card-t">By age</h3>
+        <p class="aw-note">Remaining amount and instalment count in each bucket</p>
+        <div class="aw-bars" data-draw="aging"></div>
+      </div>
+      <div class="aw-card">
+        <h3 class="aw-card-t">Largest overdue customers</h3>
+        <p class="aw-note">Remaining amount per customer, top eight</p>
+        <div class="aw-bars" data-draw="bycust"></div>
+      </div>
+    </div>
+    <div class="aw-card">
+      <h3 class="aw-card-t">All overdue instalments</h3>
+      <p class="aw-note">Oldest first · search by customer, contract, salesperson or broker</p>
+      <div class="aw-tools"><input class="aw-search" type="search" placeholder="Search…" aria-label="Search overdues"></div>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="overdue">
+          <thead><tr>
+            <th data-field="contract"><button>Contract</button></th>
+            <th data-field="unit" class="n"><button>Unit</button></th>
+            <th data-field="customer" class="wrap"><button>Customer</button></th>
+            <th data-field="due" aria-sort="ascending"><button>Due</button></th>
+            <th data-field="remaining" class="n" data-fmt="aed"><button>Remaining</button></th>
+            <th data-field="daysLate" class="n" data-fmt="int"><button>Days late</button></th>
+            <th data-field="bucket"><button>Bucket</button></th>
+            <th data-field="salesperson"><button>Salesperson</button></th>
+            <th data-field="broker"><button>Broker</button></th>
+            <th data-field="followUp"><button>Last follow-up</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sales & inventory -->
+  <section class="aw-page" id="sales" role="tabpanel" hidden>
+    <h2 class="aw-h2">Sales &amp; inventory</h2>
+    <div class="aw-grid">
+      <div class="aw-card">
+        <h3 class="aw-card-t">Tower elevation</h3>
+        <p class="aw-note">1,092 units across three towers of 28 floors · each square is a unit · hover for details</p>
+        <div class="aw-twtabs" role="tablist"><button class="aw-twt on" data-t="A">Tower A</button><button class="aw-twt" data-t="B">Tower B</button><button class="aw-twt" data-t="C">Tower C</button></div>
+        <div class="aw-legend" data-draw="invlegend"></div>
+        <div class="aw-chart aw-tall" data-draw="tower"></div>
+      </div>
+      <div class="aw-card">
+        <h3 class="aw-card-t">By unit type</h3>
+        <p class="aw-note">Sold / reserved / available units for each type, all three towers</p>
+        <div class="aw-bars" data-draw="bytype"></div>
+      </div>
+    </div>
+    <div class="aw-card">
+      <h3 class="aw-card-t">Sales team</h3>
+      <p class="aw-note">Active contracts per salesperson · rate = collected ÷ contract value</p>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="sales_team">
+          <thead><tr>
+            <th data-field="salesperson"><button>Salesperson</button></th>
+            <th data-field="contracts" class="n" data-fmt="int"><button>Contracts</button></th>
+            <th data-field="value" class="n" data-fmt="aed" aria-sort="descending"><button>Value</button></th>
+            <th data-field="collected" class="n" data-fmt="aed"><button>Collected</button></th>
+            <th data-field="rate" class="n" data-fmt="pct"><button>Rate</button></th>
+            <th data-field="overdue" class="n" data-fmt="aed"><button>Overdue</button></th>
+            <th data-field="cancelled" class="n" data-fmt="int"><button>Cancelled</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="aw-card">
+      <h3 class="aw-card-t">Brokers and commissions</h3>
+      <p class="aw-note">Brokers with active contracts · payable = commission due in line with collections</p>
+      <div class="aw-tools"><input class="aw-search" type="search" placeholder="Search brokers…" aria-label="Search brokers"></div>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="brokers">
+          <thead><tr>
+            <th data-field="broker"><button>Broker</button></th>
+            <th data-field="contracts" class="n" data-fmt="int"><button>Contracts</button></th>
+            <th data-field="value" class="n" data-fmt="aed" aria-sort="descending"><button>Value</button></th>
+            <th data-field="collected" class="n" data-fmt="aed"><button>Collected</button></th>
+            <th data-field="overdue" class="n" data-fmt="aed"><button>Overdue</button></th>
+            <th data-field="commissionRate" class="n" data-fmt="pct"><button>Commission</button></th>
+            <th data-field="earned" class="n" data-fmt="aed"><button>Earned</button></th>
+            <th data-field="payable" class="n" data-fmt="aed"><button>Payable</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contracts -->
+  <section class="aw-page" id="contracts" role="tabpanel" hidden>
+    <h2 class="aw-h2">Contracts</h2>
+    <div class="aw-card">
+      <h3 class="aw-card-t">All active contracts</h3>
+      <p class="aw-note">Search by customer, contract number, unit or salesperson</p>
+      <div class="aw-tools"><input class="aw-search" type="search" placeholder="Search…" aria-label="Search contracts"></div>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="contracts">
+          <thead><tr>
+            <th data-field="contract"><button>Contract</button></th>
+            <th data-field="unit" class="n"><button>Unit</button></th>
+            <th data-field="customer" class="wrap"><button>Customer</button></th>
+            <th data-field="date"><button>Date</button></th>
+            <th data-field="status"><button>Status</button></th>
+            <th data-field="salesperson"><button>Salesperson</button></th>
+            <th data-field="value" class="n" data-fmt="aed"><button>Value</button></th>
+            <th data-field="paid" class="n" data-fmt="aed"><button>Paid</button></th>
+            <th data-field="overdue" class="n" data-fmt="aed" aria-sort="descending"><button>Overdue</button></th>
+            <th data-field="nextDue"><button>Next instalment</button></th>
+            <th data-field="priority" data-fmt="pill"><button>Priority</button></th>
+            <th data-field="kyc"><button>KYC</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="aw-card">
+      <h3 class="aw-card-t">This month's instalments</h3>
+      <p class="aw-note">Every instalment due this month and its status</p>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="month_instalments">
+          <thead><tr>
+            <th data-field="contract"><button>Contract</button></th>
+            <th data-field="customer" class="wrap"><button>Customer</button></th>
+            <th data-field="due" aria-sort="ascending"><button>Due</button></th>
+            <th data-field="amount" class="n" data-fmt="aed"><button>Instalment</button></th>
+            <th data-field="remaining" class="n" data-fmt="aed"><button>Remaining</button></th>
+            <th data-field="status" data-fmt="pill"><button>Status</button></th>
+            <th data-field="salesperson"><button>Salesperson</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="aw-card">
+      <h3 class="aw-card-t">Cancelled contracts</h3>
+      <p class="aw-note">What was collected on each cancelled contract and what was forfeited, refunded or is still pending</p>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="cancellations">
+          <thead><tr>
+            <th data-field="contract"><button>Contract</button></th>
+            <th data-field="customer" class="wrap"><button>Customer</button></th>
+            <th data-field="date"><button>Date</button></th>
+            <th data-field="price" class="n" data-fmt="aed"><button>Price</button></th>
+            <th data-field="collected" class="n" data-fmt="aed"><button>Collected</button></th>
+            <th data-field="forfeited" class="n" data-fmt="aed"><button>Forfeited</button></th>
+            <th data-field="pending" class="n" data-fmt="aed" aria-sort="descending"><button>Pending</button></th>
+            <th data-field="status" data-fmt="pill"><button>Settlement</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data health -->
+  <section class="aw-page" id="health" role="tabpanel" hidden>
+    <h2 class="aw-h2">Data health</h2>
+    <div class="aw-card">
+      <h3 class="aw-card-t">Quality and reconciliation checks</h3>
+      <p class="aw-note"><b class="aw-n" data-draw="v" data-source="checks_ok" data-field="ok" data-fmt="int">—</b> of <b class="aw-n" data-draw="v" data-source="checks_ok" data-field="total" data-fmt="int">—</b> checks passing in the control panel file</p>
+      <div class="aw-scroll">
+        <table class="aw-table" data-source="checks">
+          <thead><tr>
+            <th data-field="id"><button>#</button></th>
+            <th data-field="check" class="wrap"><button>Check</button></th>
+            <th data-field="result" class="n"><button>Result</button></th>
+            <th data-field="status" data-fmt="pill"><button>Status</button></th>
+            <th data-field="where"><button>Where to fix</button></th>
+          </tr></thead>
+          <tbody data-draw="tbl"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="ops-report-data.js"></script>
+<script>
+/* Minimal stand-in for the dashboard runtime: serves the bundled sample datasets */
+window.dash=(()=>{
+  const RAW=window.REPORT_DATA, CALC={}, DRAW={};
+  const data=(id)=>{
+    if(RAW[id]) return {status:'ok',data:RAW[id]};
+    const c=CALC[id]; if(!c) return {status:'missing',data:[]};
+    return {status:'ok',data:c.fn(...c.inputs.map(i=>data(i).data))};
+  };
+  const run=(name)=>document.querySelectorAll(`[data-draw="${name}"]`).forEach(el=>{try{DRAW[name](el)}catch(e){console.error(name,e)}});
+  let raf=0; addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>Object.keys(DRAW).forEach(run))});
+  return {
+    colors:['#1f5fbf','#d99a1e','#2a9d8f','#8e5bd6'],
+    data, calc:(id,o)=>{CALC[id]=o},
+    draw:(name,fn)=>{ if(fn) DRAW[name]=fn; if(document.readyState==='loading') addEventListener('DOMContentLoaded',()=>run(name)); else run(name); },
+    onData:(fn)=>fn(), setLink:(id)=>{history.replaceState(null,'','#'+id)},
+  };
+})();
+</script>
+<script>
+dash.calc('changes',{inputs:['summary'],fn:(summary)=>summary.map(s=>({value:s.value-s.prevValue,collected:s.collected-s.prevCollected,overdue:s.overdue-s.prevOverdue,ratePts:(s.rate-s.prevRate)*100}))});
+dash.calc('aging',{inputs:['overdue'],fn:(overdue)=>['0-30 Days','31-60 Days','61-90 Days','+90 Days'].map(bucket=>{const r=overdue.filter(o=>o.bucket===bucket);return {bucket,instalments:r.length,remaining:r.reduce((a,o)=>a+o.remaining,0)}})});
+dash.calc('overdue_by_customer',{inputs:['overdue'],fn:(overdue)=>{const m=new Map();for(const o of overdue){const c=m.get(o.customer)||{customer:o.customer,instalments:0,remaining:0,maxDays:0};c.instalments+=1;c.remaining+=o.remaining;c.maxDays=Math.max(c.maxDays,o.daysLate);m.set(o.customer,c)}return [...m.values()].sort((a,b)=>b.remaining-a.remaining)}});
+dash.calc('inventory',{inputs:['units'],fn:(units)=>['Sold','Reserved','Available'].map(status=>{const r=units.filter(u=>u.status===status);return {status,units:r.length,listValue:r.reduce((a,u)=>a+u.listPrice,0)}})});
+dash.calc('inventory_by_type',{inputs:['units'],fn:(units)=>['Studio','1 BHK','2 BHK','3 BHK'].map(type=>{const r=units.filter(u=>u.type===type);const n=s=>r.filter(u=>u.status===s).length;return {type,Sold:n('Sold'),Reserved:n('Reserved'),Available:n('Available'),total:r.length}})});
+dash.calc('checks_ok',{inputs:['checks'],fn:(checks)=>[{ok:checks.filter(c=>c.status==='OK').length,total:checks.length}]});
+</script>
+<script>
+window.AW=(()=>{
+  const comma=d3.format(',.0f');
+  const compact=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2});
+  const dateF=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const monF=new Intl.DateTimeFormat('en-GB',{month:'short',timeZone:'UTC'});
+  const monY=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+  const sign=(x,s)=>(x>0?'+':x<0?'−':'±')+s;
+  const fmt=(v,f)=>{
+    if(v===null||v===undefined||v==='') return '—';
+    switch(f){
+      case 'aed': return comma(v);
+      case 'int': return d3.format(',')(v);
+      case 'm': return compact.format(v);
+      case 'pct': return d3.format('.1%')(v);
+      case 'date': return dateF.format(new Date(v+'T00:00:00Z'));
+      case 'monY': return monY.format(new Date(v.slice(0,7)+'-01T00:00:00Z'));
+      case 'dAed': return sign(v,comma(Math.abs(v)));
+      case 'dM': return sign(v,compact.format(Math.abs(v)));
+      case 'dPts': return sign(v,d3.format('.2f')(Math.abs(v)));
+      default: return String(v);
+    }
+  };
+  const statusColor=s=>s==='Sold'?dash.colors[0]:s==='Reserved'?dash.colors[1]:'color-mix(in srgb, var(--cds-chart-muted) 45%, transparent)';
+  const pillClass=v=>{const t=String(v).toUpperCase();
+    if(['CRITICAL','HIGH','OVERDUE','NOT SETTLED'].includes(t)) return 'pill bad';
+    if(['MEDIUM','NOT PAID','PARTIALLY PAID','PENDING'].includes(t)) return 'pill warn';
+    if(['OK','PAID','SETTLED','HEALTHY'].includes(t)) return 'pill good';
+    return 'pill';};
+  const rows=(el,id)=>dash.data(id).data;
+  const tip=(box)=>{let t=box.querySelector('.aw-tip');
+    if(!t){t=document.createElement('div');t.className='aw-tip';t.hidden=true;box.append(t)}
+    return {show(ev,head,lines){
+      const k=document.createElement('div');k.className='aw-tk';k.textContent=head;
+      t.replaceChildren(k,...lines.map(([c,label,val])=>{const l=document.createElement('div');
+        if(c){const s=document.createElement('i');s.className='aw-sw';s.style.background=c;l.append(s)}
+        l.append(document.createTextNode(label+': '));const b=document.createElement('b');b.className='aw-n';b.textContent=val;l.append(b);return l}));
+      t.hidden=false;const br=box.getBoundingClientRect();
+      let x=ev.clientX-br.left+12,y=ev.clientY-br.top+12;const w=t.offsetWidth,h=t.offsetHeight;
+      if(x+w>br.width)x=Math.max(0,ev.clientX-br.left-w-12);if(y+h>br.height)y=Math.max(0,ev.clientY-br.top-h-12);
+      t.style.left=x+'px';t.style.top=y+'px'},hide(){t.hidden=true}}};
+  return {fmt,monF,monY,statusColor,pillClass,rows,tip,compact};
+})();
+</script>
+<script>
+(()=>{
+  const open=(id)=>{const pages=[...document.querySelectorAll('.aw .aw-page')];if(!pages.some(p=>p.id===id))return false;
+    pages.forEach(p=>{p.hidden=p.id!==id});
+    document.querySelectorAll('.aw .aw-tab').forEach(t=>t.setAttribute('aria-selected',String(t.getAttribute('aria-controls')===id)));
+    ['flow','cash','forecast','tower'].forEach(n=>dash.draw(n));return true};
+  document.querySelectorAll('.aw .aw-tab').forEach(t=>t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');if(open(id))dash.setLink(id)}));
+  const h=location.hash.slice(1);if(h)open(h);
+})();
+</script>
+<script>
+dash.draw('v',(el)=>{
+  const r=dash.data(el.dataset.source);const row=r.data[Number(el.dataset.row||0)];
+  const v=row?row[el.dataset.field]:null;el.textContent=AW.fmt(v,el.dataset.fmt);
+  const g=el.dataset.good;
+  if(g&&typeof v==='number'){el.classList.remove('good','bad','flat');el.classList.add(Math.abs(v)<1e-9?'flat':(v>0)===(g==='up')?'good':'bad')}
+});
+dash.draw('tbl',(tbody)=>{
+  const table=tbody.closest('table');if(!table)return;
+  const ths=[...table.querySelectorAll('thead th')];
+  window.AWbound=window.AWbound||new WeakSet();
+  if(!window.AWbound.has(table)){window.AWbound.add(table);
+    ths.forEach(th=>{const b=th.querySelector('button');if(b)b.addEventListener('click',()=>{const cur=th.getAttribute('aria-sort');ths.forEach(o=>o.removeAttribute('aria-sort'));th.setAttribute('aria-sort',cur==='descending'?'ascending':'descending');dash.draw('tbl')})});
+    const card=table.closest('.aw-card');const s=card&&card.querySelector('.aw-search');if(s)s.addEventListener('input',()=>dash.draw('tbl'));}
+  const r=dash.data(table.dataset.source);
+  const card=table.closest('.aw-card');const s=card&&card.querySelector('.aw-search');const q=s?s.value.trim().toLowerCase():'';
+  let data=r.data.slice();
+  if(q)data=data.filter(row=>Object.values(row).some(v=>v!==null&&String(v).toLowerCase().includes(q)));
+  const sortTh=ths.find(th=>th.hasAttribute('aria-sort'));
+  if(sortTh){const f=sortTh.dataset.field,dir=sortTh.getAttribute('aria-sort')==='ascending'?1:-1;
+    data.sort((a,b)=>{const x=a[f],y=b[f];if(x===y)return 0;if(x===null||x===undefined)return 1;if(y===null||y===undefined)return -1;
+      return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*dir})}
+  tbody.replaceChildren(...data.map(row=>{const tr=document.createElement('tr');
+    ths.forEach(th=>{const td=document.createElement('td');const f=th.dataset.field,fm=th.dataset.fmt,v=row[f];
+      if(th.classList.contains('n'))td.className='n';if(th.classList.contains('wrap'))td.className='wrap';
+      if(fm==='pill'){const sp=document.createElement('span');sp.className=AW.pillClass(v);sp.textContent=v??'—';td.append(sp)}
+      else td.textContent=fm?AW.fmt(v,fm):(v??'—');tr.append(td)});return tr}));
+});
+const awBarRow=(label,parts,max,valText)=>{const row=document.createElement('div');row.className='aw-bar';
+  const l=document.createElement('span');l.className='aw-bl';l.textContent=label;
+  const tr=document.createElement('span');tr.className='aw-track';
+  parts.forEach(([v,c])=>{const s=document.createElement('span');s.style.width=(max?(v/max)*100:0)+'%';s.style.background=c;tr.append(s)});
+  const v=document.createElement('span');v.className='aw-bv';v.textContent=valText;row.append(l,tr,v);return row};
+dash.draw('aging',(el)=>{const d=AW.rows(el,'aging');const max=d3.max(d,r=>r.remaining)||1;
+  const names={'0-30 Days':'0–30 days','31-60 Days':'31–60 days','61-90 Days':'61–90 days','+90 Days':'90+ days'};
+  el.replaceChildren(...d.map((r,i)=>awBarRow(`${names[r.bucket]||r.bucket} · ${r.instalments} instalments`,[[r.remaining,i>=2?'var(--cds-chart-status-critical)':dash.colors[0]]],max,AW.fmt(r.remaining,'aed'))))});
+dash.draw('bycust',(el)=>{const d=AW.rows(el,'overdue_by_customer');const top=d.slice(0,8),max=d3.max(top,r=>r.remaining)||1;
+  el.replaceChildren(...top.map(r=>awBarRow(`${r.customer} · ${r.instalments} instalments · up to ${r.maxDays} days`,[[r.remaining,dash.colors[0]]],max,AW.fmt(r.remaining,'aed'))))});
+dash.draw('bytype',(el)=>{const d=AW.rows(el,'inventory_by_type');const max=d3.max(d,r=>r.total)||1;
+  el.replaceChildren(...d.map(r=>awBarRow(r.type,[['Sold',r.Sold],['Reserved',r.Reserved],['Available',r.Available]].map(([s,v])=>[v,AW.statusColor(s)]),max,`${r.Sold} / ${r.Reserved} / ${r.Available}`)))});
+dash.draw('invlegend',(el)=>{const r=dash.data('inventory');
+  el.replaceChildren(...r.data.map(x=>{const s=document.createElement('span');const i=document.createElement('i');i.className='aw-sw';i.style.background=AW.statusColor(x.status);s.append(i,document.createTextNode(`${x.status} ${x.units}`));return s}))});
+document.querySelectorAll('.aw .aw-twt').forEach(b=>b.addEventListener('click',()=>{window.RTW=b.dataset.t;document.querySelectorAll('.aw .aw-twt').forEach(x=>x.classList.toggle('on',x===b));dash.draw('tower')}));
+document.querySelectorAll('.aw .lg0').forEach(e=>{e.style.background=dash.colors[0]});
+dash.draw('tower',(el)=>{const d=AW.rows(el,'units').filter(u=>u.tower===(window.RTW||'A'));
+  const floors=d3.groups(d,u=>u.floor).sort((a,b)=>b[0]-a[0]);
+  const tower=document.createElement('div');tower.className='aw-tower';tower.style.setProperty('--cols',d3.max(floors,f=>f[1].length));
+  for(const [f,us] of floors){const row=document.createElement('div');row.className='aw-fl';
+    const b=document.createElement('b');b.textContent=f;row.append(b);
+    us.sort((a,b)=>a.pos-b.pos).forEach(u=>{const c=document.createElement('div');c.className='aw-u';
+      if(u.status!=='Available')c.style.background=AW.statusColor(u.status);c.dataset.u=u.unit;row.append(c)});
+    tower.append(row)}
+  el.replaceChildren(tower);
+  const byId=new Map(d.map(u=>[String(u.unit),u]));const tp=AW.tip(el);
+  tower.onmousemove=(ev)=>{const c=ev.target.closest('.aw-u');if(!c){tp.hide();return}
+    const u=byId.get(c.dataset.u);
+    const lines=[[null,'Status',u.status],[null,'Type',u.type],[null,'View',u.view],[null,'Area',AW.fmt(u.areaSqft,'int')+' sq ft'],[null,'List price',AW.fmt(u.listPrice,'aed')]];
+    if(u.salePrice)lines.push([null,'Sale price',AW.fmt(u.salePrice,'aed')]);
+    tp.show(ev,'Unit '+u.unit+' · Tower '+u.tower,lines)};
+  tower.onmouseleave=()=>tp.hide()});
+const awAxisFix=g=>g.attr('font-size',null).attr('font-family',null).call(s=>s.select('.domain').attr('stroke','var(--cds-chart-axis)')).call(s=>s.selectAll('.tick line').attr('stroke','var(--cds-chart-grid)'));
+const awColumns=(el,data,series,opts={})=>{
+  if(!el.clientWidth)return;
+  const W=Math.max(280,el.clientWidth),H=240;const parse=m=>new Date(m+'-01T00:00:00Z');
+  const y=d3.scaleLinear([0,d3.max(data,r=>d3.max(series,s=>r[s.key]||0))||1],[H-24,8]).nice();
+  const svg=d3.create('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  const probe=svg.append('text').text('888.8K');el.replaceChildren(svg.node());
+  const mL=Math.ceil(probe.node().getComputedTextLength())+10;probe.remove();
+  const x=d3.scaleBand(data.map(r=>r.month),[mL,W-6]).padding(0.25);
+  const xi=d3.scaleBand(series.map(s=>s.key),[0,x.bandwidth()]).padding(0.08);
+  svg.append('g').attr('transform',`translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-mL-6)).tickFormat(v=>AW.compact.format(v))).call(awAxisFix).call(g=>g.select('.domain').remove());
+  const every=Math.ceil(data.length/Math.max(1,Math.floor((W-mL)/44)));
+  svg.append('g').attr('transform',`translate(0,${H-24})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((m,i)=>i%every?'':AW.monF.format(parse(m)))).call(awAxisFix);
+  const g=svg.append('g');const bw=Math.min(32,xi.bandwidth());
+  data.forEach(r=>{series.forEach(s=>{const v=r[s.key];if(v===null||v===undefined)return;
+    g.append('rect').attr('x',x(r.month)+xi(s.key)+(xi.bandwidth()-bw)/2).attr('width',bw).attr('y',y(v)).attr('height',Math.max(0,y(0)-y(v))).attr('rx',2).attr('fill',s.color)})});
+  const tp=AW.tip(el);
+  svg.append('g').selectAll('rect').data(data).join('rect').attr('x',r=>x(r.month)-x.step()*x.paddingInner()/2).attr('width',x.step()).attr('y',0).attr('height',H-24).attr('fill','transparent')
+    .on('mousemove',(ev,r)=>tp.show(ev,AW.monY.format(parse(r.month)),series.map(s=>[s.color,s.name,AW.fmt(r[s.key],'aed')]).concat(opts.extra?opts.extra(r):[])))
+    .on('mouseleave',()=>tp.hide());
+};
+dash.draw('flow',(el)=>{const d=AW.rows(el,'monthly');
+  awColumns(el,d.filter(r=>r.due!==null&&r.due!==undefined),[{key:'due',name:'Due',color:'var(--cds-chart-muted)'},{key:'collectedOnDue',name:'Collected',color:dash.colors[0]}],{extra:r=>[[null,'Instalments paid',`${r.paid} of ${r.instalments}`]]})});
+dash.draw('forecast',(el)=>{const d=AW.rows(el,'forecast');
+  awColumns(el,d,[{key:'scheduled',name:'Scheduled',color:'var(--cds-chart-muted)'},{key:'expected',name:'Expected',color:dash.colors[0]}],{extra:r=>[[null,'Cumulative',AW.fmt(r.cumulative,'aed')]]})});
+dash.draw('cash',(el)=>{if(!el.clientWidth)return;const all=AW.rows(el,'monthly');
+  const d=all.filter(r=>r.cashCumulative!==null&&r.cashCumulative!==undefined).map(r=>({...r,t:new Date(r.month+'-01T00:00:00Z')}));
+  const W=Math.max(280,el.clientWidth),H=240;
+  const y=d3.scaleLinear([0,d3.max(d,r=>r.cashCumulative)||1],[H-24,14]).nice();
+  const svg=d3.create('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);el.replaceChildren(svg.node());
+  const probe=svg.append('text').text(AW.compact.format(y.domain()[1]));const mL=Math.ceil(probe.node().getComputedTextLength())+10;probe.remove();
+  const last=d[d.length-1];const endProbe=svg.append('text').text(AW.compact.format(last.cashCumulative));const mR=Math.ceil(endProbe.node().getComputedTextLength())+14;endProbe.remove();
+  const x=d3.scaleUtc(d3.extent(d,r=>r.t),[mL,W-mR]);
+  svg.append('g').attr('transform',`translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-mL-mR)).tickFormat(v=>AW.compact.format(v))).call(awAxisFix).call(g=>g.select('.domain').remove());
+  svg.append('g').attr('transform',`translate(0,${H-24})`).call(d3.axisBottom(x).ticks(Math.max(2,Math.floor((W-mL-mR)/60))).tickSizeOuter(0).tickFormat(t=>AW.monF.format(t))).call(awAxisFix);
+  const gid='awgrad'+Math.random().toString(36).slice(2,7);
+  const lg=svg.append('defs').append('linearGradient').attr('id',gid).attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',1);
+  [[0,.26],[.25,.16],[.5,.08],[.75,.03],[1,0]].forEach(([o,a])=>lg.append('stop').attr('offset',o).attr('style',`stop-color:${dash.colors[0]};stop-opacity:${a}`));
+  svg.append('path').datum(d).attr('fill',`url(#${gid})`).attr('d',d3.area().x(r=>x(r.t)).y0(y(0)).y1(r=>y(r.cashCumulative)));
+  svg.append('path').datum(d).attr('fill','none').attr('stroke',dash.colors[0]).attr('stroke-width',2).attr('d',d3.line().x(r=>x(r.t)).y(r=>y(r.cashCumulative)));
+  svg.append('text').attr('x',x(last.t)+6).attr('y',y(last.cashCumulative)+4).attr('style','fill:var(--color-fg)').text(AW.compact.format(last.cashCumulative));
+  const dot=svg.append('circle').attr('r',4).attr('fill',dash.colors[0]).attr('visibility','hidden');const tp=AW.tip(el);
+  svg.on('mousemove',ev=>{const [px]=d3.pointer(ev);const i=d3.leastIndex(d,r=>Math.abs(x(r.t)-px));const r=d[i];
+    dot.attr('cx',x(r.t)).attr('cy',y(r.cashCumulative)).attr('visibility','visible');
+    tp.show(ev,AW.monY.format(r.t),[[null,'Received this month',AW.fmt(r.cashIn,'aed')],[null,'Cumulative',AW.fmt(r.cashCumulative,'aed')]])}).on('mouseleave',()=>{dot.attr('visibility','hidden');tp.hide()});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>مستندات البرج · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Carlito:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f1ec;--panel:#fff;--ink:#24221e;--muted:#6b665c;--line:#e2ddd2;--line-strong:#cfc8b8;
+--gold:#a8862f;--gold-ink:#7d6320;--gold-soft:#f4eedd;--char:#3d3b37;--char-ink:#f6f3ec;--char-2:#4a4740;
+--err:#b4232c;--err-soft:#fbe9e9;--warn:#9a6400;--warn-soft:#fdf3dc;--ok:#2f7a4a;--ok-soft:#e5f3ea;--field:#fbfaf7;--ph:#fff1b8;
+--ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--doc-ar:'Amiri','Traditional Arabic',serif;--doc-en:Calibri,Carlito,'Segoe UI',Arial,sans-serif;--r:8px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--char);color:var(--char-ink)}
+.bar{padding:10px 16px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}.brand b{font-size:16px}
+.brand .no{font-family:var(--doc-en);font-size:13px;color:#d9c48c;direction:ltr;white-space:nowrap}
+.sp{flex:1}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.bar .btn{color:var(--char-ink);border-color:#5a574f}.bar .btn:hover{background:var(--char-2)}
+.bar .btn.primary{background:var(--gold);border-color:var(--gold);color:#1d1a12}
+.back{background:#19c89b!important;border-color:#19c89b!important;color:#0c1512!important;font-weight:700;text-decoration:none}
+.demo{font-size:12px;font-weight:600;background:#f7e2ac;color:#3a2a06;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.btn svg{width:15px;height:15px;flex:none}
+.count{background:#5a574f;border-radius:10px;padding:0 7px;font-size:12px}
+.doctabs{display:flex;gap:2px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.doctabs button{flex:none;border:0;background:none;color:#cfc9bb;padding:8px 14px 9px;cursor:pointer;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;display:flex;gap:7px;align-items:baseline}
+.doctabs small{font-family:var(--doc-en);font-size:11px;color:#9f998b;letter-spacing:.4px}
+.doctabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--gold)}.doctabs button[aria-selected=true] small{color:#d9c48c}
+.main{display:grid;grid-template-columns:minmax(360px,460px) minmax(0,1fr);min-height:calc(100% - 100px)}
+.form{background:var(--panel);border-inline-end:1px solid var(--line);padding:16px 16px 48px}
+.previewWrap{padding:20px;overflow:auto}
+.mtabs{display:none}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--line-strong);border-radius:var(--r);padding:10px 12px;margin-bottom:14px;font-size:13px}
+.banner b{color:var(--gold-ink)}.banner .btn{flex:none;border-color:var(--line-strong);padding:3px 10px;font-size:12.5px;margin-inline-start:auto}
+.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.err{background:var(--err-soft);color:var(--err)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.issues{border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.issues ul{list-style:none;margin:0;padding:0;max-height:180px;overflow:auto}
+.issues li{border-top:1px solid var(--line)}.issues li:first-child{border-top:0}
+.issues li button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:7px 12px;width:100%;box-sizing:border-box;font-size:13px}
+.issues li button:hover{background:var(--field)}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;flex:none}
+.err .tag{background:var(--err-soft);color:var(--err)}.warn .tag{background:var(--warn-soft);color:var(--warn)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{display:flex;align-items:baseline;gap:8px;width:100%;padding:0 0 8px;margin-bottom:10px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+legend .cl{font-family:var(--doc-en);font-size:11.5px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:4px;padding:1px 6px}
+legend .sub{font-weight:400;font-size:12.5px;color:var(--muted);margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.grid .full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:12.5px;font-weight:600;color:var(--muted)}.f label .req{color:var(--err)}
+.f input,.f select{width:100%;background:var(--field);border:1px solid var(--line-strong);border-radius:6px;padding:7px 9px;min-height:36px}
+.f input[dir=ltr]{text-align:left;font-family:var(--doc-en)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.f.bad input,.f.bad select{border-color:var(--err)}.f.warnf input{border-color:var(--warn)}
+.f .msg{font-size:12px;color:var(--err)}.f.warnf .msg{color:var(--warn)}
+.f .hint{font-size:12px;color:var(--muted)}
+.srcLine{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);background:var(--field);border:1px dashed var(--line-strong);border-radius:6px;padding:7px 10px;margin-bottom:10px}
+.srcLine b{color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.card h4{margin:0 0 10px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.card h4 .rm{margin-inline-start:auto;border:1px solid var(--line-strong);padding:2px 10px;font-size:12px}
+.uinfo{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted);margin:0 0 10px}.uinfo b{color:var(--ink)}
+.add{width:100%;border:1px dashed var(--line-strong);background:transparent;border-radius:var(--r);padding:9px;cursor:pointer;color:var(--gold-ink);font-weight:600}
+.add:hover{background:var(--field)}
+.f.chk{flex-direction:row;align-items:center;gap:8px}.f.chk input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}.f.chk label{color:var(--ink);font-size:13px}
+/* paper */
+.pages{display:flex;flex-direction:column;align-items:center;gap:20px;transform-origin:top center}
+.pg{position:relative;flex:none;overflow:hidden;direction:ltr;text-align:left;background:#fff;color:#1d1d1b;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.12)}
+.pg.letter{width:816px;height:1056px}.pg.a4{width:794px;height:1123px}
+.hd{position:absolute;top:16px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start}
+.plogo{display:flex;align-items:center;gap:8px;font-family:var(--doc-en);color:#3d3b37}
+.plogo svg{width:38px;height:38px}.plogo b{display:block;font-size:15px;line-height:1.05}.plogo span{display:block;font-size:9.5px;letter-spacing:.14em;color:#a8862f;font-weight:700}
+.ref{font-family:var(--doc-en);font-size:10.5px;line-height:1.45;text-align:right;color:#3d3b37}
+.band{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(90deg,#3d3b37 0 70%,#a8862f 70% 100%)}
+.pn{position:absolute;bottom:48px;left:0;right:0;text-align:center;font-family:var(--doc-en);font-size:12px}
+.ini{position:absolute;bottom:28px;left:48px;right:48px;display:flex;justify-content:space-between;font-family:var(--doc-en);font-size:12px;font-weight:700}
+.body{position:absolute;top:76px;left:28px;right:28px;bottom:80px;overflow:hidden}
+.doc{width:100%;border-collapse:collapse;table-layout:fixed}
+.doc td{border:1px solid #8c8c8c;padding:3px 8px;vertical-align:top;width:50%}
+.doc td.en{font-family:var(--doc-en);font-size:13px;line-height:1.5;text-align:justify}
+.doc td.ar{font-family:var(--doc-ar);font-size:14px;line-height:1.65;text-align:justify;direction:rtl}
+.doc td p{margin:0}
+.doc tr.t td{border:0;text-align:center;padding:0 0 10px}
+.doc tr.t .ta{font-family:var(--doc-ar);font-size:20px;font-weight:700;text-decoration:underline;text-underline-offset:6px;direction:rtl}
+.doc tr.t .te{font-family:var(--doc-en);font-size:15px;font-weight:700;text-decoration:underline}
+.doc tr.s td{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.doc tr.gap td{border-left:0;border-right:0;height:12px;padding:0}
+.doc tr.sig td{border:0;padding:18px 6px 0}
+.sigbox{border:1px solid #9a9a9a;height:150px;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;text-align:center}
+.sigbox .t{font-family:var(--doc-ar);font-size:15px;font-weight:700;direction:rtl}.sigbox .te{font-family:var(--doc-en);font-size:12px;font-weight:700}
+.sigbox .nm{font-family:var(--doc-ar);font-size:14px;direction:rtl;border-top:1px dashed #b5b5b5;padding-top:6px;min-height:28px}
+.var{font-weight:700}
+.ph{background:var(--ph);border-radius:3px;padding:0 4px;font-weight:600;color:#7a5b00;font-size:.92em}
+.sched{width:100%;border-collapse:collapse;font-family:var(--doc-en);font-size:12.5px;margin-top:8px}
+.sched th{background:#3d3b37;color:#fff;padding:6px 8px;text-align:left;font-size:11.5px}
+.sched td{border-bottom:1px solid #d9d4c7;padding:5px 8px}.sched .r{text-align:right}.sched tfoot td{font-weight:700;background:#f2eee4}
+.decl .bd{position:absolute;inset:30px;border:1px solid #000;pointer-events:none}
+.decl .hd{top:40px;left:52px;right:52px}
+.decl .body{top:110px;left:58px;right:58px;bottom:90px}
+.decl .band{left:30px;right:30px;bottom:30px;height:16px}
+.dbody{font-family:var(--doc-en);font-size:13.5px;line-height:1.5;color:#000}
+.dbody h2{text-align:center;font-size:18px;text-decoration:underline;margin:4px 0 2px}
+.dbody h3{text-align:center;font-family:var(--doc-ar);font-size:18px;direction:rtl;margin:0 0 14px}
+.dkv{border-collapse:collapse;width:100%;margin:6px 0 10px}
+.dkv th{background:#f2f2f2;color:#666;font-weight:400;text-align:left;width:32%;border-left:2px solid #7f7f7f;padding:4px 10px;font-size:12.5px}
+.dkv td{border:1px solid #bfbfbf;padding:4px 10px;font-size:12.5px}
+.dar{direction:rtl;text-align:right;font-family:var(--doc-ar);font-size:15px;line-height:1.7}
+.dsign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.dsign div{border-top:1px solid #000;padding-top:6px;font-size:12px}
+/* drawers */
+.drawer{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-start;background:rgba(20,18,14,.45)}
+.drawer .in{background:var(--panel);width:min(820px,100%);height:100%;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
+.drawer header{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.drawer header h3{margin:0;font-size:16px}
+.drawer header input{flex:1;min-width:160px;background:var(--field);border:1px solid var(--line-strong);border-radius:6px;padding:6px 9px}
+.drawer .btn{border:1px solid var(--line-strong);padding:4px 10px;font-size:12.5px}
+.tools{padding:10px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.scroll{overflow:auto;flex:1}
+table.rec{width:100%;border-collapse:collapse;font-size:13px}
+table.rec th{position:sticky;top:0;background:var(--panel);text-align:start;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+table.rec td{border-bottom:1px solid var(--line);padding:8px 10px}
+.mono{font-family:var(--doc-en);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chip{font-family:var(--doc-en);font-size:11px;font-weight:600;border-radius:4px;padding:0 6px;background:var(--gold-soft);color:var(--gold-ink);margin-inline-end:3px}
+.dsec{padding:16px}.dsec p{color:var(--muted);font-size:13px;max-width:62ch}
+.srcGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.src{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}.src .k{font-size:12px;color:var(--muted)}.src .v{font-size:20px;font-weight:700}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--char);color:var(--char-ink);padding:9px 16px;border-radius:8px;z-index:50;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+@media (max-width:900px){.main{grid-template-columns:1fr}.mtabs{display:flex;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;padding:0 16px}
+ .top{position:relative}
+ .mtabs button{flex:1;border:0;background:none;padding:10px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}.mtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+ .main[data-tab=form] .previewWrap{display:none}.main[data-tab=preview] .form{display:none}.brand .no{display:none}.form{border-inline-end:0}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.bar .btn .lbl{display:none}.demo{display:none}}
+@media print{body,html{background:#fff;height:auto}.top,.mtabs,.form,.drawer,.toast{display:none!important}.main{display:block}.previewWrap{padding:0;overflow:visible;display:block!important}.pages{gap:0;transform:none!important}
+ .pg{box-shadow:none;break-after:page}.pg:last-child{break-after:auto}.pg,.pg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph{background:none;color:transparent;border-bottom:1px solid #000}}
+
+.memo{direction:rtl;text-align:right;font-family:Arial,'IBM Plex Sans Arabic',sans-serif;font-size:12.5px;line-height:1.55;color:#111}
+.mhead{width:100%;border-collapse:collapse;margin-bottom:10px}.mhead td{border:1px solid #bfbfbf;padding:7px;text-align:center;vertical-align:middle;width:33%}
+.mhead .tt{background:#eaf2fb;color:#1a3057;font-weight:700;font-size:17px}
+.msec{color:#1a3057;font-weight:700;font-size:13.5px;border-bottom:1.5px solid #1a3057;margin:10px 0 6px;padding-bottom:2px}
+.mgrid{width:100%;border-collapse:collapse;font-size:11.5px}.mgrid td{border:1px solid #bfbfbf;padding:4px 5px;text-align:center}
+.mgrid td.l{background:#eaf2fb;color:#1a3057;font-weight:700;width:20%}.mgrid td.v{font-weight:700;width:30%}
+.memo ul{margin:4px 0;padding-right:18px}.memo li{margin-bottom:2px}
+.appr{border:1.5px solid #1a3057;background:#f7fafd;padding:10px 14px;margin-top:8px;min-height:120px}
+.appr .h{text-align:center;color:#1a3057;font-weight:700}
+.contact{position:absolute;left:40px;right:40px;bottom:44px;text-align:center;font-family:Arial,sans-serif;font-size:10.5px;color:#7f7f7f;border-top:1px solid #c9a227;padding-top:4px}
+.adtb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.adtb td{border:1px solid #bfbfbf;padding:4px 7px;vertical-align:top}
+.adtb tr.h td{background:#eef2f7;color:#1f3a5f;font-weight:700;text-decoration:underline}.adtb td.ar{direction:rtl;text-align:right;font-family:var(--doc-ar);font-size:13.5px}
+.kgrid{width:100%;border-collapse:separate;border-spacing:3px;margin-bottom:3px}.kgrid td{background:#f4f4f2;vertical-align:top;padding:3px 6px;height:40px}
+.kgrid .kl{display:flex;justify-content:space-between;font-size:8.5px;color:#6b6b6b;font-weight:700;letter-spacing:.03em}.kgrid .kl span:last-child{font-weight:400;font-family:Arial,sans-serif}
+.kgrid .kv{font-weight:700;font-size:11.5px;color:#1d1d1b;min-height:15px}.kgrid .kb{font-size:10px}
+.ksec{display:flex;justify-content:space-between;color:#1f2a44;font-weight:700;font-size:11.5px;border-bottom:1.5px solid #b08d2e;margin:8px 0 4px}
+.kdecl{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:-1px}.kdecl td{border:1px solid #e1e1dc;padding:4px 6px;vertical-align:top;text-align:justify}.kdecl td.n{width:5%;text-align:center;background:#fbf7ec;color:#b08d2e;font-weight:700}.kdecl td.ar{direction:rtl;text-align:right;font-family:var(--doc-ar);font-size:12px}
+.dlist{margin:6px 0;padding-left:22px}.dlist li{margin-bottom:4px}
+.dbox{border:1px solid #c9a86a;background:#fdf6ea;padding:9px 13px;margin:8px 0;text-align:justify}
+.f textarea{width:100%;background:var(--field);border:1px solid var(--line-strong);border-radius:6px;padding:7px 9px;min-height:64px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1px solid var(--line-strong);background:var(--field);border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:12.5px}.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1a12}
+@page{size:letter;margin:0}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body>
+<div class="top" id="top">
+  <div class="bar">
+    <div class="brand"><b>مستندات البرج</b><span class="no" id="barNo"></span></div>
+    <span class="sp"></span>
+    <div class="actions">
+      <a class="btn back" href="index.html#projects" dir="ltr">&larr; <span class="lbl">Portfolio</span></a>
+      <span class="demo" dir="ltr">Synthetic demo data</span>
+      <button class="btn" id="bNew" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">ملف جديد</span></button>
+      <button class="btn" id="bCases" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">الملفات</span> <span class="count" id="caseCount">0</span></button>
+      <button class="btn" id="bData" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg><span class="lbl">البيانات</span></button>
+      <button class="btn" id="bSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span class="lbl">حفظ</span></button>
+      <button class="btn" id="bWord" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>Word</button>
+      <button class="btn primary" id="bPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg>طباعة / PDF</button>
+    </div>
+  </div>
+  <div class="doctabs" role="tablist" aria-label="نوع المستند" id="doctabs"></div>
+</div>
+<div class="mtabs" role="tablist"><button type="button" role="tab" id="tForm" aria-selected="true">إدخال البيانات</button><button type="button" role="tab" id="tPrev" aria-selected="false">معاينة المستند</button></div>
+<div class="main" id="main" data-tab="form">
+  <form class="form" id="form" autocomplete="off" novalidate>
+    <div class="banner" id="exBanner"><div><b>بيانات مثال.</b> دي نسخة عرض للبورتفوليو: كل الأسماء والأرقام والبنود وهمية، واسم الشركة مش موجود.</div><button class="btn" type="button" id="bExNew">ابدأ ملف جديد</button></div>
+    <div class="status" id="status"></div>
+    <div class="issues" id="issues" hidden><ul id="issueList"></ul></div>
+    <fieldset id="secDoc"></fieldset>
+    <fieldset id="secUnit"></fieldset>
+    <fieldset id="secBuyers"></fieldset>
+    <fieldset id="secPayer"></fieldset>
+  </form>
+  <div class="previewWrap" id="previewWrap"><div class="pages" id="pages"></div></div>
+</div>
+
+<div class="drawer" id="drCases" hidden role="dialog" aria-modal="true" aria-labelledby="drCasesT"><div class="in">
+  <header><h3 id="drCasesT">الملفات</h3><input type="search" id="caseSearch" placeholder="ابحث برقم الوحدة أو اسم العميل"><button class="btn" type="button" data-close>إغلاق</button></header>
+  <div class="tools">كل ملف فيه الوحدة والمشتري والدافع، ومنه بتطلع كل المستندات. المستندات اللي طلعت من الملف بتتسجل فيه.</div>
+  <div class="scroll"><table class="rec"><thead><tr><th>الوحدة</th><th>المشتري</th><th>الدافع</th><th>المستندات</th><th>آخر تعديل</th><th></th></tr></thead><tbody id="caseBody"></tbody></table><div class="empty" id="caseEmpty" hidden>مفيش ملفات محفوظة لسه. املا البيانات واضغط «حفظ».</div></div>
+</div></div>
+<div class="drawer" id="drData" hidden role="dialog" aria-modal="true" aria-labelledby="drDataT"><div class="in">
+  <header><h3 id="drDataT">مصادر البيانات</h3><span class="sp"></span><button class="btn" type="button" data-close>إغلاق</button></header>
+  <div class="scroll"><div class="dsec"><div class="srcGrid" id="srcGrid"></div>
+  <p>في النسخة الحقيقية بتحمّل ملف Excel للوحدات وملف للعملاء، والأداة بتدوّر على الشيتات بأسماء الأعمدة بالظبط وتسحب منها رقم الوحدة والطابق والمساحات والسعر وبيانات العميل. هنا البيانات متولدة جوه الصفحة.</p>
+  <button class="btn" type="button" id="bLoad">محاكاة تحميل ملف Excel</button></div></div>
+</div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>{const x=Number(String(n??'').replace(/,/g,''));return isFinite(x)&&String(n??'').trim()!==''?x.toLocaleString('en-US',{maximumFractionDigits:2}):''};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,2600)}
+const parseISO=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null};
+const fmtDate=s=>{const d=parseISO(s);return d?`${d.getUTCDate()}/${d.getUTCMonth()+1}/${d.getUTCFullYear()}`:''};
+const pad2=n=>String(n).padStart(2,'0');
+const slash=s=>{const d=parseISO(s);return d?`${pad2(d.getUTCDate())}/${pad2(d.getUTCMonth()+1)}/${d.getUTCFullYear()}`:''};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],DEN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const longD=s=>{const d=parseISO(s);return d?`${DEN[d.getUTCDay()]}, ${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`:''};
+const shortD=s=>{const d=parseISO(s);return d?`${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`:''};
+
+/* ===== synthetic company (no real names, licences or accounts) ===== */
+const CO={nameAr:'شركة التطوير العقاري (نموذج)',nameEn:'Sample Real Estate Development LLC',addrAr:'مكتب 100، شارع المثال، دبي',addrEn:'Office 100, Sample Street, Dubai',license:'000000',reg:'DEV-000',email:'ops@example.com',tel:'+971 4 000 0000',
+ projReg:'000',plot:'0000',custAr:'بنك الضمان (نموذج)',custEn:'Sample Escrow Bank',main:'ESC-0000-0000',ho:'Q4 - 2029',gm:'المدير العام (اسم وهمي)'};
+const twOf=()=>{const t=String((typeof D!=='undefined'&&D&&D.unit&&(D.unit.tower||D.unit.no))||'A').trim().toUpperCase()[0];return 'ABC'.includes(t)?t:'A'};
+Object.defineProperty(CO,'projEn',{get:()=>'Tower '+twOf()});Object.defineProperty(CO,'projAr',{get:()=>'البرج ('+({A:'أ',B:'ب',C:'ج'})[twOf()]+')'});
+const TYPES=[['Studio','استديو'],['1 BHK','غرفة وصالة'],['2 BHK','غرفتين وصالة'],['3 BHK','3 غرف وصالة']];
+const NATS=[['AE','إماراتي','Emirati'],['EG','مصري','Egyptian'],['IN','هندي','Indian'],['PK','باكستاني','Pakistani'],['JO','أردني','Jordanian'],['SY','سوري','Syrian'],['LB','لبناني','Lebanese'],['SD','سوداني','Sudanese'],['GB','بريطاني','British'],['RU','روسي','Russian'],['CN','صيني','Chinese']];
+const UNITS=[];{const M=[['3 BHK',1510,49],['2 BHK',1220,86],['2 BHK',1215,86],['3 BHK',1530,50],['2 BHK',1190,48],['1 BHK',860,82],['1 BHK',880,94],['Studio',540,54],['1 BHK',800,61],['Studio',420,0],['1 BHK',740,68],['2 BHK',1180,47]];
+ M.push(['Studio',430,20]);for(const T of ['A','B','C'])for(let f=1;f<=28;f++)M.forEach((m,i)=>{const no=T+'-'+String(f).padStart(2,'0')+String(i+1).padStart(2,'0');UNITS.push({no,tower:T,floor:String(f),type:m[0],net:m[1],common:m[2],price:Math.round((m[1]+m[2])*(f>=20?1100:f>=10?1050:1000)*({A:1,B:1.04,C:1.08})[T]/1000)*1000,sub:'SUB-'+T+no.slice(2)})})}
+const CUST=[{id:'CUST-001',nameAr:'عمر حداد',nameEn:'Omar Haddad',nat:'JO',gender:'m',passport:'X1234567',eid:'784198012345671',phone:'+971500000101',email:'omar.haddad@example.com',addrAr:'دبي، الإمارات',addrEn:'Dubai, UAE',dob:'1986-04-12'},
+ {id:'CUST-002',nameAr:'ليلى منصور',nameEn:'Layla Mansour',nat:'EG',gender:'f',passport:'A7654321',eid:'',phone:'+971500000102',email:'layla.mansour@example.com',addrAr:'الشارقة، الإمارات',addrEn:'Sharjah, UAE',dob:'1990-09-03'},
+ {id:'CUST-003',nameAr:'أرجون مينون',nameEn:'Arjun Menon',nat:'IN',gender:'m',passport:'P9988776',eid:'784199112345672',phone:'+971500000103',email:'arjun.menon@example.com',addrAr:'أبوظبي، الإمارات',addrEn:'Abu Dhabi, UAE',dob:'1984-01-22'}];
+const PLANS={'60/40':[['Booking',10,0],['During construction',50,'q8'],['On handover',40,'ho']],'50/50':[['Booking',20,0],['During construction',30,'q4'],['On handover',50,'ho']],'Post-handover':[['Booking',20,0],['On handover',20,'ho'],['Post-handover',60,'m24']]};
+
+/* ===== the documents (same list as the live tool) ===== */
+const DOCS=[
+ {k:'spa',ar:'عقد البيع',en:'SPA',page:'letter'},
+ {k:'res',ar:'اتفاقية الحجز',en:'Reservation'},
+ {k:'kyc',ar:'اعرف عميلك',en:'KYC'},
+ {k:'noc',ar:'عدم ممانعة / تفويض سداد',en:'NOC'},
+ {k:'tpdi',ar:'إقرار دفع طرف ثالث (فرد)',en:'TPD Individual'},
+ {k:'tpdc',ar:'إقرار دفع طرف ثالث (شركة)',en:'TPD Company'},
+ {k:'tpda',ar:'إقرار سداد طرف ثالث (عربي)',en:'TPD Arabic'},
+ {k:'cancel',ar:'مذكرة إلغاء وحدة',en:'Cancellation'},
+ {k:'restore',ar:'استعادة حجز',en:'Restoration'},
+ {k:'add',ar:'ملحق تعديلي',en:'SPA Addendum'},
+ {k:'def',ar:'طلب تأجيل قسط',en:'Deferral'}];
+
+function blankBuyer(){return {id:'',nameAr:'',nameEn:'',nat:'',gender:'m',passport:'',eid:'',phone:'',email:'',addrAr:'',addrEn:'',dob:'',share:'100'}}
+function blankCase(doc){const t=new Date().toISOString().slice(0,10);return {id:null,doc:doc||'spa',example:false,contract:{date:t,seq:'01',plan:'60/40'},unit:{no:'',floor:'',type:'',net:'',common:'',price:'',sub:''},buyers:[blankBuyer()],
+ payer:{kind:'person',nameEn:'',nameAr:'',nat:'',gender:'m',passport:'',eid:'',rel:'',companyName:'',tradeLicense:'',crNo:'',regPlace:'',signatory:'',title:'',capacity:'',related:false,relShare:'',amount:''},
+ noc:{ref:'',date:t},tpd:{date:t,hon:'Mr.'},memo:{sales:'',broker:'',paid:'',reserveDate:''},cancel:{ref:'',date:t,noticeDate:'',reason:'',refund:''},restore:{ref:'',date:t,cancelRef:'',cancelDate:'',oldUnit:'',reason:''},
+ add:{no:'1',date:t,completion:'',instalNote:''},def:{ref:'',date:t,amount:'',dueDate:'',newDate:'',reason:'',authBy:''},kyc:{date:t,purpose:'enduse',residency:'resident',occupation:'',employer:'',income:'250-1m',wealth:'salary',pep:'no'},res:{ref:'',date:t,amount:'10000',signatory:''}}}
+function example(){const c=blankCase('spa');c.example=true;c.contract.date='2026-11-26';Object.assign(c.unit,UNITS.find(x=>x.no==='B-1205'));c.buyers=[{...CUST[0],share:'60'},{...CUST[1],share:'40'}];
+ Object.assign(c.payer,{kind:'person',nameEn:'Karim Saleh',nameAr:'كريم صالح',nat:'JO',passport:'K4455667',rel:'Brother',companyName:'Sample Trading LLC',tradeLicense:'TL-000123',crNo:'CR-0456',regPlace:'Dubai',signatory:'Karim Saleh',title:'Managing Director',capacity:'Manager',amount:'250000'});
+ Object.assign(c.noc,{ref:'NOC-TWB-1205-01',date:'2026-11-26'});Object.assign(c.memo,{sales:'Sales A',broker:'Direct sale',paid:'123800',reserveDate:'2026-10-02'});
+ Object.assign(c.cancel,{ref:'OPS-CAN-0007',date:'2026-11-26',noticeDate:'2026-11-15',refund:'وفق بنود العقد'});Object.assign(c.restore,{ref:'OPS-RST-0003',date:'2026-11-26',cancelRef:'OPS-CAN-0007',cancelDate:'2026-11-20',oldUnit:'B-1205'});
+ Object.assign(c.add,{no:'1',date:'2026-11-26',completion:'Q2 - 2030',instalNote:'Installment no. 4 moved from Mar 2027 to Jun 2027'});
+ Object.assign(c.def,{ref:'DEF-TWB-1205-01',date:'2026-11-26',amount:'77375',dueDate:'2026-12-26',newDate:'2027-02-26',reason:'Salary transfer delayed',authBy:'Operations Manager'});
+ Object.assign(c.kyc,{date:'2026-11-26',occupation:'Project Engineer',employer:'Sample Engineering LLC'});Object.assign(c.res,{ref:'OPS-TWB-RF-1205-01',date:'2026-10-02',amount:'10000',signatory:'Operations Supervisor'});return c}
+let D=example();let CASES=[];try{CASES=JSON.parse(localStorage.getItem('occs-docs-cases')||'[]')}catch(_){CASES=[]}
+const persist=()=>{try{localStorage.setItem('occs-docs-cases',JSON.stringify(CASES))}catch(_){}};
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v};
+const contractNo=()=>D.unit.no?`C-OPS-TW${twOf()}-${String(D.unit.no).replace(/^[A-C]-/i,'')}-${String(D.contract.seq||'01').padStart(2,'0')}`:'';
+const natOf=b=>{const n=NATS.find(x=>x[0]===b.nat);return n?{ar:n[1],en:n[2]}:{ar:'',en:''}};
+const natArF=b=>{const n=natOf(b).ar;return b.gender==='f'&&n?n+'ة':n};
+const typeAr=t=>(TYPES.find(x=>x[0]===t)||['',''])[1];
+const pid=b=>String(b.eid||'').trim()||String(b.passport||'').trim();
+const namesEn=()=>D.buyers.map(b=>b.nameEn).filter(Boolean).join(' & ');
+const namesAr=()=>D.buyers.map(b=>b.nameAr).filter(Boolean).join(' و');
+const docOf=k=>DOCS.find(d=>d.k===k);
+
+/* ===== per-document data sections ===== */
+const SEL={purpose:[['enduse','End Use'],['investment','Investment'],['resale','Resale']],residency:[['resident','Resident'],['non','Non-Resident'],['citizen','Citizen']],income:[['lt250','<250K'],['250-1m','250K–1M'],['1-5m','1M–5M'],['gt5m','>5M']],wealth:[['salary','Salary'],['business','Business profits'],['investments','Investments'],['inheritance','Inheritance / Gift'],['property','Sale of property']],pep:[['no','No / لا'],['yes','Yes / نعم']],hon:[['Mr.','Mr.'],['Ms.','Ms.'],['Mrs.','Mrs.']]};
+const SECTIONS={
+ spa:{t:'بيانات العقد',f:[['contract.date','تاريخ العقد',{req:1,type:'date'}],['contract.seq','رقم التسلسل',{im:'numeric',hint:'لو الوحدة اتباعت قبل كده زوّد الرقم'}],['contract.plan','خطة السداد',{sel:Object.keys(PLANS).map(k=>[k,k]),full:1}]]},
+ res:{t:'بيانات الحجز',f:[['res.ref','مرجع الحجز',{ltr:1}],['res.date','تاريخ الحجز',{req:1,type:'date'}],['res.amount','مبلغ الحجز (درهم)',{req:1,im:'numeric'}],['res.signatory','المفوّض عن المطوّر'],['contract.plan','خطة السداد',{sel:Object.keys(PLANS).map(k=>[k,k])}],['memo.sales','مسؤول المبيعات']]},
+ kyc:{t:'بيانات KYC',f:[['kyc.date','تاريخ النموذج',{type:'date'}],['kyc.purpose','الغرض',{sel:SEL.purpose}],['kyc.residency','الإقامة',{sel:SEL.residency}],['kyc.income','الدخل السنوي',{sel:SEL.income}],['kyc.occupation','المهنة'],['kyc.employer','جهة العمل'],['kyc.wealth','مصدر الثروة',{sel:SEL.wealth}],['kyc.pep','شخص مكشوف سياسيًا؟',{sel:SEL.pep}]]},
+ noc:{t:'بيانات الـ NOC',f:[['noc.ref','رقم المرجع',{ltr:1}],['noc.date','التاريخ',{type:'date'}]]},
+ tpdi:{t:'بيانات الإقرار',f:[['tpd.date','تاريخ الإقرار',{type:'date'}],['tpd.hon','لقب المالك',{sel:SEL.hon}]]},
+ tpdc:{t:'بيانات الإقرار',f:[['tpd.date','تاريخ الإقرار',{type:'date'}],['tpd.hon','لقب المالك',{sel:SEL.hon}]]},
+ tpda:{t:'بيانات الإقرار',f:[['tpd.date','تاريخ الإقرار',{type:'date'}],['tpd.hon','لقب المالك',{sel:SEL.hon}]]},
+ cancel:{t:'بيانات مذكرة الإلغاء',f:[['cancel.ref','رقم المذكرة',{req:1,ltr:1}],['cancel.date','تاريخ المذكرة',{req:1,type:'date'}],['memo.reserveDate','تاريخ الحجز',{type:'date'}],['cancel.noticeDate','تاريخ الإشعار النهائي',{type:'date'}],['memo.sales','مسؤول المبيعات'],['memo.broker','شركة الوساطة'],['memo.paid','المبالغ المسددة (درهم)',{im:'numeric'}],['cancel.refund','آلية الإعادة / الاستقطاع'],['cancel.reason','سبب الإلغاء (فاضي = النص الافتراضي)',{area:1,full:1}]]},
+ restore:{t:'بيانات الاستعادة',f:[['restore.ref','رقم المذكرة',{req:1,ltr:1}],['restore.date','تاريخ المذكرة',{req:1,type:'date'}],['restore.cancelRef','رقم قرار الإلغاء',{req:1,ltr:1}],['restore.cancelDate','تاريخ الإلغاء',{type:'date'}],['restore.oldUnit','الوحدة الملغاة (لو اتحوّل لوحدة تانية)',{ltr:1}],['memo.paid','إجمالي الدفعات (درهم)',{im:'numeric'}],['memo.sales','مسؤول المبيعات'],['memo.reserveDate','تاريخ الحجز',{type:'date'}],['restore.reason','سبب الاستعادة (فاضي = النص الافتراضي)',{area:1,full:1}]]},
+ add:{t:'بيانات الملحق',f:[['add.no','رقم الملحق',{im:'numeric'}],['add.date','تاريخ الملحق',{type:'date'}],['add.completion','تاريخ الإنجاز الجديد',{ph:'Q2 - 2030'}],['add.instalNote','تعديل السداد (اختياري)',{full:1,ltr:1}]]},
+ def:{t:'بيانات طلب التأجيل',f:[['def.ref','رقم المرجع',{ltr:1}],['def.date','تاريخ الطلب',{type:'date'}],['def.amount','قيمة القسط (درهم)',{req:1,im:'numeric'}],['def.dueDate','تاريخ الاستحقاق الأصلي',{req:1,type:'date'}],['def.newDate','التاريخ المطلوب',{req:1,type:'date'}],['def.authBy','المعتمد (للاستخدام الرسمي)'],['def.reason','سبب التأجيل',{full:1}]]}};
+const NEEDS_PAYER=new Set(['tpdi','tpdc','tpda']);
+
+/* ===== validation ===== */
+function validate(){const I=[],E=(p,m)=>I.push({p,m,l:'err'}),W=(p,m)=>I.push({p,m,l:'warn'}),k=D.doc,u=D.unit,multi=D.buyers.length>1;
+ if(!u.no)E('unit.no','رقم الوحدة مطلوب');else if(!/^[A-C]-\d{4}$/.test(u.no))W('unit.no','رقم الوحدة غير معتاد (مثال: B-1205)');
+ if(u.no&&u.floor&&/^[A-C]-\d{4}$/.test(u.no)&&String(parseInt(u.no.slice(2,4),10))!==String(u.floor))W('unit.floor','الطابق لا يطابق رقم الوحدة (المتوقع '+parseInt(u.no.slice(2,4),10)+')');
+ if(['spa','res'].includes(k)){if(!(+u.net>0))E('unit.net','المساحة الصافية مطلوبة');if(!(+String(u.price).replace(/,/g,'')>0))E('unit.price','سعر الوحدة مطلوب');
+  else if(+u.net>0){const psf=+String(u.price).replace(/,/g,'')/(+u.net+(+u.common||0));if(psf<300||psf>3000)W('unit.price','سعر القدم '+Math.round(psf)+' درهم — راجع السعر أو المساحات')}}
+ if(['noc','tpdi','tpdc','tpda','cancel','res'].includes(k)&&!u.sub)E('unit.sub','الحساب الفرعي مطلوب في المستند ده');
+ let sh=0;D.buyers.forEach((b,i)=>{const p='buyers.'+i+'.',n=multi?` (المشتري ${i+1})`:'';
+  const needAr=['spa','tpda','cancel','restore'].includes(k),needEn=!['cancel','restore','tpda'].includes(k);
+  if(needAr){if(!b.nameAr.trim())E(p+'nameAr','الاسم بالعربي مطلوب'+n);else if(!/[؀-ۿ]/.test(b.nameAr))E(p+'nameAr','الاسم العربي لازم يكون بحروف عربية'+n)}
+  if(needEn){if(!b.nameEn.trim())E(p+'nameEn','الاسم بالإنجليزي مطلوب'+n);else if(!/^[A-Za-z][A-Za-z .'\-]*$/.test(b.nameEn.trim()))E(p+'nameEn','الاسم الإنجليزي لازم يكون بحروف إنجليزية'+n)}
+  if(['spa','kyc'].includes(k)&&!b.nat)E(p+'nat','الجنسية مطلوبة'+n);
+  const eid=String(b.eid||'').replace(/\D/g,'');if(!b.passport&&!eid)E(p+'passport','لازم رقم جواز أو هوية إماراتية'+n);
+  if(b.passport&&!/^[A-Za-z0-9]{6,12}$/.test(b.passport))E(p+'passport','رقم الجواز من 6 إلى 12 حرف/رقم'+n);
+  if(b.eid&&(eid.length!==15||!eid.startsWith('784')))E(p+'eid','الهوية الإماراتية 15 رقم وتبدأ بـ 784'+n);
+  if(['spa','noc'].includes(k)){if(!b.phone)E(p+'phone','رقم الهاتف مطلوب'+n);else if(!/^\+?\d{9,15}$/.test(b.phone.replace(/[\s-]/g,'')))E(p+'phone','رقم الهاتف غير صحيح'+n)}
+  if(b.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email))E(p+'email','البريد الإلكتروني غير صحيح'+n);else if(k==='spa'&&!b.email)W(p+'email','البريد فاضي — مطلوب للإشعارات'+n);
+  if(k==='spa'&&!b.addrAr.trim())E(p+'addrAr','العنوان بالعربي مطلوب'+n);
+  if(k==='kyc'&&!b.dob)W(p+'dob','تاريخ الميلاد فاضي — هيتكتب باليد'+n);
+  const s=+b.share;if(!(s>0&&s<=100))E(p+'share','الحصة لازم تكون بين 1 و 100'+n);sh+=s>0?s:0});
+ if(k==='spa'&&D.buyers.length&&Math.abs(sh-100)>.001)E('buyers.0.share','مجموع حصص المشترين '+sh+'% — لازم يكون 100%');
+ if(k==='noc'&&multi)W('buyers.1.nameEn','الـ NOC بيطلع للمشتري الأول بس');
+ const P=D.payer;
+ if(k==='tpdi'){if(!P.nameEn.trim())E('payer.nameEn','اسم الدافع مطلوب');if(!pid(P))E('payer.passport','هوية أو جواز الدافع مطلوب');if(!P.nat)E('payer.nat','جنسية الدافع مطلوبة');if(P.nameEn&&P.nameEn.trim().toLowerCase()===namesEn().toLowerCase())W('payer.nameEn','الدافع هو نفس المالك — الإقرار ده للطرف التالت بس')}
+ if(k==='tpda'){if(!P.nameAr.trim())E('payer.nameAr','اسم الدافع بالعربي مطلوب');if(!pid(P))E('payer.passport','هوية أو جواز الدافع مطلوب');if(!P.nat)E('payer.nat','جنسية الدافع مطلوبة')}
+ if(k==='tpdc'){[['companyName','اسم الشركة'],['tradeLicense','رقم الرخصة'],['regPlace','مكان التسجيل'],['signatory','المفوض بالتوقيع'],['title','صفة المفوض'],['capacity','الصفة في الرخصة']].forEach(f=>{if(!String(P[f[0]]||'').trim())E('payer.'+f[0],f[1]+' مطلوب')});if(!P.crNo)W('payer.crNo','رقم السجل التجاري فاضي');if(P.related&&!P.relShare)E('payer.relShare','اكتب نسبة الشراكة في بند الإفصاح')}
+ (SECTIONS[k].f||[]).forEach(f=>{if(f[2]&&f[2].req&&!String(get(D,f[0])||'').trim())E(f[0],f[1]+' مطلوب')});
+ if(k==='def'&&D.def.dueDate&&D.def.newDate&&D.def.newDate<=D.def.dueDate)E('def.newDate','تاريخ التأجيل لازم يكون بعد تاريخ الاستحقاق');
+ if(['cancel','restore'].includes(k)&&!D.memo.sales)W('memo.sales','مسؤول المبيعات فاضي');
+ return I}
+
+/* ===== form ===== */
+const fld=(p,label,o={})=>{const v=get(D,p)??'';const req=o.req?' <span class="req">*</span>':'';
+ const inp=o.sel?`<select id="f_${p}" data-p="${p}">${o.sel.map(x=>`<option value="${esc(x[0])}" ${String(v)===String(x[0])?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`
+  :o.area?`<textarea id="f_${p}" data-p="${p}">${esc(v)}</textarea>`
+  :`<input id="f_${p}" data-p="${p}" value="${esc(v)}" ${o.ltr||o.type==='date'||o.im?'dir="ltr"':''} ${o.type?`type="${o.type}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.list?`list="${o.list}"`:''}>`;
+ return `<div class="f ${o.full?'full':''}" data-f="${p}"><label for="f_${p}">${label}${req}</label>${inp}<div class="msg"></div>${o.hint?`<div class="hint">${o.hint}</div>`:''}</div>`};
+function renderForm(){const k=D.doc,S=SECTIONS[k];
+ $('#exBanner').hidden=!D.example;
+ $('#secDoc').innerHTML=`<legend>${S.t} <span class="cl">${esc(docOf(k).en)}</span><span class="sub">${esc(contractNo()||'')}</span></legend><div class="grid">${S.f.map(f=>fld(f[0],f[1],f[2]||{})).join('')}</div>`;
+ $('#secUnit').innerHTML=`<legend>الوحدة <span class="sub">من ملف الوحدات</span></legend>
+ <div class="srcLine">اكتب رقم الوحدة وهتتملا البيانات تلقائيًا من <b dir="ltr">Units Master</b> (${UNITS.length} وحدة)</div>
+ <datalist id="unitList">${UNITS.filter((_,i)=>i%3===0).map(x=>`<option value="${x.no}">`).join('')}</datalist>
+ <div class="grid">${fld('unit.no','رقم الوحدة (برج-رقم)',{req:1,ltr:1,list:'unitList'})}${fld('unit.floor','الطابق',{ltr:1,im:'numeric'})}
+ ${fld('unit.type','النوع',{sel:[['','—'],...TYPES.map(t=>[t[0],t[1]+' · '+t[0]])]})}${fld('unit.net','المساحة الصافية (قدم²)',{ltr:1,im:'decimal'})}
+ ${fld('unit.common','المساحة المشتركة (قدم²)',{ltr:1,im:'decimal'})}${fld('unit.price','سعر الوحدة (درهم)',{ltr:1,im:'numeric'})}${fld('unit.sub','الحساب الفرعي (Escrow)',{ltr:1,full:1})}</div>`;
+ $('#secBuyers').innerHTML=`<legend>المشتري <span class="sub">${D.buyers.length} مشتري</span></legend>
+ <div class="srcLine">من ملف العملاء: ${CUST.map((c,i)=>`<button class="btn" type="button" data-cust="${i}" style="border:1px solid var(--line-strong);padding:2px 8px">${esc(c.nameAr)}</button>`).join('')}</div>`+
+ D.buyers.map((b,i)=>`<div class="card"><h4>المشتري ${i+1} ${b.id?`<span class="chip">${esc(b.id)}</span>`:''}${D.buyers.length>1?`<button class="btn rm" type="button" data-rmb="${i}">حذف</button>`:''}</h4>
+ <div class="grid">${fld(`buyers.${i}.nameAr`,'الاسم بالعربي')}${fld(`buyers.${i}.nameEn`,'الاسم بالإنجليزي',{ltr:1})}
+ ${fld(`buyers.${i}.nat`,'الجنسية',{sel:[['','—'],...NATS.map(n=>[n[0],n[1]+' · '+n[2]])]})}${fld(`buyers.${i}.gender`,'النوع',{sel:[['m','ذكر'],['f','أنثى']]})}
+ ${fld(`buyers.${i}.passport`,'رقم الجواز',{ltr:1})}${fld(`buyers.${i}.eid`,'الهوية الإماراتية',{ltr:1,im:'numeric',ph:'784XXXXXXXXXXXX'})}
+ ${fld(`buyers.${i}.phone`,'الهاتف',{ltr:1,im:'tel'})}${fld(`buyers.${i}.email`,'البريد الإلكتروني',{ltr:1,im:'email'})}
+ ${fld(`buyers.${i}.addrAr`,'العنوان بالعربي')}${fld(`buyers.${i}.addrEn`,'العنوان بالإنجليزي',{ltr:1})}
+ ${fld(`buyers.${i}.dob`,'تاريخ الميلاد',{type:'date'})}${fld(`buyers.${i}.share`,'الحصة %',{ltr:1,im:'decimal'})}</div></div>`).join('')+
+ `<button class="add" type="button" id="addBuyer" ${D.buyers.length>=4?'disabled':''}>+ إضافة مشتري مشترك</button>`;
+ const P=D.payer;
+ if(!NEEDS_PAYER.has(k)){$('#secPayer').innerHTML=`<legend>الدافع <span class="sub">لإقرارات الطرف الثالث</span></legend><p class="hint" style="font-size:12.5px;color:var(--muted);margin:0">بيانات الدافع بتظهر في تابات إقرار الدفع من طرف ثالث. الدافع الحالي: <b>${esc(P.kind==='company'?P.companyName:P.nameEn)||'—'}</b></p>`}
+ else{const company=k==='tpdc';
+ $('#secPayer').innerHTML=`<legend>الدافع <span class="cl">${company?'Company':'Individual'}</span></legend>`+(company?
+  `<div class="grid">${fld('payer.companyName','اسم الشركة',{req:1,ltr:1})}${fld('payer.tradeLicense','رقم الرخصة التجارية',{req:1,ltr:1})}${fld('payer.crNo','رقم السجل التجاري',{ltr:1})}${fld('payer.regPlace','مكان التسجيل',{req:1,ltr:1})}
+   ${fld('payer.signatory','المفوض بالتوقيع',{req:1,ltr:1})}${fld('payer.title','المنصب',{req:1,ltr:1})}${fld('payer.capacity','الصفة في الرخصة',{req:1,ltr:1})}${fld('payer.passport','جواز / هوية المفوض',{ltr:1})}</div>
+   <div class="f chk" style="margin-top:10px"><input type="checkbox" id="f_payer.related" data-p="payer.related" ${P.related?'checked':''}><label for="f_payer.related">المالك شريك في الشركة الدافعة (بند إفصاح)</label></div>
+   ${P.related?`<div class="grid" style="margin-top:8px">${fld('payer.relShare','نسبة الشراكة %',{ltr:1,im:'decimal'})}</div>`:''}`
+  :`<div class="grid">${fld('payer.nameAr','اسم الدافع بالعربي',{req:k==='tpda'})}${fld('payer.nameEn','اسم الدافع بالإنجليزي',{req:k==='tpdi',ltr:1})}
+   ${fld('payer.nat','الجنسية',{req:1,sel:[['','—'],...NATS.map(n=>[n[0],n[1]+' · '+n[2]])]})}${fld('payer.gender','النوع',{sel:[['m','ذكر'],['f','أنثى']]})}
+   ${fld('payer.passport','رقم الجواز',{ltr:1})}${fld('payer.eid','الهوية الإماراتية',{ltr:1,im:'numeric'})}${fld('payer.rel','صلة القرابة / العلاقة')}${fld('payer.amount','المبلغ (درهم)',{ltr:1,im:'numeric'})}</div>`)}
+ applyIssues()}
+function applyIssues(){const I=validate();$$('.f').forEach(f=>{f.classList.remove('bad','warnf');const m=f.querySelector('.msg');if(m)m.textContent=''});
+ I.forEach(x=>{const f=document.querySelector(`[data-f="${x.p}"]`);if(f){f.classList.add(x.l==='err'?'bad':'warnf');const m=f.querySelector('.msg');if(m&&!m.textContent)m.textContent=x.m}});
+ const e=I.filter(x=>x.l==='err').length,w=I.length-e;
+ $('#status').innerHTML=(e?`<span class="pill err">${e} ناقص/غلط</span>`:'<span class="pill ok">جاهز للطباعة</span>')+(w?`<span class="pill warn">${w} تنبيه</span>`:'')+(D.id?`<span class="pill" style="background:var(--field);color:var(--muted)">${esc(D.id)}</span>`:'');
+ $('#issues').hidden=!I.length;$('#issueList').innerHTML=I.map(x=>`<li class="${x.l}"><button type="button" data-go="${x.p}"><span class="tag">${x.l==='err'?'خطأ':'تنبيه'}</span>${esc(x.m)}</button></li>`).join('');
+ $('#barNo').textContent=contractNo()}
+
+/* ===== paper helpers ===== */
+const V=(v,ph)=>v!==''&&v!=null?`<bdi class="var">${esc(v)}</bdi>`:`<span class="ph">${esc(ph||'—')}</span>`;
+const logo=`<div class="plogo"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="9" fill="#3d3b37"/><path d="M10 34V18l7-4v20M19 34V10l8 4v20M29 34V20l5 2v12" fill="none" stroke="#c4a92f" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 34h28" stroke="#c4a92f" stroke-width="2.2"/></svg><div><b>Real Estate Development</b><span>SAMPLE · TOWERS A · B · C</span></div></div>`;
+const CONTACT='Sample Real Estate Development | ops@example.com | Dubai, U.A.E | +971 4 000 0000';
+function letterPg(inner,n,total){return `<section class="pg letter spa"><div class="hd">${logo}<div class="ref">${esc(contractNo()||'C-OPS-TWA-____-01')}<br>SPA · DEMO</div></div><div class="body">${inner}</div><div class="pn">${n} / ${total}</div><div class="ini"><span>Seller's Initial(s): ________</span><span>Purchaser's Initial(s): ________</span></div><div class="band"></div></section>`}
+function a4(inner,o={}){return `<section class="pg a4 decl">${o.border?'<div class="bd"></div>':''}<div class="hd">${logo}<div class="ref">${esc(o.ref||'')}${o.ref?'<br>':''}${esc(docOf(D.doc).en)} · DEMO</div></div><div class="body" ${o.rtl?'dir="rtl"':''}>${inner}</div>${o.contact!==false?`<div class="contact">${CONTACT}</div>`:''}<div class="band"></div></section>`}
+const row=(ar,en,cls='')=>`<tr class="${cls}"><td class="en">${en}</td><td class="ar">${ar}</td></tr>`;
+function schedRows(){const price=+String(D.unit.price).replace(/,/g,'')||0,start=parseISO(D.contract.date)||new Date(Date.UTC(2026,10,26)),out=[];
+ PLANS[D.contract.plan].forEach(s=>{const spec=String(s[2]);let n=1,step=0,off=0;if(spec==='ho')off=36;else if(spec.startsWith('q')){n=+spec.slice(1);step=3;off=3}else if(spec.startsWith('m')){n=+spec.slice(1);step=1;off=37}
+  for(let i=0;i<n;i++){const d=new Date(start);d.setUTCMonth(d.getUTCMonth()+off+i*step);out.push({l:n>1?`${s[0]} ${i+1}/${n}`:s[0],d,pct:s[1]/n,a:price*s[1]/100/n})}});return {price,out}}
+function schedTable(){const {price,out}=schedRows();return `<table class="sched"><thead><tr><th>#</th><th>Payment</th><th>Due date</th><th class="r">%</th><th class="r">Amount (AED)</th></tr></thead><tbody>${out.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.l)}</td><td>${r.d.getUTCDate()}/${r.d.getUTCMonth()+1}/${r.d.getUTCFullYear()}</td><td class="r">${+r.pct.toFixed(2)}%</td><td class="r">${money(r.a.toFixed(2))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Total · ${esc(D.contract.plan)}</td><td class="r">100%</td><td class="r">${money(price)}</td></tr></tfoot></table>`}
+
+/* ===== 1) SPA ===== */
+function tSPA(){const u=D.unit,d=D.contract.date,pd=parseISO(d),multi=D.buyers.length>1;
+ let p1=`<table class="doc"><tr class="t"><td colspan="2"><div class="ta">اتفاقية بيع وحدة عقارية تحت الإنشاء (نموذج)</div><div class="te">Sale Agreement – Off-plan Unit (Sample)</div></td></tr>`;
+ p1+=row(`أُبرمت هذه الاتفاقية يوم ${V(pd?DAR[pd.getUTCDay()]+' '+fmtDate(d):'','التاريخ')} بين الطرفين التاليين:`,`This agreement is made on ${V(pd?DEN[pd.getUTCDay()]+', '+fmtDate(d):'','date')} between the following parties:`);
+ p1+=row(`<p><b>1- الطرف الأول (البائع)</b></p><p>الاسم: ${V(CO.nameAr)}</p><p>العنوان: ${V(CO.addrAr)}</p><p>الرخصة: ${V(CO.license)} · القيد: ${V(CO.reg)}</p><p>البريد: ${V(CO.email)}</p>`,`<p><b>1- First Party (Seller)</b></p><p>Name: ${V(CO.nameEn)}</p><p>Address: ${V(CO.addrEn)}</p><p>Licence: ${V(CO.license)} · Reg.: ${V(CO.reg)}</p><p>E-mail: ${V(CO.email)}</p>`);
+ D.buyers.forEach((b,i)=>{const n=natOf(b);p1+=row(`<p><b>${multi?`2-${i+1} الطرف الثاني (المشتري ${i+1})`:'2- الطرف الثاني (المشتري)'}</b></p><p>الاسم: ${V(b.nameAr,'الاسم')}</p><p>الجنسية: ${V(n.ar,'الجنسية')}</p><p>الجواز: ${V(b.passport,'—')} · الهوية: ${V(b.eid,'—')}</p><p>الهاتف: ${V(b.phone,'الهاتف')} · الحصة: ${V(b.share?b.share+'%':'','الحصة')}</p>`,
+  `<p><b>${multi?`2-${i+1} Second Party (Purchaser ${i+1})`:'2- Second Party (Purchaser)'}</b></p><p>Name: ${V(b.nameEn,'Name')}</p><p>Nationality: ${V(n.en,'Nationality')}</p><p>Passport: ${V(b.passport,'—')} · EID: ${V(b.eid,'—')}</p><p>Tel: ${V(b.phone,'Tel')} · Share: ${V(b.share?b.share+'%':'','Share')}</p>`)});
+ p1+=row('3- بيانات الوحدة','3- Unit details','s');
+ [['اسم المشروع',CO.projAr,'Project',CO.projEn],['رقم الوحدة',u.no,'Unit No.',u.no],['الطابق',u.floor,'Floor',u.floor],['النوع',typeAr(u.type),'Type',u.type],['المساحة الصافية (قدم²)',u.net,'Net area (sq.ft)',u.net],['المساحة المشتركة (قدم²)',u.common,'Common area (sq.ft)',u.common],['تاريخ الإنجاز المتوقع',CO.ho,'Expected completion',CO.ho],['أمين حساب الضمان',CO.custAr,'Escrow custodian',CO.custEn],['الحساب الفرعي',u.sub,'Sub-account',u.sub]]
+  .forEach(k=>p1+=row(`${k[0]}: ${V(k[1],k[0])}`,`${k[2]}: ${V(k[3],k[2])}`));
+ p1+=row('4- ثمن الشراء','4- Purchase price','s')+row(`سعر الوحدة: ${V(money(u.price),'السعر')} درهم`,`Unit price: AED ${V(money(u.price),'Price')}`)+row('<b>ملحوظة:</b> الثمن لا يشمل الضرائب والرسوم الحكومية.','<b>Note:</b> The price excludes taxes and government fees.')+'</table>';
+ const C=[['5- السداد','5- Payment',`يلتزم المشتري بسداد الثمن وفق جدول السداد (مرفق 1 – ${esc(D.contract.plan)}) في حساب الضمان الخاص بالمشروع.`,`The Purchaser shall pay the price according to the payment schedule (Attachment 1 – ${esc(D.contract.plan)}) into the project escrow account.`],
+ ['6- الإنجاز والتسليم','6- Completion and handover','يُخطَر المشتري كتابيًا بموعد التسليم بعد الإنجاز وسداد المستحقات.','The Purchaser will be notified in writing of handover after completion and settlement of all amounts due.'],
+ ['7- التسجيل','7- Registration','يتم تسجيل الوحدة لدى الجهة المختصة بعد استيفاء متطلبات التسجيل.','The unit will be registered with the competent authority once registration requirements are met.'],
+ ['8- الإخلال والإلغاء','8- Default and cancellation','في حال تأخر المشتري عن السداد يُطبق ما تنص عليه القوانين المعمول بها.','Late payment by the Purchaser is handled under the applicable laws.'],
+ ['9- الإشعارات','9- Notices','تُرسل الإشعارات على البريد الإلكتروني المذكور في هذا العقد.','Notices are sent to the e-mail addresses stated in this agreement.'],
+ ['10- القانون الواجب التطبيق','10- Governing law','تخضع هذه الاتفاقية لقوانين دولة الإمارات العربية المتحدة.','This agreement is governed by the laws of the United Arab Emirates.']];
+ let p2='<table class="doc">';C.forEach(c=>{p2+=row(c[0],c[1],'s')+row(c[2],c[3])+'<tr class="gap"><td></td><td></td></tr>'});
+ p2+=row('المرفقات: (1) جدول السداد (2) مخطط الوحدة (3) مخطط المشروع','Attachments: (1) Payment schedule (2) Unit plan (3) Project plan');
+ p2+=`<tr class="sig"><td class="en"><div class="sigbox"><div class="t">توقيع الطرف الأول</div><div class="te">First Party signature</div><div class="nm">${esc(CO.nameAr)}</div></div></td><td class="ar"><div class="sigbox"><div class="t">توقيع الطرف الثاني</div><div class="te">Second Party signature</div><div class="nm">${esc(namesAr())||'&nbsp;'}</div></div></td></tr></table>`;
+ const p3=`<table class="doc"><tr class="t"><td colspan="2"><div class="ta">مرفق 1: جدول السداد</div><div class="te">Attachment 1: Payment Schedule</div></td></tr></table>${schedTable()}`;
+ return letterPg(p1,1,3)+letterPg(p2,2,3)+letterPg(p3,3,3)}
+
+/* field-grid cell (KYC / reservation) */
+const kc=(en,ar,val,span)=>`<td ${span?`colspan="${span}"`:''}><div class="kl"><span>${esc(en.toUpperCase())}</span><span>${esc(ar)}</span></div><div class="kv">${val}</div></td>`;
+const kbox=items=>`<div class="kb">${items.map(([on,t])=>`${on?'☒':'☐'} ${esc(t)}`).join('&nbsp;&nbsp; ')}</div>`;
+const ksec=(en,ar)=>`<div class="ksec"><span>${esc(en)}</span><span>${esc(ar)}</span></div>`;
+const kdecl=(n,en,ar)=>`<table class="kdecl"><tr><td class="n">${n}</td><td>${esc(en)}</td><td class="ar">${esc(ar)}</td></tr></table>`;
+const vv=(v)=>v?esc(v):'&nbsp;';
+
+/* ===== 2) Reservation agreement ===== */
+function tRES(){const u=D.unit,r=D.res,b=D.buyers[0]||blankBuyer(),price=+String(u.price).replace(/,/g,'')||0,ref=r.ref||(u.no?`OPS-TW${twOf()}-RF-${String(u.no).replace(/^[A-C]-/,'')}-01`:'');
+ const {out}=schedRows();
+ return a4(`<div style="text-align:right;font-family:Arial,sans-serif"><div style="font-size:19px;font-weight:700">Reservation Agreement</div><div style="color:#b08d2e;font-size:11px">Unit reservation · subject to SPA signing</div><div style="font-weight:700;color:#1f2a44">اتفاقية حجز وحدة عقارية</div></div>
+ <table class="kgrid">${'<tr>'+kc('Reservation Ref.','مرجع الحجز',vv(ref))+kc('Reservation Date','تاريخ الحجز',vv(shortD(r.date)))+kc('Sales Person','مسؤول المبيعات',vv(D.memo.sales))+'</tr>'}</table>
+ ${ksec('Unit','بيانات الوحدة')}<table class="kgrid"><tr>${kc('Project','المشروع',CO.projEn)+kc('Unit No.','رقم الوحدة',vv(u.no))+kc('Floor','الطابق',vv(u.floor))+kc('Type','النوع',vv(u.type))}</tr>
+ <tr>${kc('Net Area (sq.ft)','المساحة الصافية',vv(u.net))+kc('Common Area','المساحة المشتركة',vv(u.common))+kc('Escrow Sub-account','الحساب الفرعي',vv(u.sub))+kc('Handover','التسليم',CO.ho)}</tr></table>
+ ${ksec('Purchaser(s)','المشتري')}<table class="kgrid">${D.buyers.map((x,i)=>`<tr>${kc('Name '+(i+1),'الاسم',vv(x.nameEn))+kc('Nationality','الجنسية',vv(natOf(x).en))+kc('Passport / EID','الجواز / الهوية',vv(pid(x)))+kc('Mobile','الهاتف',vv(x.phone))}</tr>`).join('')}</table>
+ ${ksec('Price & Payment','الثمن والسداد')}<table class="kgrid"><tr>${kc('Unit Price (AED)','ثمن الوحدة',vv(money(u.price)))+kc('Reservation Amount (AED)','مبلغ الحجز',vv(money(r.amount)))+kc('Payment Plan','خطة السداد',esc(D.contract.plan))+kc('Down Payment','الدفعة الأولى',out[0]?money(out[0].a.toFixed(0))+' · Due upon SPA signing':'&nbsp;')}</tr></table>
+ ${ksec('Terms','الشروط')}
+ ${kdecl(1,'The reservation amount secures the unit for the Purchaser and is deducted from the first payment.','يضمن مبلغ الحجز الوحدة للمشتري ويُخصم من الدفعة الأولى.')}
+ ${kdecl(2,'The Purchaser shall sign the SPA and pay the down payment within the period set by the Developer.','يلتزم المشتري بتوقيع عقد البيع وسداد الدفعة الأولى خلال المدة التي يحددها المطوّر.')}
+ ${kdecl(3,'If the SPA is not signed on time, the Developer may cancel the reservation as per the applicable regulations.','في حال عدم توقيع العقد في موعده يحق للمطوّر إلغاء الحجز وفق اللوائح المعمول بها.')}
+ ${kdecl(4,'All payments are made to the project escrow account only.','تتم جميع الدفعات في حساب ضمان المشروع فقط.')}
+ ${ksec('Signatures','التوقيعات')}<table class="kgrid"><tr style="height:90px">${kc('Developer Signatory','المفوّض عن المطوّر',vv(r.signatory)+'<br><span style="font-weight:400;color:#6b6b6b;font-size:10px">Signature & Stamp / التوقيع والختم</span>')+kc(D.buyers.length>1?'Purchasers':'Primary Purchaser','المشتري',D.buyers.map(x=>vv(x.nameEn)).join('<br>')+'<br><span style="font-weight:400;color:#6b6b6b;font-size:10px">Signature & Date / التوقيع والتاريخ</span>')}</tr></table>
+ <div style="font-size:9.5px;color:#6b6b6b;text-align:right">DOC-OPS-02 · ${esc(ref||'________')} · ${esc(shortD(r.date)||'________')}</div>`,{ref:contractNo(),contact:false})}
+
+/* ===== 3) KYC (3 pages) ===== */
+function tKYC(){const b=D.buyers[0]||blankBuyer(),k=D.kyc,u=D.unit,n=natOf(b);const ref=u.no&&k.date?`KYC-${k.date.replace(/-/g,'')}-${String(u.no).padStart(4,'0')}`:'';
+ const head=p=>`<div style="text-align:right;font-family:Arial,sans-serif"><div style="font-size:19px;font-weight:700">Know Your Customer (KYC) Form</div><div style="color:#b08d2e;font-size:10px">Customer Due Diligence (CDD) and AML/CFT Compliance Requirements</div><div style="font-weight:700;color:#1f2a44">استمارة اعرف عميلك · العناية الواجبة</div></div>
+ <table class="kgrid"><tr>${kc('Customer ID / CRM Ref.','رقم العميل',vv(b.id))+kc('KYC Ref.','مرجع النموذج',vv(ref))+kc('Unit / Project','الوحدة / المشروع',u.no?esc(u.no)+' / '+CO.projEn:'&nbsp;')}</tr></table>`;
+ const foot=p=>`<div style="font-size:9.5px;color:#6b6b6b;text-align:right;margin-top:6px">KYC · ${p} / 3 · Rev. 02 · Customer ID: ${esc(b.id||'................')}</div>`;
+ const opt=(list,v)=>kbox(list.map(x=>[x[0]===v,x[1]]));
+ const p1=head(1)+ksec('A. Customer type','أ. نوع العميل')+`<table class="kgrid"><tr>${kc('Customer Type','نوع العميل',kbox([[true,'Natural Person / شخص طبيعي'],[false,'Legal Person / شخص اعتباري']]))+kc('Purpose of Transaction','الغرض من التعامل',opt(SEL.purpose,k.purpose))}</tr></table>`+
+  ksec('B. Identification — natural person','ب. بيانات الهوية')+`<table class="kgrid"><tr>${kc('Full Name (as per passport)','الاسم الكامل',vv(b.nameEn))+kc('Nationality','الجنسية',vv(n.en))+kc('Date of Birth','تاريخ الميلاد',vv(slash(b.dob)))}</tr>
+  <tr>${kc('Passport No.','رقم الجواز',vv(b.passport))+kc('Emirates ID No.','الهوية الإماراتية',vv(b.eid))+kc('UAE Residency','الإقامة',opt(SEL.residency,k.residency))}</tr>
+  <tr>${kc('Mobile','الهاتف',vv(b.phone))+kc('E-mail','البريد',vv(b.email))+kc('Address in UAE','العنوان',vv(b.addrEn))}</tr></table>`+
+  ksec('C. Legal person & beneficial owner','ج. الشخص الاعتباري والمالك المستفيد')+`<table class="kgrid"><tr>${kc('Company / Entity Name','اسم الشركة','&nbsp;')+kc('Trade License No.','رقم الرخصة','&nbsp;')+kc('UBO — Full Name','المالك المستفيد','&nbsp;')+kc('Ownership %','نسبة الملكية','&nbsp;')}</tr></table>`+
+  `<table class="kgrid"><tr>${kc('Supporting Documents Attached','المستندات المرفقة',kbox([[!!b.passport,'Passport'],[!!b.eid,'EID'],[false,'Address proof'],[false,'Licence']]))}</tr></table>`+foot(1);
+ const p2=head(2)+ksec('D. Financial profile','د. الملف المالي')+`<table class="kgrid"><tr>${kc('Occupation','المهنة',vv(k.occupation))+kc('Employer','جهة العمل',vv(k.employer))}</tr><tr>${kc('Annual Income (AED)','الدخل السنوي',opt(SEL.income,k.income),2)}</tr><tr>${kc('Source of Wealth','مصدر الثروة',opt(SEL.wealth,k.wealth),2)}</tr></table>`+
+  ksec('E. Transaction profile','هـ. بيانات المعاملة')+`<table class="kgrid"><tr>${kc('Unit Price (AED)','ثمن الوحدة',vv(money(u.price)))+kc('Payment Plan','خطة السداد',esc(D.contract.plan))+kc('Third-party payer','دافع طرف ثالث',kbox([[!D.payer.nameEn,'No / لا'],[!!D.payer.nameEn,'Yes / نعم']]))}</tr></table>`+
+  ksec('F. PEP & sanctions screening','و. الأشخاص المكشوفون سياسيًا والعقوبات')+`<table class="kgrid"><tr>${kc('Politically Exposed Person','شخص مكشوف سياسيًا',opt(SEL.pep,k.pep))+kc('Family / Associate PEP','قريب أو شريك',kbox([[true,'No / لا'],[false,'Yes / نعم']]))}</tr><tr>${kc('Sanctions Listed','مدرج على قوائم العقوبات',kbox([[true,'No / لا'],[false,'Yes / نعم']]))+kc('Financial Crime Record','سجل جرائم مالية',kbox([[true,'No / لا'],[false,'Yes / نعم']]))}</tr></table>`+foot(2);
+ const p3=head(3)+ksec('G. Customer declarations & consent','ز. إقرارات العميل والموافقة')+
+  kdecl(1,'I confirm that the information and documents in this form are true, complete and accurate, and that I act for my own benefit unless disclosed otherwise.','أُقر بأن البيانات والمستندات الواردة في هذا النموذج صحيحة وكاملة، وأنني أتصرف لمصلحتي ما لم أُفصح عن غير ذلك.')+
+  kdecl(2,'I confirm that the funds used for this purchase come from lawful sources.','أُقر بأن الأموال المستخدمة في هذا الشراء من مصادر مشروعة.')+
+  kdecl(3,'I will inform the Developer of any change to the information above.','ألتزم بإبلاغ المطوّر بأي تغيير في البيانات أعلاه.')+
+  kdecl(4,'I consent to the Developer verifying this information and keeping it as required by AML/CFT regulations.','أوافق على قيام المطوّر بالتحقق من هذه البيانات والاحتفاظ بها وفق متطلبات مكافحة غسل الأموال.')+
+  ksec('H. Signatures','ح. التوقيعات')+`<table class="kgrid"><tr style="height:80px">${kc('Customer Signature','توقيع العميل',vv(b.nameEn))+kc('Date','التاريخ',vv(slash(k.date)))}</tr></table>`+
+  ksec('For office use only','للاستخدام الداخلي')+`<table class="kgrid"><tr>${kc('Risk Rating','تصنيف المخاطر',kbox([[k.pep!=='yes','Low'],[false,'Medium'],[k.pep==='yes','High']]))+kc('Screening Done By','تم الفحص بواسطة','&nbsp;')+kc('Approved By','اعتمد بواسطة','&nbsp;')}</tr></table>`+foot(3);
+ return a4(p1,{ref,contact:false})+a4(p2,{ref,contact:false})+a4(p3,{ref,contact:false})}
+
+/* ===== 4) NOC ===== */
+function tNOC(){const b=D.buyers[0]||blankBuyer(),u=D.unit,d=parseISO(D.noc.date);
+ return a4(`<div class="dbody"><h2 style="text-decoration:none">[ No Objection Certificate ]</h2><p style="text-align:center;color:#595959;margin:0 0 8px">Payment Authorization Acknowledgment &amp; Declaration</p>
+ <div style="display:flex;justify-content:space-between;color:#595959"><span>Date: ${d?`${pad2(d.getUTCDate())} / ${pad2(d.getUTCMonth()+1)} / ${d.getUTCFullYear()}`:'_____ / _____ / _______'}</span><span>Reference No.: ${D.noc.ref?esc(D.noc.ref):'______________'}</span></div>
+ <p style="margin-top:10px">I, the undersigned:</p><table class="dkv"><tr><th>Full Name:</th><td>${V(b.nameEn,'Full name')}</td></tr><tr><th>ID / Passport No.:</th><td>${V(pid(b),'ID / Passport')}</td></tr><tr><th>Mobile No.:</th><td>${V(b.phone,'Mobile')}</td></tr><tr><th>Email Address:</th><td>${V(b.email,'Email')}</td></tr></table>
+ <p>Being the purchaser of the following real estate unit with <i>[ ${CO.nameEn} ]</i>:</p>
+ <table class="dkv"><tr><th>Project Name:</th><td>${CO.projEn}</td></tr><tr><th>Unit No.:</th><td>${V(u.no,'Unit')}</td></tr><tr><th>Escrow Account No.:</th><td><b><i>${V(u.sub,'Sub-account')}</i></b></td></tr><tr><th>Bank Name:</th><td>${CO.custEn}</td></tr></table>
+ <p><b>Hereby declare and confirm the following:</b></p>
+ <p><i>That any payments made to the Escrow Account No. [ ${V(u.sub,'Sub-account')} ] for my unit were made at my own request, whoever the paying party was.</i></p>
+ <ol class="dlist"><li style="background:#eaf1fb">This declaration covers every person or entity that has paid or will pay into the account for my unit.</li><li>These payment arrangements are private between me and the paying parties; the Company is not involved.</li><li>The Company did not ask me to collect payments from third parties.</li><li>I hold the Company harmless from any claim by a party that paid at my request.</li><li style="background:#eaf1fb">I will provide any documents the Company requests about such payers immediately upon request.</li><li>This declaration is binding on me before all competent authorities.</li></ol>
+ <p>I confirm that the above is true and given of my own free will.</p><p style="color:#2b5f8c;margin-top:16px">Declarant's Signature:</p><p style="color:#2b5f8c;margin-top:16px">Date:</p></div>`,{border:true,ref:D.noc.ref,contact:false})}
+
+/* ===== 5–7) Third-party payment declarations ===== */
+const TPD_CL=[['No Ownership:','I am not, and shall not be considered, an owner, co-owner, investor or beneficiary of the said unit.'],['No Financial Claim:','The amounts transferred are not a loan, investment or partnership and give no claim against the unit.'],['Full Waiver:','I waive any present or future right, claim or benefit related to this unit.'],['Indemnification:','I will indemnify the Developer against any claim arising from my payments.'],['No Interference:','I have no right to object to or interfere with any dealing related to the unit.'],['Voluntary Declaration:','This declaration is made knowingly, voluntarily and without coercion.']];
+function tTPDI(){const P=D.payer,u=D.unit,n=natOf(P);
+ return a4(`<div class="dbody"><h2 style="color:#1f3864">THIRD-PARTY PAYMENT DECLARATION</h2><p style="text-align:center;color:#595959;font-style:italic;margin:0 0 14px">${CO.projEn} ESC. — ${CO.nameEn}</p>
+ <p style="color:#2b5f8c;font-style:italic">I, the undersigned:</p><p><i style="color:#2b5f8c">Name</i>: <b>${V(P.nameEn,'Payer name')}</b><br><i style="color:#2b5f8c">Passport / Emirates ID No.</i>: <b>${V(pid(P),'ID / Passport')}</b><br><i style="color:#2b5f8c">Nationality</i>: <b>${V(n.en,'Nationality')}</b></p>
+ <div class="dbox"><i style="color:#595959">Hereby declare and confirm that all amounts transferred from my personal bank account to Escrow Account No. <b>${CO.main}</b> [Sub-account: ${V(u.sub,'Sub-account')}]</i> managed by <b>${CO.custEn}</b> for the benefit of <b>${CO.nameEn}</b> for the project <b>${CO.projEn}</b>, <i style="color:#595959">related to Unit No. (${V(u.no,'Unit')}), are made solely on behalf of</i> ${esc(D.tpd.hon)} ${V(namesEn(),'Owner name')}, <i style="color:#595959">the sole owner of the unit. I have no ownership, financial or legal interest in it.</i></div>
+ ${TPD_CL.map((c,i)=>`<p><b>${i+1}. ${c[0]}</b> ${c[1]}</p>`).join('')}
+ <p style="margin-top:12px">This declaration is final, binding and irrevocable and is governed by the laws of the <b>United Arab Emirates.</b></p>
+ <p style="margin-top:16px">Signed by: ${V(P.nameEn,'Payer name')}</p><p style="margin-top:16px">Signature:</p><p style="margin-top:16px">Date: ${D.tpd.date?esc(shortD(D.tpd.date)):''}</p></div>`,{border:true})}
+function tTPDC(){const P=D.payer,u=D.unit,said='the said unit';
+ const cl=[['No Ownership:',`The Company is not, and shall not be considered, an owner, co-owner, investor or beneficiary of ${said}.`],['No Financial Claim:','The amounts transferred are not a loan, investment or partnership and give no claim against the unit.'],['Full Waiver:','The Company waives any present or future right, claim or benefit related to this unit.'],['Indemnification:','The Company will indemnify the Developer against any claim arising from its payments.'],['No Interference:','The Company has no right to object to or interfere with any dealing related to the unit.'],['Voluntary Declaration:','This declaration is made knowingly, voluntarily and without coercion.'],
+  P.related?['Disclosure of Related-Party Interest:',`The Company discloses that ${esc(D.tpd.hon)} ${esc(namesEn())}, the beneficiary, is a partner (${esc(P.relShare||'__')}%) of the Company, and that these payments are made with the consent of all partners.`]:['Declaration of No Related-Party Interest:',`The Company has no partnership or management relationship with ${esc(D.tpd.hon)} ${esc(namesEn())}, the beneficiary.`],
+  ['Authority to Sign:',`The undersigned is authorised to sign for the Company in the capacity of ${esc(P.capacity||'________')} as recorded in Trade License No. ${esc(P.tradeLicense||'________')}.`]];
+ return a4(`<div class="dbody" style="font-size:12.5px"><h2 style="color:#1f3864">THIRD-PARTY PAYMENT DECLARATION</h2><p style="text-align:center;font-style:italic;margin:0 0 10px">${CO.projEn} ESC. — ${CO.nameEn}</p>
+ <p style="color:#1f3864;font-style:italic">We, the undersigned company:</p>
+ <p style="line-height:1.6"><i style="color:#1f3864">Company Name:</i> <b>${V(P.companyName,'Company name')}</b><br><i style="color:#1f3864">Trade License No.:</i> <b>${V(P.tradeLicense,'Trade License')}</b><br><i style="color:#1f3864">Commercial Registration No.:</i> <b>${V(P.crNo,'CR No.')}</b><br><i style="color:#1f3864">Place of Registration:</i> <b>${V(P.regPlace,'Place')}</b><br><i style="color:#1f3864">Authorized Signatory:</i> <b><u>${V(P.signatory,'Signatory')}</u></b> · <i style="color:#1f3864">Title:</i> <b>${V(P.title,'Title')}</b></p>
+ <div class="dbox" style="background:#fff8e6;border-color:#262626"><i>Hereby declare that all amounts transferred from our company account to Escrow Account No. <b>${CO.main}</b> [Sub-account: ${V(u.sub,'Sub-account')}] for Unit No. (${V(u.no,'Unit')}) are made solely on behalf of</i> ${V(namesEn(),'Owner name')}<i>, the sole owner of the unit. The Company has no interest in it.</i></div>
+ ${cl.map((c,i)=>`<p style="margin:0 0 3px"><b style="${i>5?'color:#2e74b5':''}">${i+1}. ${c[0]}</b> ${c[1]}</p>`).join('')}
+ <p style="margin-top:12px">Signed by (Authorized Signatory): ${V(P.signatory,'Signatory')}</p><p style="margin-top:14px">Signature &amp; Company Stamp: ______________________</p><p>Date: ${D.tpd.date?esc(shortD(D.tpd.date)):'____________'}</p>
+ <p style="font-size:10.5px;margin-top:10px"><b style="color:#1f3864">Attachments:</b> 1. Trade License copy · 2. Memorandum of Association · 3. Signatory passport and EID</p></div>`,{border:false})}
+function tTPDA(){const P=D.payer,u=D.unit,fem=P.gender==='f',G='#1f6e4c',sir=D.buyers.length>1?'السادة/ ':D.tpd.hon==='Mr.'?'السيد/ ':'السيدة/ ';
+ const it=[['عدم الملكية: ',fem?'لستُ مالكةً أو شريكةً أو مستفيدةً من الوحدة المذكورة بأي شكل.':'لستُ مالكاً أو شريكاً أو مستفيداً من الوحدة المذكورة بأي شكل.'],['عدم المطالبة المالية: ','لا تُعتبر المبالغ المحوّلة قرضاً أو استثماراً أو شراكة ولا تعطي أي حق على الوحدة.'],['التنازل الكامل: ','أتنازل نهائياً عن أي حقوق أو مطالبات حالية أو مستقبلية تتعلق بهذه الوحدة.'],['التعويض: ','أتعهّد بتعويض المطوّر عن أي مطالبات تنشأ عن مدفوعاتي.'],['عدم التدخل: ','لا يحق لي الاعتراض على أي تصرف يتعلق بالوحدة المذكورة.'],['الإقرار الطوعي: ',fem?'صدر هذا الإقرار طواعيةً وأنا مدركة لآثاره القانونية.':'صدر هذا الإقرار طواعيةً وأنا مدرك لآثاره القانونية.']];
+ return a4(`<div class="dar" style="font-size:14.5px;line-height:1.75"><div style="text-align:center;color:${G};font-weight:700;font-size:20px">إقـرار سـداد مـن طـرف ثـالـث</div><div style="text-align:center;color:#555;font-style:italic;font-size:13px;border-bottom:1px solid ${G};padding-bottom:6px;margin-bottom:12px">${CO.projAr} — ${CO.nameAr}</div>
+ <p><b>${fem?'أنا الموقّعة أدناه:':'أنا الموقّع أدناه:'}</b></p><p><b>الاسم:</b> ${V(P.nameAr,'اسم الدافع بالعربي')}<br><b>رقم الجواز / الهوية:</b> ${V(pid(P),'الهوية / الجواز')}<br><b>الجنسية:</b> ${V(natArF(P),'الجنسية')}</p>
+ <p style="text-align:justify">أُقرّ بأن جميع المبالغ المحوّلة من حسابي إلى حساب الضمان رقم <b>${CO.main}</b> [الحساب الفرعي: ${V(u.sub,'الحساب الفرعي')}] لصالح <b>${CO.nameAr}</b> لمشروع <b>${CO.projAr}</b>، والمتعلقة بالوحدة رقم (${V(u.no,'الوحدة')})، إنما تُدفع بالنيابة عن ${sir}${V(namesAr(),'اسم المالك بالعربي')}، المالك الوحيد للوحدة، وليس لي أي مصلحة فيها.</p>
+ ${it.map((x,i)=>`<p style="margin:0 0 6px"><b style="color:${G}">${i+1}. ${x[0]}</b>${x[1]}</p>`).join('')}
+ <p style="margin-top:10px">صدر هذا الإقرار طوعاً وهو نهائي وملزم ويخضع لقوانين <b>دولة الإمارات العربية المتحدة</b>.</p>
+ <p style="margin-top:14px"><b>${fem?'الموقّعة':'الموقّع'}:</b> ${V(P.nameAr,'الاسم')}</p><p><b>التوقيع:</b> ـــــــــــــــــــــــــــ</p><p><b>التاريخ:</b> ${D.tpd.date?esc(slash(D.tpd.date)):'ـــــ / ـــــ / ـــــــ'}</p></div>`,{rtl:true})}
+
+/* ===== 8–9) Arabic memos ===== */
+const mhead=(title,ref,date)=>`<table class="mhead"><tr><td><b style="color:#1a3057">${CO.nameAr}</b><br><small style="color:#888">www.example.com</small></td><td class="tt">${title}</td><td><b>رقم: ${V(ref,'المرجع')}</b><br><b style="color:#1a3057">التاريخ: ${V(slash(date),'__ / __ / ____')}</b></td></tr></table>`;
+const mgrid=(R,L,extra=[])=>{const n=Math.max(R.length,L.length);let h='<table class="mgrid">';for(let i=0;i<n;i++){const r=R[i]||['',''],l=L[i]||['',''];h+=`<tr><td class="l">${r[0]}</td><td class="v">${r[1]}</td><td class="l">${l[0]}</td><td class="v">${l[1]}</td></tr>`}
+ extra.forEach(e=>h+=`<tr><td class="l">${e[0]}</td><td class="v" colspan="3">${e[1]}</td></tr>`);return h+'</table>'};
+const appr=()=>`<div class="appr"><div class="h">المدير العام</div><div style="text-align:center;font-weight:700;margin:4px 0 14px">${esc(CO.gm)}</div><p>التوقيع:</p><p>التاريخ:</p></div>`;
+function tCANCEL(){const b=D.buyers[0]||blankBuyer(),u=D.unit,c=D.cancel;
+ const reason=c.reason||`لم يحضر العميل لإكمال إجراءات الحجز رغم انتهاء فترة السماح، وتم التواصل عدة مرات دون استجابة، وأُرسل إشعار نهائي بتاريخ ${slash(c.noticeDate)||'__ / __ / ____'} دون رد.`;
+ return a4(`<div class="memo">${mhead('مذكرة إلغاء وحدة عقارية',c.ref,c.date)}<p style="text-align:justify">بناءً على بيانات قسم العمليات، واستناداً إلى القوانين واللوائح المنظمة للبيع على الخريطة، وبعد استنفاد وسائل التواصل مع العميل، تقرر إلغاء حجز الوحدة الآتي بيانها:</p>
+ <div class="msec">أولاً: بيانات الوحدة والعميل</div>${mgrid([['اسم المشروع',CO.projAr],['رقم قيد المشروع',CO.projReg],['رقم الوحدة',V(u.no,'رقم الوحدة')],['تاريخ الحجز',V(shortD(D.memo.reserveDate),'تاريخ الحجز')],['أمين الحساب',CO.custAr],['رقم الحساب الفرعي',V(u.sub,'الحساب الفرعي')]],
+  [['اسم العميل',V(namesAr(),'اسم العميل')],['رقم الهوية / الجواز',V(D.buyers.map(pid).filter(Boolean).join(' / '),'الهوية')],['الجنسية',V(natArF(b),'الجنسية')],['مسؤول المبيعات',V(D.memo.sales,'مسؤول المبيعات')],['المبالغ المسددة',V(money(D.memo.paid)?money(D.memo.paid)+' AED':'','المبلغ')],['آلية الإعادة / الاستقطاع',V(c.refund,'—')]])}
+ <div class="msec">ثانياً: سبب الإلغاء</div><p style="text-align:justify">${esc(reason)}</p><p style="color:#555">الأساس النظامي: القوانين واللوائح المنظمة للبيع على الخريطة في الإمارة المعنية.</p>
+ <div class="msec">ثالثاً: الإجراءات المعتمدة</div><ul><li>إلغاء الحجز نهائياً وتغيير حالة الوحدة في النظام إلى متاحة (Available).</li><li>إعادة طرح الوحدة للبيع وفق الإجراءات المعتمدة.</li><li>إشعار الجهة التنظيمية بالإلغاء وفق المتطلبات.</li><li>إخطار قسم الحسابات لإغلاق الملف المالي.</li><li>أرشفة الملف وإخطار الإدارات المعنية.</li></ul>
+ <div class="msec">رابعاً: الاعتماد النهائي</div>${appr()}</div>`,{rtl:true})}
+function tRESTORE(){const b=D.buyers[0]||blankBuyer(),u=D.unit,r=D.restore,oldU=String(r.oldUnit||'').trim(),moved=!!oldU&&oldU!==String(u.no||'').trim(),paid=money(D.memo.paid),sir=b.gender==='f'?'السيدة/ ':'السيد/ ';
+ const reason=r.reason||`بعد صدور قرار إلغاء الحجز رقم ${r.cancelRef||'________'}، تقدّم العميل بطلب لاستكمال الإجراءات وأبدى رغبته في استمرار التعاقد، وبعد مراجعة الموقف واعتماد المدير العام تقرر التراجع عن الإلغاء${moved?` وتحويل الحجز إلى الوحدة رقم ${u.no||'___'}`:''}.`;
+ return a4(`<div class="memo">${mhead('استعادة حجز وحدة عقارية',r.ref,r.date)}<p style="text-align:justify">بموافقة المدير العام، وبناءً على الطلب المقدم من ${sir}${V(namesAr(),'اسم العميل')}، تقرر إلغاء قرار إلغاء الحجز رقم ${V(r.cancelRef,'رقم القرار')} واستعادة الحجز للوحدة رقم ${V(u.no,'رقم الوحدة')}${moved?` بدلاً من الوحدة رقم ${esc(oldU)}`:''}.</p>
+ <div class="msec">أولاً: بيانات الوحدة والعميل</div>${mgrid([['اسم المشروع',CO.projAr],moved?['الوحدة الملغاة',esc(oldU)]:['رقم الوحدة',V(u.no,'رقم الوحدة')],...(moved?[['الوحدة الجديدة',V(u.no,'رقم الوحدة')]]:[]),['تاريخ الحجز',V(shortD(D.memo.reserveDate),'تاريخ الحجز')],['أمين الحساب',CO.custAr]],
+  [['اسم العميل',V(namesAr(),'اسم العميل')],['رقم الهوية / الجواز',V(D.buyers.map(pid).filter(Boolean).join(' / '),'الهوية')],['الجنسية',V(natArF(b),'الجنسية')],['تاريخ إلغاء الحجز',V(shortD(r.cancelDate),'تاريخ الإلغاء')],['مسؤول المبيعات',V(D.memo.sales,'مسؤول المبيعات')]],[['إجمالي الدفعات المستلمة',V(paid?paid+' AED':'','المبلغ')]])}
+ <div class="msec">ثانياً: سبب الاستعادة</div><p style="text-align:justify">${esc(reason)}</p>
+ <div class="msec">ثالثاً: الإجراءات المعتمدة</div><ul><li>إلغاء القرار رقم ${V(r.cancelRef,'رقم القرار')} واستعادة حجز العميل في النظام.</li><li>${moved?`تحويل الحجز إلى الوحدة رقم ${esc(u.no||'___')} وتغيير حالتها إلى محجوزة (Reserved)، وإعادة الوحدة ${esc(oldU)} إلى متاحة (Available).`:`إعادة حالة الوحدة رقم ${esc(u.no||'___')} إلى محجوزة (Reserved).`}</li><li>${moved?'ترحيل':'اعتماد'} إجمالي الدفعات المستلمة وقدرها ${V(paid?paid+' AED':'','المبلغ')} لصالح العميل.</li><li>إشعار الجهة التنظيمية بالتعديل.</li><li>إخطار قسم الحسابات بإعادة فتح الملف المالي.</li></ul>
+ <div class="msec">رابعاً: الاعتماد النهائي</div>${appr()}</div>`,{rtl:true})}
+
+/* ===== 10) SPA addendum ===== */
+function tADD(){const a=D.add,u=D.unit,many=D.buyers.length>1;
+ const H=(en,ar)=>`<tr class="h"><td>${en}</td><td class="ar">${ar}</td></tr>`,R=(en,ar)=>`<tr><td>${en}</td><td class="ar">${ar}</td></tr>`;
+ const p1=`<div style="text-align:center;font-family:Arial,sans-serif;color:#1f3a5f"><div style="font-size:18px;font-weight:700">ملحق تعديلي رقم (${esc(a.no||'1')}) لعقد بيع وحدة عقارية</div><div style="font-size:14px;font-weight:700">Addendum No. (${esc(a.no||'1')}) to the Sale and Purchase Agreement</div><div style="font-size:12px;color:#555;margin:4px 0 10px">Contract No. ${esc(contractNo()||'________')} · Date ${esc(slash(a.date)||'__/__/____')}</div></div>
+ <table class="adtb">${H('Parties','الأطراف')}${R(`<b>First Party (Seller / Developer):</b> ${CO.nameEn}`,`<b>الطرف الأول (البائع / المطوّر):</b> ${CO.nameAr}`)}
+ ${R(`<b>Second Party (${many?'Purchasers':'Purchaser'}):</b> ${V(namesEn(),'Purchaser')}`,`<b>الطرف الثاني (${many?'المشترون':'المشتري'}):</b> ${V(namesAr(),'المشتري')}`)}
+ ${H('Preamble','تمهيد')}${R(`The Parties signed the Original Contract for Unit No. ${V(u.no,'Unit')} in ${CO.projEn}, and have agreed to amend it as set out below.`,`وقّع الطرفان العقد الأصلي للوحدة رقم ${V(u.no,'الوحدة')} في ${CO.projAr}، واتفقا على تعديله وفق ما يلي.`)}
+ ${H('Clause One — Completion Date','البند الأول — تاريخ الإنجاز')}${R(`The expected completion date is amended from ${CO.ho} to ${V(a.completion,'new date')}.`,`يُعدّل تاريخ الإنجاز المتوقع من ${CO.ho} إلى ${V(a.completion,'التاريخ الجديد')}.`)}
+ ${H('Clause Two — Payment Schedule','البند الثاني — جدول السداد')}${R(a.instalNote?esc(a.instalNote)+'. All other installments remain as per the signed schedule.':'No change to the payment schedule; all installments remain as per the signed schedule.',a.instalNote?'يُعدّل جدول السداد وفق الموضّح بالنص الإنجليزي، وتبقى باقي الأقساط كما هي.':'لا تعديل على جدول السداد وتبقى الأقساط كما هي.')}
+ ${H('Clause Three — Original Contract','البند الثالث — العقد الأصلي')}${R('All terms not amended by this Addendum remain in full force. This Addendum forms an integral part of the Original Contract.','تبقى جميع بنود العقد الأصلي غير المعدّلة نافذة، ويُعدّ هذا الملحق جزءًا لا يتجزأ من العقد الأصلي.')}
+ ${H('Clause Four — Governing Law','البند الرابع — القانون الواجب التطبيق')}${R('This Addendum is governed by the laws of the United Arab Emirates.','يخضع هذا الملحق لقوانين دولة الإمارات العربية المتحدة.')}
+ ${H('Clause Five — Language','البند الخامس — اللغة')}${R('This Addendum is made in Arabic and English; the Arabic text prevails in case of discrepancy.','حُرّر هذا الملحق بالعربية والإنجليزية، ويُعتدّ بالنص العربي عند الاختلاف.')}</table>
+ <table style="width:100%;margin-top:22px;text-align:center;font-family:Arial,sans-serif"><tr><td style="width:50%;vertical-align:top"><b style="color:#1f3a5f;text-decoration:underline">${many?'الطرف الثاني (المشترون)':'الطرف الثاني (المشتري)'}</b><br><b style="color:#1f3a5f;text-decoration:underline">${many?'Second Party (Purchasers)':'Second Party (Purchaser)'}</b><br><br>${D.buyers.map(b=>V(b.nameAr,'الاسم')).join('<br>')}<br>Signature: ________________</td><td style="vertical-align:top"><b style="color:#1f3a5f;text-decoration:underline">الطرف الأول (المطوّر)</b><br><b style="color:#1f3a5f;text-decoration:underline">First Party (Developer)</b><br><br>${CO.nameAr}<br>Signature: ________________</td></tr></table>`;
+ return a4(p1,{ref:contractNo()})}
+
+/* ===== 11) Installment deferral request ===== */
+function tDEF(){const d=D.def,NV='#1f3864';const r=(l,v)=>`<tr><th style="background:#edf2f8;color:${NV};font-weight:700;border-left:0">${l}</th><td style="background:#fafbfd">${v}</td></tr>`;
+ return a4(`<div class="dbody" style="font-size:12.5px"><div style="text-align:center;color:#2e74b5;font-weight:700;font-size:17px;border-bottom:1px solid ${NV};padding-bottom:3px">${CO.projEn} Project</div>
+ <p style="margin:8px 0 0"><b>Date:</b> ${V(slash(d.date),'__/__/____')}<br><b>Ref No.:</b> ${V(d.ref,'Ref')}</p><div style="text-align:center;color:${NV};font-weight:700;font-size:17px;margin:10px 0">INSTALLMENT DEFERRAL REQUEST</div>
+ <p><b>To:</b><br>Collection &amp; Finance Department</p><p>I am writing to formally request a deferral of one scheduled installment under my payment plan, and kindly ask for your consideration.</p>
+ <p style="color:${NV};font-weight:700">1. Contract &amp; Unit Details</p><table class="dkv">${r('Client Name',V(namesEn(),'Client name'))}${r('Unit Number',V(D.unit.no,'Unit'))}${r('Contract Number',V(contractNo(),'Contract No.'))}${r('Installment Amount (AED)','<b>'+V(money(d.amount),'Amount')+'</b>')}${r('Original Due Date','<b>'+V(longD(d.dueDate),'Due date')+'</b>')}${r('Requested Deferral Date','<b>'+V(longD(d.newDate),'New date')+'</b>')}${r('Reason for Deferral',V(d.reason,'Reason'))}</table>
+ <p style="color:${NV};font-weight:700">2. Client Undertakings &amp; Commitments</p><ul style="margin:0;padding-left:20px;font-size:11.5px"><li>I will settle the deferred installment in full on the new date without further extension.</li><li>I will continue paying all other installments on their original due dates.</li><li>This request covers only the installment above and does not amend any other term of the SPA.</li><li>Failure to pay on the new date may result in the penalties stated in the SPA.</li><li>All information in this request is accurate and complete.</li></ul>
+ <p style="margin-top:10px">Thank you for your understanding and continued support.</p><p><b>Yours sincerely,</b></p>
+ <table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="height:130px"><td style="border:1px solid #bfbfbf;padding:8px;vertical-align:top;width:50%"><b>Client Name:</b> ${V(namesEn(),'Client name')}<br><br><b>Signature:</b><br><br><b>Date:</b> ${esc(slash(d.date))}</td>
+ <td style="border:1px solid #bfbfbf;padding:8px;vertical-align:top;background:#f0f4fa"><b style="color:#2e74b5">For Official Use Only</b><br>Decision: ☐ Approved ☐ Rejected<br><b>Authorized By:</b> (OPS Manager)<br>${V(d.authBy,'Name')}<br><b>Date:</b><br><b>Signature:</b></td></tr></table></div>`,{ref:d.ref})}
+
+const RENDER={spa:tSPA,res:tRES,kyc:tKYC,noc:tNOC,tpdi:tTPDI,tpdc:tTPDC,tpda:tTPDA,cancel:tCANCEL,restore:tRESTORE,add:tADD,def:tDEF};
+function renderPaper(){$('#pages').innerHTML=RENDER[D.doc]();fit()}
+function fit(){const w=$('#previewWrap').clientWidth-40,s=Math.min(1,w/830);$('#pages').style.transform=s<1?`scale(${s})`:'';$('#pages').style.marginBottom=s<1?`-${(1-s)*$('#pages').scrollHeight}px`:''}
+function renderTabs(){$('#doctabs').innerHTML=DOCS.map(d=>`<button type="button" role="tab" aria-selected="${d.k===D.doc}" data-doc="${d.k}">${d.ar}<small>${d.en}</small></button>`).join('')}
+function all(){renderTabs();renderForm();renderPaper();$('#caseCount').textContent=CASES.length}
+
+/* ===== cases ===== */
+function renderCases(){const q=($('#caseSearch').value||'').trim().toLowerCase();const xs=CASES.filter(c=>!q||(c.unit.no+' '+c.buyers.map(b=>b.nameAr+' '+b.nameEn).join(' ')+' '+(c.payer.nameEn||'')).toLowerCase().includes(q));
+ $('#caseEmpty').hidden=!!xs.length;$('#caseBody').innerHTML=xs.map(c=>`<tr><td class="mono">${esc(c.unit.no)}</td><td>${esc(c.buyers.map(b=>b.nameAr||b.nameEn).join(' / '))}</td><td>${esc(c.payer.kind==='company'?c.payer.companyName:c.payer.nameEn)||'المشتري'}</td><td>${(c.docs||[]).map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</td><td class="mono">${esc(c.saved)}</td><td><button class="btn" type="button" data-open="${c.id}">فتح</button> <button class="btn" type="button" data-del="${c.id}" style="color:var(--err)">حذف</button></td></tr>`).join('')}
+function save(silent){const now=new Date();D.example=false;if(!D.id)D.id='CASE-TWA-'+String(now.getTime()).slice(-6);const i=CASES.findIndex(c=>c.id===D.id);const copy=JSON.parse(JSON.stringify(D));copy.docs=i>=0?(CASES[i].docs||[]):[];
+ copy.saved=now.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});if(i>=0)CASES[i]=copy;else CASES.unshift(copy);persist();$('#caseCount').textContent=CASES.length;$('#exBanner').hidden=true;applyIssues();if(!silent)toast('اتحفظ الملف '+D.id)}
+function logDoc(name){if(!D.id)save(true);const c=CASES.find(x=>x.id===D.id);if(c){c.docs=[...new Set([...(c.docs||[]),name])];persist()}}
+
+/* ===== events ===== */
+const onEdit=e=>{const p=e.target.dataset.p;if(!p)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;set(D,p,v);
+ if(p==='unit.no'){const k=String(v).trim().toUpperCase().replace(/^([A-C])-?(\d{4})$/,'$1-$2');const u=UNITS.find(x=>x.no===k);if(u){Object.assign(D.unit,u);renderForm();renderPaper();const el=document.getElementById('f_unit.no');el&&el.focus();toast('اتملت بيانات الوحدة '+u.no+' من ملف الوحدات');return}}
+ if(e.type==='change'&&(e.target.tagName==='SELECT'||e.target.type==='checkbox'))renderForm();else applyIssues();renderPaper()};
+document.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')onEdit(e)});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onEdit(e)});
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+ if(d.doc){D.doc=d.doc;if(d.doc==='tpdc')D.payer.kind='company';else if(NEEDS_PAYER.has(d.doc))D.payer.kind='person';all();if(innerWidth<=900)setTab('preview');return}
+ if(d.go){const el=document.getElementById('f_'+d.go);if(el){if(innerWidth<=900)setTab('form');el.focus();el.scrollIntoView({block:'center'})}else toast('الخانة دي في تاب تاني');return}
+ if(d.cust){const c=CUST[+d.cust];const i=D.buyers.findIndex(b=>!b.nameEn&&!b.nameAr);const tgt=i>=0?i:D.buyers.length-1;D.buyers[tgt]={...c,share:D.buyers[tgt].share||'100'};renderForm();renderPaper();toast('اتسحبت بيانات '+c.nameAr+' من ملف العملاء');return}
+ if(d.rmb){D.buyers.splice(+d.rmb,1);renderForm();renderPaper();return}
+ if(d.close!==undefined){t.closest('.drawer').hidden=true;return}
+ if(d.open){D=JSON.parse(JSON.stringify(CASES.find(c=>c.id===d.open)));$('#drCases').hidden=true;all();toast('اتفتح الملف '+D.id);return}
+ if(d.del){if(t.dataset.armed){CASES=CASES.filter(c=>c.id!==d.del);persist();renderCases();$('#caseCount').textContent=CASES.length}else{t.dataset.armed='1';t.textContent='متأكد؟'}return}
+ switch(t.id){
+  case 'addBuyer':D.buyers.push(blankBuyer());D.buyers.forEach(b=>b.share=String(+(100/D.buyers.length).toFixed(2)));renderForm();renderPaper();break;
+  case 'bNew':case 'bExNew':D=blankCase(D.doc);all();break;
+  case 'bCases':renderCases();$('#drCases').hidden=false;$('#caseSearch').focus();break;
+  case 'bData':$('#srcGrid').innerHTML=[['الوحدات','Units Master',UNITS.length],['العملاء','Customer Master',CUST.length],['المستندات','Templates',DOCS.length],['الملفات المحفوظة','Cases',CASES.length]].map(s=>`<div class="src"><div class="k">${s[0]}</div><div class="v">${s[2]}</div><div class="k" dir="ltr">${s[1]}</div></div>`).join('');$('#drData').hidden=false;break;
+  case 'bLoad':toast('في النسخة الحقيقية: بيتقري شيت Units وCustomers وPayers ويتحدّث العدد');break;
+  case 'bSave':save();break;
+  case 'bWord':{const errs=validate().filter(x=>x.l==='err').length;if(errs){toast('فيه '+errs+' بيانات ناقصة — كمّلها الأول');return}logDoc(docOf(D.doc).en+' (Word)');toast('في النسخة الحقيقية بيتعمل ملف Word بنفس الصفحات. اتسجل في الملف.');break}
+  case 'bPrint':{const errs=validate().filter(x=>x.l==='err').length;if(errs&&!confirmPrint())return;logDoc(docOf(D.doc).en);document.getElementById('pageCss')?.remove();const st=document.createElement('style');st.id='pageCss';st.textContent=`@page{size:${D.doc==='spa'?'letter':'A4'};margin:0}`;document.head.appendChild(st);window.print();break}
+  case 'tForm':setTab('form');break;case 'tPrev':setTab('preview');break;
+ }});
+let warned=false;function confirmPrint(){if(warned)return true;warned=true;toast('فيه بيانات ناقصة متعلّمة بالأصفر. اضغط طباعة تاني لو عايز تطبع كده.');return false}
+function setTab(t){$('#main').dataset.tab=t;$('#tForm').setAttribute('aria-selected',t==='form');$('#tPrev').setAttribute('aria-selected',t==='preview');if(t==='preview')fit()}
+$('#caseSearch').addEventListener('input',renderCases);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.drawer').forEach(x=>x.hidden=true)});
+addEventListener('resize',fit);
+all();
+}
+</script>
+
+</body>
+</html>

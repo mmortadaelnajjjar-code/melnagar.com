@@ -1,0 +1,1 @@
+import{r as n,j as i}from"./demo-Ct4_D-vm.js";function l({text:t,label:a}){const[r,o]=n.useState(!1);return i.jsx("button",{type:"button",className:"copybtn","aria-label":`Copy ${a||t}`,title:"Copy",onClick:s=>{var e;s.stopPropagation(),(e=navigator.clipboard)==null||e.writeText(t).then(()=>{o(!0),setTimeout(()=>o(!1),1200)})},children:r?"✓":"⧉"})}export{l as C};

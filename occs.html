@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCCS Interactive Demo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213d;--navy2:#0f1b33;--hdr:#13203d;--gold:#c9a92c;--gold2:#d8b93a;--bg:#f2f1ed;--card:#fff;--line:#e3e1da;--ink:#1b2333;--mute:#5d6676;--red:#b3261e;--amber:#a0521d;--green:#2e7d32;--blue:#2c4f8f;--teal:#19c89b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Open Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:58px;padding:0 16px 0 14px;background:var(--hdr);color:#fff;overflow:hidden}
+.top .co{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.1;font-size:14px;width:190px;flex:none}
+.top .co i{font-size:28px;color:var(--gold)}
+.top .sep{width:1px;height:30px;background:#ffffff40;flex:none}
+.top .app{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.top .app b{font-size:24px;color:var(--gold);letter-spacing:.02em}
+.top .app span{font-size:16px}
+.top .deco{position:relative;margin-left:auto;width:230px;height:58px;flex:none}
+.top .deco::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(115deg,transparent 40%,var(--gold) 41%,var(--gold) 55%,transparent 56%)}
+.top .deco svg{position:absolute;right:0;bottom:0;height:46px;width:170px;opacity:.55}
+.top .acts{display:flex;align-items:center;gap:10px;flex:none}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#0c1512;border:0;border-radius:6px;padding:7px 12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.back .bs{display:none}
+.back:hover{filter:brightness(1.08)}
+.badge{background:#f7e2ac;color:#3a2a06;border-radius:4px;padding:3px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.ib{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:transparent;border:0;color:#fff;font-size:22px;position:relative}
+.ib.dot::after{content:"";position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:2px;background:#ff8a00}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:13px}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:186px minmax(0,1fr);min-height:calc(100% - 58px)}
+nav.side{background:var(--navy);color:#e9edf5;padding:12px 8px;display:flex;flex-direction:column;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+nav.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:inherit;text-decoration:none;font-size:13px;margin-bottom:2px}
+nav.side a i{font-size:17px;width:18px;text-align:center}
+nav.side a:hover{background:#ffffff14}
+nav.side a.on{background:var(--gold);color:#13203d;font-weight:600}
+nav.side hr{border:0;border-top:1px solid #ffffff30;margin:8px 4px}
+nav.side a.exec{border:1px solid var(--gold);margin-top:4px}
+nav.side .credit{margin-top:auto;font-size:11px;color:#c8cfdc;padding:10px 6px 0;line-height:1.35}
+main{padding:14px 16px 22px}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ph h1{font-size:27px;font-weight:700;line-height:1.1}
+.ph p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.pa{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid #cfccc2;background:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--navy)}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#13203d}
+.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gr{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.btn.rd{background:#a32d2d;border-color:#a32d2d;color:#fff}
+.btn.w{width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);padding:10px 14px}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(15px,1.35vw,22px);overflow:hidden;text-overflow:ellipsis;font-weight:700;white-space:nowrap;margin-top:2px}
+.kpi.r{border-left-color:var(--red)}.kpi.r b{color:var(--red)}
+.kpi.a{border-left-color:var(--amber)}.kpi.a b{color:var(--amber)}
+.kpi.g{border-left-color:var(--green)}.kpi.g b{color:var(--green)}
+.kpi.y{border-left-color:var(--gold)}
+.kpi small{color:var(--mute);font-size:11px}
+.kpi2{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi2 i{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#f6efd5;color:#a37f12;font-size:20px;flex:none}
+.kpi2 span{font-size:12px;color:var(--mute);display:block}
+.kpi2 b{font-size:clamp(14px,1.2vw,20px);white-space:nowrap}
+.kpi2.t1{background:#eef2fa}.kpi2.t2{background:#fbf4e3}.kpi2.t3{background:#fbeceb}.kpi2.t4{background:#eaf5ec}
+.kpi2.t4 b{color:var(--green)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.pill{border:1px solid #cfccc2;background:#fff;border-radius:6px;padding:6px 16px;font-weight:600;font-size:13px;min-width:90px}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill.gd.on{background:var(--gold);border-color:var(--gold);color:#13203d}
+.search{flex:1;min-width:180px;border:1px solid #cfccc2;border-radius:6px;padding:6px 10px;background:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:10px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.panel h3{font-size:15px;padding:10px 12px}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:8px 12px;font-weight:700;font-size:14px}
+.ttl a,.ttl small{color:var(--gold2);font-size:12px;text-decoration:none;font-weight:600}
+.tw{overflow:auto;max-height:560px}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:left;font-weight:700;font-size:13px;padding:8px 10px;white-space:nowrap;z-index:1}
+td{padding:7px 10px;border-bottom:1px solid #eeece6;font-size:13px;vertical-align:middle}
+tr.rw{cursor:pointer}
+tr.rw:hover td{background:#faf7ec}
+tr.sel td{background:#fbf1d0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.sm{font-size:12px;color:var(--mute);display:block}
+.st{display:inline-block;padding:2px 10px;border-radius:4px;background:#e9e8e3;font-size:12px;font-weight:600;white-space:nowrap}
+.st.ok{background:#dcefe0;color:#1f6b2a}.st.bad{background:#f8dcdc;color:#9b1c1c}.st.warn{background:#fbecd2;color:#8a4b0b}.st.blue{background:#dce6f7;color:#1e3f80}
+.det{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;min-height:420px}
+.det h2{font-size:21px;line-height:1.15}
+.det .ds{color:var(--mute);font-size:13px;margin:3px 0 10px}
+.kv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:4px 10px;font-size:13px;margin-bottom:12px}
+.kv span{background:#f2f1ec;padding:6px 8px;color:var(--mute)}
+.kv b{padding:6px 2px;font-weight:700;overflow-wrap:anywhere}
+.det .foot{margin-top:auto;display:grid;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp{width:100%;border:1px solid #cfccc2;border-radius:6px;padding:8px 10px;background:#fff}
+.inp:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.note{font-size:12px;color:var(--mute);background:#f2f1ec;padding:8px 10px;border-radius:4px}
+.err{color:var(--red);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cardp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cardp h3{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:8px}
+.cardp h3 i{color:#a37f12}
+.cardp table th,.cardp table td{padding:6px 5px;font-size:12px}
+.hb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.hb i{display:block;height:12px;background:var(--navy)}
+.hb i.r{background:#a32d2d}.hb i.o{background:#a3561a}.hb i.gd{background:var(--gold)}.hb i.gn{background:#2e7d32}
+.trk{height:12px;background:#ecebe6;position:relative}.trk i{position:absolute;left:0;top:0;bottom:0;background:#2e7d32}
+.vb{display:flex;align-items:flex-end;gap:8px;height:150px;padding:6px 4px 0;border-bottom:1px solid #ddd}
+.vb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:10px;color:var(--mute)}
+.vb i{display:block;width:70%;background:var(--blue)}
+.vb.two div{flex-direction:row;align-items:flex-end;gap:3px}
+.vb.two i{width:40%}
+.vbl{display:flex;gap:8px;padding:4px;font-size:11px;color:var(--mute)}.vbl span{flex:1;text-align:center}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.donut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none}
+.dl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;font-size:13px;align-items:center}.dl i{width:10px;height:10px}
+.al{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #eeece6;font-size:13px}
+.al i{font-size:18px}
+.al small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.task{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #eeece6;font-size:13px}
+.task input{width:16px;height:16px;accent-color:var(--green)}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.task .st{margin-left:auto}
+.alrt{display:flex;align-items:center;gap:12px;padding:12px;border-left:5px solid var(--red);background:#fdeeee;margin:8px;border-radius:2px}
+.alrt.m{border-left-color:var(--gold);background:#fdf6e4}
+.alrt .tx{flex:1}.alrt b{display:block}.alrt small{color:var(--mute)}
+.unitgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.ug{display:grid;place-items:center;height:32px;border-radius:3px;color:#fff;font-weight:700;font-size:12px;border:2px solid transparent;cursor:pointer}
+.ug.a{background:#2e7d32}.ug.r{background:#c9a92c}.ug.s{background:#2c4f8f}.ug.h{background:#a32d2d}.ug.cur{border-color:#13203d;box-shadow:0 0 0 2px #fff inset}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tab{flex:1;min-width:90px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 8px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tab.on{background:var(--gold);border-color:var(--gold)}
+.tl{display:flex;justify-content:space-between;position:relative;padding:14px 6px 4px}
+.tl::before{content:"";position:absolute;left:20px;right:20px;top:24px;height:2px;background:#cfd6e4}
+.tl div{position:relative;text-align:center;font-size:11px;color:var(--mute);flex:1}
+.tl div i{display:block;width:20px;height:20px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid #9aa6bd}
+.tl div.ok i{background:var(--gold);border-color:var(--gold)}
+.log{font-size:12px;border-bottom:1px solid #eeece6;padding:6px 2px;display:flex;gap:8px}
+.log::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy);margin-top:5px;flex:none}
+.log span{margin-left:auto;color:var(--mute);white-space:nowrap}
+.tpl{padding:7px 10px;border-radius:4px;cursor:pointer;font-size:13px}
+.tpl.on{background:#f8edcb;font-weight:700}
+.tpl small{display:block;font-weight:400;color:var(--mute)}
+.x{color:#c0392b;background:none;border:0;font-size:16px}
+.ok-msg{color:var(--green);font-size:13px;margin:8px 2px}
+.docs-req{display:grid;gap:6px}
+.dr{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 8px;border:1px solid #eeece6;border-radius:4px}
+.dr i{font-size:16px}.dr.ok i{color:var(--green)}.dr.no i{color:#b8b2a2}
+.drop{border:1px dashed #b8b2a2;border-radius:6px;padding:16px;text-align:center;color:var(--mute);background:#fafaf7}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;padding:10px 14px;border-left:4px solid var(--gold);border-radius:4px;font-size:13px;opacity:0;transform:translateY(8px);transition:all .25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.top .deco{display:none}}
+@media(max-width:760px){
+.menu-btn{display:grid}
+.top{gap:8px;padding:0 8px}.top .co{width:auto}.top .co span,.top .sep,.top .app span,.badge,.top .ib.h{display:none}.top .app b{font-size:20px}
+.shell{grid-template-columns:1fr}
+nav.side{position:fixed;top:58px;left:0;bottom:0;width:230px;height:auto;z-index:30;transform:translateX(-100%);transition:transform .2s}
+nav.side.open{transform:none}
+.grid3,.grid2{grid-template-columns:1fr}
+.unitgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.back .bl{display:none}.back .bs{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.toast,nav.side{transition:none}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body>
+<header class="top">
+  <button class="ib menu-btn" id="menuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+  <div class="co"><i class="ti ti-building-skyscraper" aria-hidden="true"></i><span>Real Estate<br>Development</span></div>
+  <div class="sep"></div>
+  <div class="app"><b>OCCS</b><span>&ndash; Operations Command &amp; Control System</span></div>
+  <div class="deco" aria-hidden="true"><svg viewBox="0 0 170 46"><g fill="#3d5a8f"><rect x="10" y="20" width="16" height="26"/><rect x="30" y="8" width="20" height="38"/><rect x="54" y="16" width="14" height="30"/><rect x="72" y="4" width="22" height="42"/><rect x="98" y="14" width="16" height="32"/><rect x="118" y="22" width="18" height="24"/><rect x="140" y="10" width="20" height="36"/></g><g fill="#7f9bd0">
+  <rect x="34" y="12" width="3" height="3"/><rect x="40" y="12" width="3" height="3"/><rect x="34" y="20" width="3" height="3"/><rect x="40" y="20" width="3" height="3"/><rect x="77" y="10" width="3" height="3"/><rect x="84" y="10" width="3" height="3"/><rect x="77" y="18" width="3" height="3"/><rect x="84" y="18" width="3" height="3"/><rect x="144" y="16" width="3" height="3"/><rect x="151" y="16" width="3" height="3"/></g></svg></div>
+  <div class="acts">
+    <a class="back" href="index.html#projects"><span aria-hidden="true">&larr;</span><span class="bl">Back to Portfolio</span><span class="bs">Portfolio</span></a>
+    <span class="badge">Synthetic demo data</span>
+    <button class="ib dot" aria-label="Alerts" data-go="alerts"><i class="ti ti-bell"></i></button>
+    <button class="ib h" aria-label="Reset demo" id="resetBtn" title="Reset demo data"><i class="ti ti-refresh"></i></button>
+    <span class="av" aria-label="Signed in user">MM</span>
+  </div>
+</header>
+<div class="shell">
+<nav class="side" id="side" aria-label="OCCS screens"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmt2=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mAED=n=>'AED '+(n/1e6).toFixed(2)+'M';
+const TODAY=Date.UTC(2026,10,26);
+const dstr=d=>{const x=new Date(d);return String(x.getUTCDate()).padStart(2,'0')+'/'+String(x.getUTCMonth()+1).padStart(2,'0')+'/'+x.getUTCFullYear()};
+const addM=(d,m)=>{const x=new Date(d);x.setUTCMonth(x.getUTCMonth()+m);return x.getTime()};
+const addD=(d,n)=>d+n*864e5;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+let S;
+function build(){
+  let seed=20261126;const R=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(R()*a.length)];
+  const FN=['Omar','Layla','Karim','Sara','Yousef','Mariam','Hassan','Noura','Rami','Huda','Tariq','Aisha','Faris','Dina','Samir','Reem','Adel','Lina','Nabil','Rania','Ziad','Hala','Majed','Salma','Kamal','Yara','Bilal','Nadia','Imran','Leena','Arjun','Priya','Daniel','Elena','Victor','Anna','Chen','Mei','Ivan','Olga'];
+  const LN=['Haddad','Mansour','Khalil','Saleh','Nasser','Farouk','Rahman','Aziz','Qureshi','Hamdan','Sabri','Darwish','Kareem','Shams','Nouri','Zaher','Hijazi','Bakr','Salem','Fakhoury','Menon','Pillai','Novak','Petrov','Wang','Lin','Costa','Romano'];
+  const NAT=['Emirati','Egyptian','Indian','Pakistani','Jordanian','Syrian','Lebanese','Sudanese','Russian','Chinese','British','Filipino','Omani'];
+  const types=['3 BHK','2 BHK','2 BHK','3 BHK','2 BHK','1 BHK','1 BHK','Studio','1 BHK','Studio','1 BHK','2 BHK','Studio'];
+  const area={'Studio':640,'1 BHK':1150,'2 BHK':1650,'3 BHK':2250};
+  const views=['Sea View','Panorama Sea View','Panorama Sea View','Sea View','Partial Sea View','Partial Sea View','City View','City View','City View','City View','Partial Sea View','Partial Sea View','City View'];
+  const psfV={'Sea View':1000,'Panorama Sea View':1200,'Partial Sea View':900,'City View':760};
+  const units=[];
+  for(const T of ['A','B','C'])for(let f=1;f<=28;f++)for(let k=1;k<=13;k++){const no=T+'-'+String(f).padStart(2,'0')+String(k).padStart(2,'0'),t=types[k-1],v=views[k-1],zone=T,ar=Math.round((area[t]+(R()-.5)*120)*100)/100,psf=psfV[v]+({A:0,B:40,C:80})[T]+Math.round(f*2.5),price=Math.round(ar*psf/1000)*1000;
+    units.push({no,tower:T,id:'OPS-TW'+T+'-U-'+no.slice(2),floor:f,zone,type:t,view:v,area:ar,psf,price,status:'Available'})}
+  [['A',160,9,4],['B',98,6,3],['C',47,4,3]].forEach(([T,ns,nr,nh])=>{const idx=units.map((u,i)=>u.tower===T?i:-1).filter(i=>i>=0).sort(()=>R()-.5);
+    idx.slice(0,ns).forEach(i=>units[i].status='Sold');idx.slice(ns,ns+nr).forEach(i=>units[i].status='Reserved');idx.slice(ns+nr,ns+nr+nh).forEach(i=>units[i].status='Hold')});
+  const customers=[];
+  for(let i=0;i<285;i++){const fn=pick(FN),ln=pick(LN);customers.push({id:'CUST-'+String(i+1).padStart(3,'0'),name:fn+' '+ln+' '+pick(LN),nat:pick(NAT),phone:'+971 5'+Math.floor(R()*9)+' XXX XX'+String(Math.floor(R()*90)+10),email:(fn+'.'+ln).toLowerCase()+'@example.com',eid:'784-XXXX-XXXXXXX-'+Math.floor(R()*9),kyc:R()<.9?'Completed':'Pending',addr:'Sample address, Dubai'})}
+  const plans=[['Standard 60/40',[[10,0],[10,1],[40,2],[40,24]]],['50/50 Special Payment Plan',[[10,0],[15,3],[25,9],[50,18]]],['Special Payment Plan (6-Years)',[[10,0],[10,6],[20,18],[20,30],[20,48],[20,72]]]];
+  const contracts=[],inst=[],receipts=[];let rc=0;
+  const sold=units.filter(u=>u.status==='Sold');
+  sold.forEach((u,i)=>{const c=customers[i%285],pl=plans[i%3],bd=addD(TODAY,-Math.floor(R()*({A:385,B:295,C:175})[u.tower])-5),id='OPS-TW'+u.tower+'-PP-'+u.no.slice(2)+'-01';
+    const ct={id,unit:u.no,cust:c.id,value:u.price,plan:pl[0],booked:bd,status:'Active',zone:u.zone,type:u.type,agent:pick(['Sales A','Sales B','Sales C','Direct Sales'])};contracts.push(ct);
+    pl[1].forEach((s,j)=>{const due=addM(bd,s[1]),amt=Math.round(u.price*s[0]/100);let paid=0;
+      if(due<=TODAY){const age=(TODAY-due)/864e5,pp=age>120?.985:age>45?.93:.8;paid=R()<pp?amt:(R()<.5?Math.round(amt*.4):0)}
+      const iid='OPS-TW'+u.tower+'-IS-'+u.no.slice(2)+'-01-'+String(j+1).padStart(2,'0');
+      inst.push({id:iid,contract:id,unit:u.no,cust:c.id,desc:j===0?'Down payment':s[1]>=24?'Post-handover '+String(j).padStart(2,'0'):'Installment '+String(j).padStart(2,'0'),due,amt,paid});
+      if(paid>0){rc++;receipts.push({id:'RC-'+String(rc).padStart(5,'0'),date:Math.min(addD(due,Math.floor(R()*12)),TODAY),contract:id,unit:u.no,cust:c.id,inst:iid,amt:paid,method:pick(['Bank Transfer','Bank Transfer','Cheque','Cheque','Cash','Card']),ref:'REF-26-'+String(10000+rc)})}
+    })});
+  const cheques=[];inst.filter(x=>x.due>TODAY&&x.due<addM(TODAY,8)).slice(0,240).forEach((x,i)=>cheques.push({no:String(100000+Math.floor(R()*899999)),date:x.due,contract:x.contract,cust:x.cust,inst:x.id,bank:pick(['Bank A','Bank B','Bank C','Bank D','Bank E']),amt:x.amt-x.paid,status:i%17===0?'Deposited':'Received'}));
+  const acts=['SPA preparing','Sign SPA - send by email','Payment reminder','Registration - send by email','Amendment addendum','Document check','Restore unit reservation','Payment plan - preparing'];
+  const follows=[];for(let i=0;i<129;i++){const c=contracts[Math.floor(R()*contracts.length)],d=addD(TODAY,-Math.floor(R()*120));const open=R()<.12;follows.push({id:'FU-'+String(i+1).padStart(4,'0'),date:d,contract:c.id,unit:c.unit,cust:c.cust,act:pick(acts),out:open?'Pending':'Completed',next:addD(d,open?Math.floor(R()*14):-1),status:open?'Open':'Closed',pri:pick(['High','Medium','Medium','Low']),owner:'Operations'})}
+  follows.sort((a,b)=>b.date-a.date);
+  const legal=[];const od={};inst.forEach(x=>{if(x.due<TODAY&&x.paid<x.amt){(od[x.contract]=od[x.contract]||{c:x.contract,amt:0,n:0,old:x.due,unit:x.unit,cust:x.cust}).amt+=x.amt-x.paid;od[x.contract].n++;od[x.contract].old=Math.min(od[x.contract].old,x.due)}});
+  Object.values(od).sort((a,b)=>b.amt-a.amt).slice(0,20).forEach((o,i)=>legal.push({id:'OPS-LR-'+String(i+1).padStart(4,'0'),contract:o.c,unit:o.unit,cust:o.cust,amt:o.amt,n:o.n,days:Math.round((TODAY-o.old)/864e5),old:o.old,status:i%4===0?'Notice drafted':'Pre-notice review',approval:i%4===0?'Requested':'Not requested',open:true}));
+  const cancels=[];units.filter(u=>u.status==='Available').slice(0,8).forEach((u,i)=>{const coll=Math.round(u.price*(.05+R()*.2)/10)*10,settled=i%3!==0;cancels.push({id:'TW'+u.tower+'-CAN-'+u.no.slice(2)+'-01',unit:u.no,cust:customers[200+i].id,value:u.price,coll,forf:settled?Math.round(coll*.25):0,ref:0,pending:settled?0:coll,status:settled?'Settled':'Not Settled'})});
+  const cats=['Accounting credit verification','Missing payment plan','Duplicate source contract number','Contract financial difference'];
+  const recon=[];for(let i=0;i<64;i++){const c=contracts[Math.floor(R()*contracts.length)],cat=i<30?cats[0]:pick(cats),diff=cat==='Contract financial difference'?Math.round(R()*40)*1000:0;recon.push({id:'RC-'+(cat[0]==='A'?'ACC':cat[0]==='M'?'PLAN':cat[0]==='D'?'CONID':'CON')+'-'+String(300-i).padStart(5,'0'),cat,contract:c.id,unit:c.unit,diff,pri:cat===cats[0]?'Medium':'High',status:'Open - Pending Verification',team:cat===cats[0]?'Accounting':'Operations'})}
+  const docTypes=['Sales Offer','Reservation Form','Customer Information (CI)','KYC Form','Emirates ID','Passport','Payment Plan','SPA','Receipt','Addendum','NOC','Registration Certificate'];
+  const docs={};contracts.forEach((c,i)=>{docs[c.id]=docTypes.filter(()=>R()<.7)});
+  const resched=[{id:'RS-0003',inst:inst[40].id,contract:inst[40].contract,cur:inst[40].due,prop:addM(inst[40].due,1),reason:'Customer requested one month for salary transfer',by:'Operations',status:'Pending'},{id:'RS-0002',inst:inst[95].id,contract:inst[95].contract,cur:inst[95].due,prop:addM(inst[95].due,2),reason:'Mortgage disbursement pending',by:'Operations',status:'Approved'},{id:'RS-0001',inst:inst[150].id,contract:inst[150].contract,cur:inst[150].due,prop:addM(inst[150].due,3),reason:'Exceeds two-month limit',by:'Sales',status:'Rejected'}];
+  const log=[];const LA=[['Document uploaded','EID','OPS-TWA-CUST-055-EID-01.pdf'],['Document uploaded','PASS','OPS-TWA-CUST-055-PASS-01.pdf'],['Document uploaded','PPL','OPS-TWA-0301-01-PPL-01.pdf'],['Document uploaded','SO','OPS-TWA-0301-01-SO-01.pdf'],['Reservation activated','Contract status','Reserved → Active'],['Unit updated','Unit','Reserved → Sold'],['Discount above 5% approved by Control','Discount','0 → 6.0%']];
+  LA.forEach((a,i)=>log.push({t:addD(TODAY,-1)-i*240000,what:a[0],det:a[1]+': '+a[2],rec:contracts[0].id,by:'control.user@example.com'}));
+  const users=[{n:'Mohamed Mortady',e:'user.one@example.com',r:'Control',a:true},{n:'Operations Manager',e:'user.two@example.com',r:'Control',a:true},{n:'Omar Ashour',e:'user.three@example.com',r:'Control',a:true}];
+  const templates=plans.map(p=>({name:p[0],steps:p[1].map((s,j)=>({label:j===0?'Down payment':'Installment '+j,pct:s[0],m:s[1]}))}));
+  return {units,customers,contracts,inst,receipts,cheques,follows,legal,cancels,recon,docs,docTypes,resched,log,users,templates,ignored:[],tasks:{t3:true,t4:true},sel:{}};
+}
+S=build();
+
+const custOf=id=>S.customers.find(c=>c.id===id)||{};
+const ctOf=id=>S.contracts.find(c=>c.id===id);
+const unitOf=no=>S.units.find(u=>u.no===no);
+function logIt(what,det,rec){S.log.unshift({t:Date.now(),what,det,rec,by:'control.user@example.com'})}
+function totals(zone){const cs=S.contracts.filter(c=>c.status==='Active'&&(!zone||c.zone===zone)),ids=new Set(cs.map(c=>c.id));const val=cs.reduce((a,c)=>a+c.value,0),col=S.receipts.filter(r=>ids.has(r.contract)).reduce((a,r)=>a+r.amt,0);return {cs,val,col,out:val-col,rate:val?col/val*100:0}}
+function overdue(){return S.inst.filter(x=>x.due<TODAY&&x.paid<x.amt)}
+function dueSoon(){return S.inst.filter(x=>x.due>=TODAY&&x.due<=addD(TODAY,7)&&x.paid<x.amt)}
+function instStatus(x){if(x.paid>=x.amt)return 'Paid';if(x.due<TODAY)return 'Overdue';if(x.paid>0)return 'Partial';if(x.due<=addD(TODAY,7))return 'Due soon';return 'Upcoming'}
+const stCls=s=>/Paid|Completed|Active|Available|Approved|Settled|Cleared|Closed|Verified/.test(s)?'ok':/Overdue|Cancelled|Bounced|Rejected|Not Settled|High|Hold/.test(s)?'bad':/Pending|Partial|Due|Reserved|Medium|Open|Requested|drafted/.test(s)?'warn':/Sold|Deposited|Received|Upcoming/.test(s)?'blue':'';
+const st=s=>`<span class="st ${stCls(s)}">${esc(s)}</span>`;
+
+const NAV=[['command','Command Center','ti-gauge'],['units','Inventory Control','ti-building'],['contracts','Contract Management','ti-file-text'],['customers','Customers','ti-users'],['installments','Installments','ti-file-invoice'],['receipts','Receipts Register','ti-receipt'],['cheques','Cheque Management','ti-credit-card'],['follow','Follow-up Center','ti-clock'],['legal','Legal Notices','ti-scale'],['cancellations','Cancellations','ti-currency-dollar'],['reconciliation','Reconciliation','ti-list-check'],['plans','Payment Plans','ti-calendar-event'],['reschedule','Rescheduling','ti-calendar-repeat'],['docs','Documents','ti-folder'],['reports','Reports & Analytics','ti-chart-bar'],['-'],['admin','Administration','ti-settings'],['executive','Executive Dashboard','ti-chart-histogram','exec'],['alerts','Alerts Center','ti-bell']];
+const ALIAS={contract:'contracts','contract-360':'contracts',alerts:'alerts',rescheduling:'reschedule',documents:'docs',cancel:'cancellations'};
+function navHtml(cur){return NAV.map(n=>n[0]==='-'?'<hr>':`<a href="#${n[0]}" class="${cur===n[0]?'on':''} ${n[3]||''}"><i class="ti ${n[2]}" aria-hidden="true"></i>${esc(n[1])}</a>`).join('')+'<div class="credit">Designed &amp; Developed by<br>Mohamed Mortady &amp; Omar Ashour<br>OCCS &middot; Portfolio demo edition</div>'}
+
+const ph=(t,s,actions='')=>`<div class="ph"><div><h1>${t}</h1><p>${s}</p></div><div class="pa">${actions}</div></div>`;
+const kpi=(l,v,c='',sm='')=>`<div class="kpi ${c}"><span>${l}</span><b>${v}</b>${sm?`<small>${sm}</small>`:''}</div>`;
+const kv=pairs=>`<div class="kv">${pairs.map(p=>`<span>${esc(p[0])}</span><b>${p[2]?p[1]:esc(p[1])}</b>`).join('')}</div>`;
+const pills=(name,list,cur,cls='')=>`<div class="pills">${list.map(x=>`<button class="pill ${cls} ${x===cur?'on':''}" data-pill="${name}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+const LIMIT=150;
+
+function listView(o){
+  const f=S.sel[o.key+'_f']||o.filters[0],q=(S.sel[o.key+'_q']||'').toLowerCase();
+  let rows=o.rows.filter(r=>o.match(r,f));
+  if(q)rows=rows.filter(r=>o.text(r).toLowerCase().includes(q));
+  let cur=rows.find(r=>o.id(r)===S.sel[o.key])||rows[0];
+  const shown=rows.slice(0,LIMIT);
+  const tb=shown.map(r=>`<tr class="rw ${cur&&o.id(r)===o.id(cur)?'sel':''}" data-row="${esc(o.id(r))}" data-key="${o.key}">${o.cells(r)}</tr>`).join('')||`<tr><td colspan="${o.cols.length}" style="padding:20px;color:var(--mute)">No records for this filter.</td></tr>`;
+  return ph(o.title,o.sub,o.actions||'')+`<div class="kpis">${o.kpis}</div>`+
+   `<div class="split"><div><div class="pills">${o.filters.map(x=>`<button class="pill ${x===f?'on':''}" data-pill="${o.key}_f" data-v="${esc(x)}">${esc(x)}</button>`).join('')}${o.search?`<input class="search" placeholder="${o.search}" data-q="${o.key}_q" value="${esc(S.sel[o.key+'_q']||'')}" aria-label="Search">`:''}</div>
+   <div class="panel"><div class="tw"><table><thead><tr>${o.cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${tb}</tbody></table></div>${rows.length>LIMIT?`<div class="note" style="border-radius:0">Showing ${LIMIT} of ${fmt(rows.length)} records. Use the search to narrow down.</div>`:''}</div></div>
+   <div class="det">${cur?o.detail(cur):'<p class="ds">Select a record.</p>'}</div></div>`;
+}
+const open360=c=>`<button class="btn g" data-open360="${esc(c)}">Open Contract 360&deg;</button>`;
+
+const V={};
+V.command=()=>{
+  const z=S.sel.zone||'All Towers',zn=z==='All Towers'?null:z.split(' ')[1],t=totals(zn);
+  const us=S.units.filter(u=>!zn||u.zone===zn),cnt=s=>us.filter(u=>u.status===s).length;
+  const zones=['A','B','C'].map(Z=>{const u=S.units.filter(x=>x.zone===Z),tt=totals(Z);return {Z,n:u.length,av:u.filter(x=>x.status==='Available').length,rs:u.filter(x=>x.status==='Reserved').length,so:u.filter(x=>x.status==='Sold').length,val:tt.val,rate:tt.rate,col:tt.col,out:tt.out}});
+  const sold=cnt('Sold'),res=cnt('Reserved'),av=cnt('Available'),hold=cnt('Hold'),pct=(sold+res)/us.length*100;
+  const months=[];for(let i=5;i>=0;i--){const d=new Date(addM(TODAY,-i)),k=d.getUTCFullYear()+'-'+d.getUTCMonth();months.push({l:MON[d.getUTCMonth()],v:S.receipts.filter(r=>{const x=new Date(r.date);return x.getUTCFullYear()+'-'+x.getUTCMonth()===k&&(!zn||ctOf(r.contract).zone===zn)}).reduce((a,r)=>a+r.amt,0)})}
+  const mx=Math.max(...months.map(m=>m.v),1),od=overdue(),ds=dueSoon(),chq=S.cheques.filter(c=>c.status==='Received'&&c.date<=addD(TODAY,2));
+  const zmax=Math.max(...zones.map(x=>x.out),1);
+  const donut=(parts)=>{let a=0;const C=2*Math.PI*48;return `<svg viewBox="0 0 120 120" role="img" aria-label="Unit occupancy"><circle cx="60" cy="60" r="48" fill="none" stroke="#e5e3dc" stroke-width="16"/>${parts.map(p=>{const len=p.v*C;const s=`<circle cx="60" cy="60" r="48" fill="none" stroke="${p.c}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-a}" transform="rotate(-90 60 60)"/>`;a+=len;return s}).join('')}<text x="60" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2333">${pct.toFixed(1)}%</text><text x="60" y="74" text-anchor="middle" font-size="8" fill="#5d6676">Sold + Reserved</text></svg>`};
+  const al=[[od.length+' overdue installments (AED '+fmt(od.reduce((a,x)=>a+x.amt-x.paid,0))+')','Today','ti-alert-triangle','#b3261e','installments'],[ds.length+' installments due in next 7 days (AED '+fmt(ds.reduce((a,x)=>a+x.amt-x.paid,0))+')','7 days','ti-clock','#c9a92c','installments'],[chq.length+' cheques due for deposit','Today','ti-info-circle','#2c4f8f','cheques']];
+  const recent=[...S.contracts].sort((a,b)=>b.booked-a.booked).slice(0,4);
+  return `<div class="ph"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-gauge" style="font-size:30px;color:#a37f12"></i><div><h1>Command Center</h1><p>Towers A, B &amp; C &ndash; Operations Overview &middot; 1,092 units</p></div></div><div class="pa" style="align-items:center"><span class="sm" style="display:inline">Tower:</span>${['All Towers','Tower A','Tower B','Tower C'].map(x=>`<button class="pill ${x===z?'on':''}" data-pill="zone" data-v="${x}">${x}</button>`).join('')}<span class="pill" style="min-width:auto">Period &nbsp;<b>Nov 2026</b></span></div></div>
+  <div class="kpis">
+   <div class="kpi2"><i class="ti ti-building"></i><div><span>Total Units</span><b>${us.length}</b></div></div>
+   <div class="kpi2 t1"><i class="ti ti-file-text"></i><div><span>Active Contracts</span><b>${t.cs.length}</b></div></div>
+   <div class="kpi2"><i class="ti ti-users"></i><div><span>Customers</span><b>${new Set(t.cs.map(c=>c.cust)).size}</b></div></div>
+   <div class="kpi2 t2"><i class="ti ti-coins"></i><div><span>Contract Value</span><b>${mAED(t.val)}</b></div></div>
+   <div class="kpi2 t1"><i class="ti ti-wallet"></i><div><span>Collected to Date</span><b>${mAED(t.col)}</b></div></div>
+   <div class="kpi2 t3"><i class="ti ti-chart-line"></i><div><span>Outstanding</span><b>${mAED(t.out)}</b></div></div>
+   <div class="kpi2 t4"><i class="ti ti-percentage"></i><div><span>Collection Rate</span><b>${t.rate.toFixed(1)}%</b></div></div>
+  </div>
+  <div class="grid3">
+   <div class="cardp"><h3><i class="ti ti-building"></i>Tower Performance</h3><div style="overflow:auto"><table><thead><tr><th>Tower</th><th class="num">Units</th><th class="num">Avail.</th><th class="num">Res.</th><th class="num">Sold</th><th class="num">Value (AED)</th><th class="num">Coll.</th></tr></thead><tbody>${zones.map(x=>`<tr><td class="nw">Tower ${x.Z}</td><td class="num">${x.n}</td><td class="num">${x.av}</td><td class="num">${x.rs}</td><td class="num">${x.so}</td><td class="num">${fmt(x.val)}</td><td class="num"><span class="st ok">${x.rate.toFixed(1)}%</span></td></tr>`).join('')}<tr style="background:#fbf1d0;font-weight:700"><td>Total</td><td class="num">${S.units.length}</td><td class="num">${zones.reduce((a,x)=>a+x.av,0)}</td><td class="num">${zones.reduce((a,x)=>a+x.rs,0)}</td><td class="num">${zones.reduce((a,x)=>a+x.so,0)}</td><td class="num">${fmt(totals().val)}</td><td class="num">${totals().rate.toFixed(1)}%</td></tr></tbody></table></div></div>
+   <div class="cardp"><h3><i class="ti ti-chart-donut"></i>Unit Occupancy</h3><div class="donut">${donut([{v:sold/us.length,c:'#2c4f8f'},{v:res/us.length,c:'#c9a92c'},{v:hold/us.length,c:'#a32d2d'}])}<div class="dl"><i style="background:#2c4f8f"></i><span>Sold</span><b>${sold}</b><i style="background:#c9a92c"></i><span>Reserved</span><b>${res}</b><i style="background:#cfccc2"></i><span>Available</span><b>${av}</b><i style="background:#a32d2d"></i><span>Hold</span><b>${hold}</b></div></div></div>
+   <div class="cardp"><h3><i class="ti ti-coins"></i>Collections Performance</h3><b style="font-size:20px">AED ${fmt(t.col)}</b><div class="sm">of AED ${fmt(t.val)} &middot; ${t.rate.toFixed(1)}%</div><div class="trk" style="margin:8px 0"><i style="width:${t.rate}%;background:var(--gold)"></i></div><div class="vb" style="height:96px">${months.map(m=>`<div><i style="height:${m.v/mx*100}%"></i></div>`).join('')}</div><div class="vbl">${months.map(m=>`<span>${m.l}</span>`).join('')}</div></div>
+   <div class="cardp"><h3><i class="ti ti-chart-bar"></i>Collections vs Outstanding</h3><div class="vb two">${zones.map(x=>`<div><i style="height:${x.col/zmax*100}%;background:#2c4f8f" title="Collected ${mAED(x.col)}"></i><i style="height:${x.out/zmax*100}%;background:#c9a92c" title="Outstanding ${mAED(x.out)}"></i></div>`).join('')}</div><div class="vbl">${zones.map(x=>`<span>Tower ${x.Z}</span>`).join('')}</div><div class="lg"><span><i style="background:#2c4f8f"></i>Collected</span><span><i style="background:#c9a92c"></i>Outstanding</span></div></div>
+   <div class="cardp"><h3><i class="ti ti-file-text"></i>Contracts by Status</h3>${(()=>{const a=S.contracts.filter(c=>c.status==='Active').length,c=S.cancels.length,tot=a+c;return `<div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#a32d2d" stroke-width="16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#2e7d32" stroke-width="16" stroke-dasharray="${a/tot*301.6} 301.6" transform="rotate(-90 60 60)"/><text x="60" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2333">${tot}</text><text x="60" y="76" text-anchor="middle" font-size="8" fill="#5d6676">Contracts</text></svg><div class="dl"><i style="background:#2e7d32"></i><span>Active</span><b>${a}</b><i style="background:#a32d2d"></i><span>Cancelled</span><b>${c}</b></div></div>`})()}</div>
+   <div class="cardp"><h3><i class="ti ti-bell"></i>Alerts &amp; Notifications <span class="st bad" style="margin-left:auto">3</span></h3>${al.map(a=>`<div class="al" data-go="${a[4]}" style="cursor:pointer"><i class="ti ${a[2]}" style="color:${a[3]}"></i>${esc(a[0])}<small>${a[1]} &rsaquo;</small></div>`).join('')}</div>
+   <div class="cardp"><h3><i class="ti ti-file-text"></i>Recent Contracts</h3><table><thead><tr><th>Contract</th><th>Unit</th><th class="num">Value</th><th>Status</th></tr></thead><tbody>${recent.map(c=>`<tr class="rw" data-open360="${c.id}"><td class="nw">${c.id}</td><td>${c.unit}</td><td class="num">${fmt(c.value)}</td><td>${st(c.status)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="cardp"><h3><i class="ti ti-checkbox"></i>My Tasks</h3>${[['t1','Follow up overdue installments ('+od.length+')','High'],['t2','Deposit due cheques ('+chq.length+')','High'],['t3','Process rescheduling requests ('+S.resched.filter(r=>r.status==='Pending').length+')','Medium'],['t4','Complete customer follow-ups','Medium']].map(t=>`<label class="task ${S.tasks[t[0]]?'done':''}"><input type="checkbox" data-task="${t[0]}" ${S.tasks[t[0]]?'checked':''}><span>${esc(t[1])}</span>${st(t[2])}</label>`).join('')}</div>
+   <div class="cardp"><h3><i class="ti ti-history"></i>Recent Activity</h3>${S.log.slice(0,5).map(l=>`<div class="log">${esc(l.what)} &ndash; ${esc(l.det.split(': ').pop())}<span>${Math.max(1,Math.round((TODAY-l.t)/864e5))} d ago</span></div>`).join('')}</div>
+  </div>`;
+};
+V.executive=()=>{
+  const z=S.sel.ezone||'All Towers',zn=z==='All Towers'?null:z.split(' ')[1],t=totals(zn),us=S.units.filter(u=>!zn||u.zone===zn);
+  const months=[];for(let i=5;i>=0;i--){const d=new Date(addM(TODAY,-i)),y=d.getUTCFullYear(),m=d.getUTCMonth(),ids=new Set(t.cs.map(c=>c.id));months.push({l:MON[m],a:S.receipts.filter(r=>{const x=new Date(r.date);return x.getUTCFullYear()===y&&x.getUTCMonth()===m&&ids.has(r.contract)}).reduce((s,r)=>s+r.amt,0),tg:S.inst.filter(x=>{const q=new Date(x.due);return q.getUTCFullYear()===y&&q.getUTCMonth()===m&&ids.has(x.contract)}).reduce((s,x)=>s+x.amt,0)})}
+  const mx=Math.max(...months.flatMap(m=>[m.a,m.tg]),1),ach=months.reduce((s,m)=>s+m.a,0)/Math.max(1,months.reduce((s,m)=>s+m.tg,0))*100,od=overdue();
+  const cnt=s=>us.filter(u=>u.status===s).length;
+  return `<div class="ph"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-chart-histogram" style="font-size:30px;color:#a37f12"></i><div><h1>Executive Dashboard</h1><p>Towers A, B &amp; C &middot; sales, inventory and collections at a glance</p></div></div><div class="pa">${['All Towers','Tower A','Tower B','Tower C'].map(x=>`<button class="pill ${x===z?'on':''}" data-pill="ezone" data-v="${x}">${x}</button>`).join('')}<button class="btn" data-go="command">Command Center</button></div></div>
+  <div class="kpis">
+   <div class="kpi2"><i class="ti ti-building"></i><div><span>Total Units</span><b>${us.length}</b><span>Sold ${cnt('Sold')} &middot; Reserved ${cnt('Reserved')}</span></div></div>
+   <div class="kpi2"><i class="ti ti-square-check"></i><div><span>Available Units</span><b style="color:var(--green)">${cnt('Available')}</b><span>${(cnt('Available')/us.length*100).toFixed(1)}% of inventory</span></div></div>
+   <div class="kpi2"><i class="ti ti-file-text"></i><div><span>Active Contracts</span><b>${t.cs.length}</b><span>${new Set(t.cs.map(c=>c.cust)).size} customers</span></div></div>
+   <div class="kpi2"><i class="ti ti-coins"></i><div><span>Sales Value</span><b>${mAED(t.val)}</b><span>active contracts</span></div></div>
+   <div class="kpi2"><i class="ti ti-wallet"></i><div><span>Collected</span><b style="color:var(--green)">${mAED(t.col)}</b><span>${t.rate.toFixed(1)}% collection rate</span></div></div>
+   <div class="kpi2"><i class="ti ti-alert-triangle"></i><div><span>Outstanding</span><b style="color:var(--red)">${mAED(t.out)}</b><span>Overdue AED ${fmt(od.reduce((a,x)=>a+x.amt-x.paid,0)/1000)}K</span></div></div>
+  </div>
+  <div class="grid3">
+   <div class="panel" style="grid-column:span 2"><div class="ttl">Collections Performance &middot; Actual vs Target<small>Achievement ${ach.toFixed(1)}%</small></div><div style="padding:10px"><div class="vb two" style="height:190px">${months.map(m=>`<div><i style="height:${m.tg/mx*100}%;background:#d9dde6" title="Target AED ${fmt(m.tg)}"></i><i style="height:${m.a/mx*100}%;background:var(--gold)" title="Actual AED ${fmt(m.a)}"></i></div>`).join('')}</div><div class="vbl">${months.map(m=>`<span>${m.l}</span>`).join('')}</div><div class="lg"><span><i style="background:#d9dde6"></i>Target (installments due)</span><span><i style="background:var(--gold)"></i>Actual collected</span></div></div></div>
+   <div class="panel"><div class="ttl">Smart Alerts<small>3 active</small></div><div style="padding:4px">${[[od.length+' overdue installments','Today',''],[dueSoon().length+' installments due in next 7 days','7 days','m'],[S.cheques.filter(c=>c.status==='Received'&&c.date<=addD(TODAY,2)).length+' cheques due for deposit','Today','m']].map(a=>`<div class="alrt ${a[2]}"><div class="tx"><b>${esc(a[0])}</b><small>${a[1]}</small></div></div>`).join('')}</div></div>
+   <div class="panel"><div class="ttl">Recent Contracts<a href="#contracts">View all</a></div><div class="tw" style="max-height:260px"><table><tbody>${[...t.cs].sort((a,b)=>b.booked-a.booked).slice(0,8).map(c=>`<tr class="rw" data-open360="${c.id}"><td class="nw">${c.id}</td><td>${c.unit}</td><td class="num">${(c.value/1e6).toFixed(1)}M</td><td>${st(c.status)}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="panel"><div class="ttl">Collections by Tower</div><div style="padding:10px 12px">${['A','B','C'].map(Z=>{const tt=totals(Z),u=S.units.filter(x=>x.zone===Z);return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>Tower ${Z}</b><b>${tt.rate.toFixed(1)}%</b></div><div class="sm">${u.filter(x=>x.status==='Sold').length} sold / ${u.length}</div><div class="trk" style="margin:4px 0"><i style="width:${tt.rate}%;background:var(--gold)"></i></div><div class="sm">Collected ${mAED(tt.col)} &middot; Outstanding ${mAED(tt.out)}</div></div>`}).join('')}</div></div>
+   <div class="panel"><div class="ttl">Quick Access</div><div class="grid3" style="padding:10px;gap:6px">${[['Alerts','ti-bell','alerts'],['Inventory','ti-building','units'],['Contracts','ti-file-text','contracts'],['Cheque desk','ti-credit-card','cheques'],['Collections','ti-coins','installments'],['Reports','ti-chart-bar','reports']].map(q=>`<button class="btn" data-go="${q[2]}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px"><i class="ti ${q[1]}" style="font-size:20px"></i>${q[0]}</button>`).join('')}</div></div>
+  </div>`;
+};
+V.alerts=()=>{
+  const od=overdue(),ds=dueSoon(),chq=S.cheques.filter(c=>c.status==='Received'&&c.date<=addD(TODAY,2)),rs=S.units.filter(u=>u.status==='Reserved');
+  const all=[{k:'od',t:od.length+' overdue installments (AED '+fmt(od.reduce((a,x)=>a+x.amt-x.paid,0))+')',p:'High',w:'Today',g:'installments',c:'Collections'},{k:'ds',t:ds.length+' installments due in next 7 days (AED '+fmt(ds.reduce((a,x)=>a+x.amt-x.paid,0))+')',p:'Medium',w:'7 days',g:'installments',c:'Collections'},{k:'cq',t:chq.length+' cheques due for deposit',p:'Medium',w:'Today',g:'cheques',c:'Cheques'},{k:'rs',t:rs.length+' reserved units to review',p:'Low',w:'This week',g:'units',c:'Reservations'}];
+  const f=S.sel.alf||'All',ig=S.ignored;const open=all.filter(a=>!ig.find(i=>i.k===a.k)&&(f==='All'||(f==='Priority'?a.p==='High':a.c===f)));
+  const cnt=p=>all.filter(a=>a.p===p&&!ig.find(i=>i.k===a.k)).length;
+  return `<div class="ph"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-bell" style="font-size:30px;color:#a37f12"></i><div><h1>Alerts Center</h1><p>Every open alert in one place &middot; ignore an alert for 7, 15 or 30 days, or permanently</p></div></div></div>
+  <div class="kpis">${kpi('High priority',cnt('High'),'r')}${kpi('Medium',cnt('Medium'),'a')}${kpi('Low',cnt('Low'))}${kpi('Ignored',ig.length)}</div>
+  ${pills('alf',['All','Priority','Reservations','Collections','Cheques'],f)}
+  <div class="split"><div class="panel"><div class="ttl">Open alerts<small>${open.length} shown</small></div>${open.map(a=>`<div class="alrt ${a.p==='High'?'':'m'}"><div class="tx"><b>${esc(a.t)}</b><small>${a.p} priority &middot; ${a.w}</small></div><button class="btn n" data-go="${a.g}">Open</button><select class="btn" data-ignore="${a.k}" aria-label="Ignore alert"><option value="">Ignore</option><option>7 days</option><option>15 days</option><option>30 days</option><option>Permanently</option></select></div>`).join('')||'<p class="note" style="margin:10px">No open alerts in this view.</p>'}</div>
+  <div class="panel"><div class="ttl">Ignored alerts</div><div style="padding:10px">${ig.map(i=>`<div class="al">${esc(all.find(a=>a.k===i.k).t)}<small>${esc(i.d)}</small><button class="btn" data-unignore="${i.k}">Restore</button></div>`).join('')||'<p class="sm">Nothing ignored.</p>'}</div></div></div>`;
+};
+V.units=()=>{
+  const f=S.sel.uf||'All',ty=S.sel.ut||'All',tw=S.sel.utw||'All',q=(S.sel.uq||'').toLowerCase(),mn=+S.sel.umin||0,mx=+S.sel.umax||0;
+  let us=S.units.filter(u=>(f==='All'||u.status===f)&&(ty==='All'||u.type===ty)&&(tw==='All'||'Tower '+u.tower===tw)&&(!q||(u.no+' '+u.view+' '+u.id).toLowerCase().includes(q))&&(!mn||u.price>=mn)&&(!mx||u.price<=mx));
+  const cur=unitOf(S.sel.unit)||us[0]||S.units[0],cnt=s=>S.units.filter(u=>u.status===s).length,zc=Z=>{const u=S.units.filter(x=>x.zone===Z);return u.filter(x=>x.status==='Available').length+'/'+u.length};
+  const tabU=S.sel.utab||'Details',ct=S.contracts.find(c=>c.unit===cur.no);
+  const floorUnits=S.units.filter(u=>u.floor===cur.floor&&u.tower===cur.tower);
+  const tabBody=tabU==='Details'?kv([['Unit ID',cur.id],['Tower / Floor','Tower '+cur.tower+' · Floor '+cur.floor],['Type',cur.type],['View',cur.view],['Area (sq.ft)',fmt2(cur.area)],['List price','AED '+fmt(cur.price)],['Price / sq.ft','AED '+fmt(cur.psf)]]):tabU==='Contract'?(ct?kv([['Contract',ct.id],['Customer',custOf(ct.cust).name],['Value','AED '+fmt(ct.value)],['Plan',ct.plan],['Booked',dstr(ct.booked)]])+open360(ct.id):'<p class="note">No contract on this unit.</p>'):`<p class="note">${tabU} for unit ${cur.no} open in Contract 360&deg;.</p>`;
+  return `<div class="ph"><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h1>Inventory Control</h1><p>Towers A, B &amp; C &middot; ${S.units.length} units &middot; availability, pricing and holds</p></div><div class="pa"><a class="btn" href="availability.html" style="text-decoration:none;color:inherit">Availability page</a><button class="btn g" data-act="newunit">+ New Unit</button><button class="btn" data-act="refresh">Refresh</button></div></div>
+  <div class="kpis">${kpi('Total Units',S.units.length,'y')}${kpi('Available',cnt('Available'),'g')}${kpi('Reserved',cnt('Reserved'),'a')}${kpi('Sold / Contracted',cnt('Sold'))}${kpi('On Hold',cnt('Hold'),'r')}${kpi('Available value','AED '+(S.units.filter(u=>u.status==='Available').reduce((a,u)=>a+u.price,0)/1e6).toFixed(2)+'M')}${kpi('Avail. Tower A / B / C',S.units.filter(u=>u.zone==='A'&&u.status==='Available').length+' / '+S.units.filter(u=>u.zone==='B'&&u.status==='Available').length+' / '+S.units.filter(u=>u.zone==='C'&&u.status==='Available').length)}</div>
+  <div class="pills"><input class="search" placeholder="Search unit no., view, ID" data-q="uq" value="${esc(S.sel.uq||'')}" aria-label="Search units">${['All','Available','Reserved','Sold','Hold'].map(x=>`<button class="pill ${x===f?'on':''}" data-pill="uf" data-v="${x}" style="min-width:70px">${x}</button>`).join('')}<span class="sm" style="display:inline">Tower</span>${['All','Tower A','Tower B','Tower C'].map(x=>`<button class="pill gd ${x===tw?'on':''}" data-pill="utw" data-v="${x}" style="min-width:64px">${x}</button>`).join('')}<span class="sm" style="display:inline">Type</span>${['All','1 BHK','2 BHK','3 BHK','Studio'].map(x=>`<button class="pill gd ${x===ty?'on':''}" data-pill="ut" data-v="${x}" style="min-width:60px">${x}</button>`).join('')}<input class="search" style="flex:0 1 110px;min-width:90px" placeholder="Min AED" data-q="umin" value="${esc(S.sel.umin||'')}" aria-label="Minimum price"><input class="search" style="flex:0 1 110px;min-width:90px" placeholder="Max AED" data-q="umax" value="${esc(S.sel.umax||'')}" aria-label="Maximum price"></div>
+  <div class="split"><div class="panel"><div class="ttl">Units <small>(${us.length} shown)</small></div><div class="tw"><table><thead><tr><th>Unit</th><th>Floor</th><th>Tower</th><th>Type</th><th>View</th><th class="num">Area sq.ft</th><th class="num">Price (AED)</th><th class="num">AED/sq.ft</th><th>Status</th></tr></thead><tbody>${us.slice(0,LIMIT).map(u=>`<tr class="rw ${u.no===cur.no?'sel':''}" data-unit="${u.no}"><td><b>${u.no}</b></td><td>${u.floor}</td><td>${u.zone}</td><td class="nw">${u.type}</td><td class="nw">${u.view}</td><td class="num">${fmt2(u.area)}</td><td class="num">${fmt(u.price)}</td><td class="num">${fmt(u.psf)}</td><td>${st(u.status)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="det"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>Unit ${cur.no}</h2>${st(cur.status)}</div><p class="ds">${cur.id} &middot; Tower ${cur.tower} &middot; Floor ${cur.floor} &middot; ${cur.type}</p>
+  <div class="row2" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px"><button class="btn n" data-act="edit">Edit</button><button class="btn g" data-uact="Hold">Hold</button><button class="btn" data-uact="Available">Release</button><button class="btn" data-utab="History">History</button></div>
+  ${cur.status==='Available'?'<button class="btn gr w" data-uact="Reserved" style="margin-bottom:8px">+ Book this unit</button>':''}
+  <div class="tabs">${['Details','Contract','Installments','Receipts','Docs','History'].map(x=>`<button class="tab ${x===tabU?'on':''}" data-utab="${x}" style="min-width:60px;flex:1 1 auto;padding:5px">${x}</button>`).join('')}</div>${tabBody}
+  <h3 style="font-size:15px;margin:6px 0">Floor location &middot; Floor ${cur.floor}</h3><div class="lg" style="margin:0 0 6px"><span><i style="background:#2e7d32"></i>Avail.</span><span><i style="background:#c9a92c"></i>Res.</span><span><i style="background:#2c4f8f"></i>Sold</span><span><i style="background:#a32d2d"></i>Hold</span></div>
+  <div class="unitgrid">${floorUnits.map(u=>`<button class="ug ${({Available:'a',Reserved:'r',Sold:'s',Hold:'h'})[u.status]} ${u.no===cur.no?'cur':''}" data-unit="${u.no}" aria-label="Unit ${u.no} ${u.status}">${u.no.slice(-2)}</button>`).join('')}</div></div></div>`;
+};
+V.contracts=()=>{
+  const q=(S.sel.cq||'').toLowerCase();const list=S.contracts.filter(c=>!q||(c.id+' '+c.unit+' '+custOf(c.cust).name).toLowerCase().includes(q));
+  const c=ctOf(S.sel.contract)||list[0]||S.contracts[0],cu=custOf(c.cust),u=unitOf(c.unit),is=S.inst.filter(x=>x.contract===c.id),rc=S.receipts.filter(r=>r.contract===c.id),col=rc.reduce((a,r)=>a+r.amt,0),rate=col/c.value*100,tab=S.sel.ctab||'Overview';
+  const tl=['Booking','First Payment','Current Due','Next Due','Final Payment'].map((l,i)=>{const done=i===0||(i===1&&is[0]&&is[0].paid>=is[0].amt)||(i===2&&is.filter(x=>x.due<TODAY).every(x=>x.paid>=x.amt));return `<div class="${done?'ok':''}"><i></i>${i===0?dstr(c.booked)+'<br>':''}${l}</div>`}).join('');
+  const instT=`<table><thead><tr><th>#</th><th>Due date</th><th class="num">Installment</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>${is.map((x,i)=>`<tr><td>${i+1}</td><td class="nw">${dstr(x.due)}</td><td class="num">${fmt(x.amt)}</td><td class="num">${fmt(x.paid)}</td><td class="num">${fmt(x.amt-x.paid)}</td><td>${st(instStatus(x))}</td></tr>`).join('')}</tbody></table>`;
+  const payT=`<table><thead><tr><th>Receipt</th><th>Date</th><th class="num">Amount</th><th>Mode</th></tr></thead><tbody>${rc.map(r=>`<tr><td>${r.id}</td><td class="nw">${dstr(r.date)}</td><td class="num">${fmt(r.amt)}</td><td>${r.method}</td></tr>`).join('')||'<tr><td colspan="4" class="sm">No payments yet.</td></tr>'}</tbody></table>`;
+  const body=tab==='Overview'?`<div class="grid3">
+    <div class="panel"><div class="ttl"><span><i class="ti ti-user"></i> Customer Profile</span></div><div style="padding:8px">${kv([['Customer Name',cu.name],['Nationality',cu.nat],['ID / Passport No.',cu.eid],['Mobile',cu.phone],['Email',cu.email]])}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-file-text"></i> Contract Summary</span></div><div style="padding:8px">${kv([['Contract No.',c.id],['Booking Date',dstr(c.booked)],['Sale Price','AED '+fmt(c.value)],['Payment Plan',c.plan],['Installments',is.length],['Sales Agent',c.agent]])}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-chart-line"></i> Contract Progress</span></div><div style="padding:10px"><div style="display:flex;justify-content:space-between"><span class="sm">Collected</span><b>${rate.toFixed(1)}%</b></div><div class="trk" style="margin:6px 0 10px"><i style="width:${rate}%;background:var(--gold)"></i></div>${kv([['Collected','AED '+fmt(col)],['Outstanding','AED '+fmt(c.value-col)],['Total Value','AED '+fmt(c.value)]])}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-building"></i> Unit Information</span></div><div style="padding:8px">${kv([['Tower','Tower '+u.zone],['Unit No.',u.no],['Type',u.type],['Area (sq.ft)',fmt2(u.area)],['Floor',u.floor],['View',u.view],['Status',st(u.status),1]])}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-file-invoice"></i> Installment Plan</span></div><div class="tw" style="max-height:260px">${instT}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-receipt"></i> Recent Payments</span><button class="btn g" style="padding:3px 8px" data-go="installments">+ Record Payment</button></div><div class="tw" style="max-height:260px">${payT}</div></div>
+    <div class="panel" style="grid-column:span 2"><div class="ttl"><span><i class="ti ti-timeline"></i> Contract Timeline</span></div><div class="tl">${tl}</div></div>
+    <div class="panel"><div class="ttl"><span><i class="ti ti-history"></i> Activity History</span></div><div style="padding:6px 10px">${S.log.filter(l=>l.rec===c.id).slice(0,5).map(l=>`<div class="log">${esc(l.what)}<span>${dstr(l.t)}</span></div>`).join('')||'<p class="sm">No logged activity.</p>'}</div></div>
+  </div>`:tab==='Installments'?`<div class="panel"><div class="tw">${instT}</div></div>`:tab==='Payments'?`<div class="panel"><div class="tw">${payT}</div></div>`:tab==='Documents'?`<div class="panel" style="padding:12px">${docsBlock(c.id)}</div>`:`<div class="panel" style="padding:12px"><p class="note">${tab} for ${c.id} in the demo edition.</p></div>`;
+  return `<div class="ph"><h1>Contract 360&deg;</h1><div class="pa" style="flex:1;justify-content:flex-end"><input class="search" style="max-width:340px" placeholder="Search by contract no., customer, unit" data-q="cq" value="${esc(S.sel.cq||'')}" list="ctl" aria-label="Search contracts"><datalist id="ctl">${list.slice(0,40).map(x=>`<option value="${x.id}">`).join('')}</datalist><button class="btn g" data-go="units">+ New Contract</button><button class="btn" data-act="edit">Edit</button><button class="btn" data-act="refresh">Refresh</button></div></div>
+  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-bottom:8px"><div class="cardp" style="display:flex;gap:12px;align-items:center"><i class="ti ti-building-skyscraper" style="font-size:52px;color:#2c4f8f"></i><div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:18px">${c.id}</b>${st(c.status)}</div><div class="sm"><i class="ti ti-user"></i> ${esc(cu.name)}</div><div class="sm"><i class="ti ti-mail"></i> ${esc(cu.email)}</div></div></div>
+  <div class="cardp" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px">${[['Tower','Tower '+u.zone],['Unit',u.no],['Type',u.type],['Total Value','AED '+fmt(c.value)],['Collected','AED '+fmt(col)],['Outstanding','AED '+fmt(c.value-col)],['Collection Rate',rate.toFixed(1)+'%']].map((p,i)=>`<div><span class="sm">${p[0]}</span><b style="font-size:${i>2?14:18}px;${i===5?'color:var(--red)':''}" class="nw">${p[1]}</b></div>`).join('')}</div></div>
+  <div class="tabs">${[['Overview','ti-gauge'],['Installments','ti-file-invoice'],['Payments','ti-coins'],['Cheques','ti-credit-card'],['Follow-up','ti-clock'],['Documents','ti-folder'],['Activity','ti-history'],['Timeline','ti-calendar']].map(t=>`<button class="tab ${t[0]===tab?'on':''}" data-ctab="${t[0]}"><i class="ti ${t[1]}"></i>${t[0]}</button>`).join('')}</div>${body}`;
+};
+V.customers=()=>{const ct=c=>S.contracts.filter(x=>x.cust===c.id);return listView({key:'cust',title:'Customers',sub:'Customer master &middot; KYC, contacts and linked contracts',actions:'<button class="btn g" data-act="sp">Open list in SharePoint</button>',
+  kpis:kpi('Customers',S.customers.length)+kpi('KYC verified',S.customers.filter(c=>c.kyc==='Completed').length,'g')+kpi('KYC pending',S.customers.filter(c=>c.kyc==='Pending').length,'a')+kpi('Nationalities',new Set(S.customers.map(c=>c.nat)).size),
+  filters:['All','Verified','Pending'],match:(c,f)=>f==='All'||(f==='Verified'?c.kyc==='Completed':c.kyc==='Pending'),search:'Search name, ID or nationality',text:c=>c.id+' '+c.name+' '+c.nat,rows:[...S.customers].sort((a,b)=>a.name.localeCompare(b.name)),id:c=>c.id,
+  cols:[['Client ID'],['Name'],['Nationality'],['Phone'],['KYC']],cells:c=>`<td><b>${c.id}</b></td><td>${esc(c.name)}</td><td>${c.nat}</td><td class="nw">${c.phone}</td><td>${st(c.kyc)}</td>`,
+  detail:c=>{const cs=ct(c),ids=new Set(cs.map(x=>x.id)),col=S.receipts.filter(r=>ids.has(r.contract)).reduce((a,r)=>a+r.amt,0);return `<h2>${esc(c.name)}</h2><p class="ds">${c.id} &middot; ${cs.length?'Active Buyer':'Prospect'}</p>${kv([['Nationality',c.nat],['Emirates ID',c.eid],['Passport','XX'+c.id.slice(-3)+'XXXX'],['Phone',c.phone],['Email',c.email],['Address',c.addr],['KYC',c.kyc],['Contracts',cs.map(x=>x.id).join(', ')||'-'],['Contract value',fmt(cs.reduce((a,x)=>a+x.value,0))],['Collected',fmt(col)],['Follow-ups',S.follows.filter(f=>f.cust===c.id).length]])}<div class="foot">${cs[0]?open360(cs[0].id):''}</div>`}})};
+V.installments=()=>{const od=overdue(),ds=dueSoon(),out=S.inst.reduce((a,x)=>a+x.amt-x.paid,0),col=S.receipts.reduce((a,r)=>a+r.amt,0);
+ return listView({key:'inst',title:'Installments',sub:'Payment schedule of active contracts &middot; record payments &middot; request rescheduling',actions:'<button class="btn" data-act="refresh">Refresh data</button>',
+  kpis:kpi('Overdue ('+od.length+')',fmt(od.reduce((a,x)=>a+x.amt-x.paid,0)),'r')+kpi('Due in 7 days ('+ds.length+')',fmt(ds.reduce((a,x)=>a+x.amt-x.paid,0)),'a')+kpi('Outstanding balance (AED)',fmt(out))+kpi('Collected to date (AED)',fmt(col),'g'),
+  filters:['All','Overdue','Due soon','Partial','Upcoming','Paid'],match:(x,f)=>f==='All'||instStatus(x)===f,search:'Search contract, unit, customer',text:x=>x.contract+' '+x.unit+' '+custOf(x.cust).name,rows:[...S.inst].sort((a,b)=>a.due-b.due),id:x=>x.id,
+  cols:[['Due date'],['Contract / customer'],['Unit'],['Due (AED)','num'],['Paid (AED)','num'],['Status']],cells:x=>`<td class="nw">${dstr(x.due)}</td><td>${x.contract}<span class="sm">${esc(custOf(x.cust).name)}</span></td><td>${x.unit}</td><td class="num">${fmt(x.amt)}</td><td class="num">${fmt(x.paid)}</td><td>${st(instStatus(x))}</td>`,
+  detail:x=>`<div style="display:flex;justify-content:space-between;gap:8px"><h2 style="font-size:18px">${x.id}</h2>${st(instStatus(x))}</div><p class="ds">${x.contract} &middot; Unit ${x.unit}</p>${kv([['Customer',custOf(x.cust).name],['Description',x.desc],['Due date',dstr(x.due)],['Due amount',fmt2(x.amt)],['Paid',fmt2(x.paid)],['Balance',fmt2(x.amt-x.paid)]])}
+  ${x.paid<x.amt?`<h3 style="font-size:16px;margin-bottom:6px">Record payment</h3><div class="row2"><input class="inp" id="payAmt" value="${(x.amt-x.paid).toFixed(2)}" inputmode="decimal" aria-label="Amount"><input class="inp" id="payDate" value="2026-11-26" aria-label="Date"></div><input class="inp" id="payRef" placeholder="Receipt / cheque reference" style="margin:6px 0" aria-label="Reference"><div class="pills">${['Bank Transfer','Cheque','Cash','Card'].map(m=>`<button class="pill ${m===(S.sel.pm||'Bank Transfer')?'on':''}" data-pill="pm" data-v="${m}" style="min-width:70px;flex:1">${m}</button>`).join('')}</div><p class="err" id="payErr"></p>`:'<p class="note">Fully paid.</p>'}
+  <div class="foot"><div class="row2">${x.paid<x.amt?`<button class="btn g" data-pay="${x.id}">Save payment</button>`:''}<button class="btn n" data-resched="${x.id}">Reschedule</button></div>${open360(x.contract)}</div>`})};
+V.receipts=()=>{const col=S.receipts.reduce((a,r)=>a+r.amt,0),mo=S.receipts.filter(r=>new Date(r.date).getUTCMonth()===10&&new Date(r.date).getUTCFullYear()===2026).reduce((a,r)=>a+r.amt,0);
+ const months=[];for(let i=0;i<12;i++){const d=new Date(addM(TODAY,-i));months.push({l:MON[d.getUTCMonth()]+' '+d.getUTCFullYear(),v:S.receipts.filter(r=>{const x=new Date(r.date);return x.getUTCFullYear()===d.getUTCFullYear()&&x.getUTCMonth()===d.getUTCMonth()}).reduce((a,r)=>a+r.amt,0)})}const mx=Math.max(...months.map(m=>m.v),1);
+ return listView({key:'rc',title:'Receipts',sub:'All collections recorded against Tower A, B and C contracts',actions:'<button class="btn g" data-go="installments">Record a payment</button>',
+  kpis:kpi('Total collected (AED)',fmt(col))+kpi('This month (AED)',fmt(mo))+kpi('Receipts',S.receipts.length)+kpi('Not linked to an installment',S.receipts.filter(r=>!r.inst).length,'a'),
+  filters:['All','Bank Transfer','Cheque','Cash','Card'],match:(r,f)=>f==='All'||r.method===f,search:'Search contract, unit, customer',text:r=>r.contract+' '+r.unit+' '+custOf(r.cust).name+' '+r.ref,rows:[...S.receipts].sort((a,b)=>b.date-a.date),id:r=>r.id,
+  cols:[['Date'],['Contract / customer'],['Unit'],['Amount (AED)','num'],['Method'],['Reference']],cells:r=>`<td class="nw">${dstr(r.date)}</td><td>${r.contract}<span class="sm">${esc(custOf(r.cust).name)}</span></td><td>${r.unit}</td><td class="num">${fmt2(r.amt)}</td><td class="nw">${r.method}</td><td class="nw sm" style="display:table-cell">${r.ref}</td>`,
+  detail:r=>`<h2 style="font-size:18px">${r.id}</h2><p class="ds"></p>${kv([['Date',dstr(r.date)],['Contract',r.contract],['Customer',custOf(r.cust).name],['Installment',r.inst],['Amount (AED)',fmt2(r.amt)],['Method',r.method],['Type','Installment']])}${open360(r.contract)}<h3 style="font-size:15px;margin:14px 0 6px">Collections &middot; last 12 months</h3>${months.map(m=>`<div class="hb"><span>${m.l}</span><i style="width:${m.v/mx*100}%"></i><span class="num">${fmt(m.v)}</span></div>`).join('')}`})};
+V.cheques=()=>{const c=S.cheques,sum=a=>a.reduce((s,x)=>s+x.amt,0),by=s=>c.filter(x=>x.status===s);
+ return listView({key:'chq',title:'Received Cheques',sub:'Post-dated cheques: receive &middot; deposit &middot; clear &middot; bounce',actions:'<button class="btn g" data-act="newchq">+ New cheque</button>',
+  kpis:kpi('In hand &middot; to deposit ('+by('Received').length+')',fmt(sum(by('Received'))))+kpi('Due within 2 days ('+by('Received').filter(x=>x.date<=addD(TODAY,2)).length+')',fmt(sum(by('Received').filter(x=>x.date<=addD(TODAY,2)))),'a')+kpi('Deposited ('+by('Deposited').length+')',fmt(sum(by('Deposited'))))+kpi('Cleared ('+by('Cleared').length+')',fmt(sum(by('Cleared'))),'g')+kpi('Bounced ('+by('Bounced').length+')',fmt(sum(by('Bounced'))),'r'),
+  filters:['Received','All','Deposited','Cleared','Bounced'],match:(x,f)=>f==='All'||x.status===f,rows:[...c].sort((a,b)=>a.date-b.date),id:x=>x.no,text:x=>x.no+x.contract,
+  cols:[['Cheque date'],['No.'],['Contract / customer'],['Bank'],['Amount (AED)','num'],['Status']],cells:x=>`<td class="nw">${dstr(x.date)}</td><td>${x.no}</td><td>${x.contract}<span class="sm">${esc(custOf(x.cust).name)}</span></td><td>${x.bank}</td><td class="num">${fmt2(x.amt)}</td><td>${st(x.status)}</td>`,
+  detail:x=>`<div style="display:flex;justify-content:space-between;gap:8px"><h2>Cheque ${x.no}</h2>${st(x.status)}</div><p class="ds"></p>${kv([['Contract',x.contract],['Customer',custOf(x.cust).name],['Installment',x.inst],['Bank',x.bank],['Cheque date',dstr(x.date)],['Amount (AED)',fmt2(x.amt)],['Received','Import &middot; PDC Register',1],['Deposited',x.dep?dstr(x.dep):''],['Cleared',x.clr?dstr(x.clr):''],['Bounce reason',x.why||'']])}
+  <div class="foot"><div class="row2"><button class="btn n" data-chq="Deposited" data-no="${x.no}">Mark deposited</button><button class="btn gr" data-chq="Cleared" data-no="${x.no}">Mark cleared</button></div><input class="inp" id="bounceWhy" placeholder="Bounce reason" aria-label="Bounce reason"><p class="err" id="chqErr"></p><div class="row2"><button class="btn rd" data-chq="Bounced" data-no="${x.no}">Mark bounced</button>${open360(x.contract).replace('btn g','btn')}</div></div>`})};
+V.follow=()=>{const f=S.follows;return listView({key:'fu',title:'Follow-up Center',sub:'Customer activities, outcomes and next actions',actions:'<button class="btn g" data-act="logfu">+ Log follow-up</button><button class="btn g" data-act="sp">Open list in SharePoint</button>',
+  kpis:kpi('Activities',f.length)+kpi('Due today / overdue',f.filter(x=>x.status==='Open'&&x.next<=TODAY).length,'r')+kpi('Next 7 days',f.filter(x=>x.status==='Open'&&x.next>TODAY&&x.next<=addD(TODAY,7)).length,'a')+kpi('Open',f.filter(x=>x.status==='Open').length)+kpi('Closed',f.filter(x=>x.status==='Closed').length,'g'),
+  filters:['All','Open','Closed'],match:(x,fl)=>fl==='All'||x.status===fl,rows:f,id:x=>x.id,text:x=>x.id,
+  cols:[['Date'],['Customer'],['Activity'],['Outcome'],['Next'],['Status']],cells:x=>`<td class="nw">${dstr(x.date)}</td><td><b>${esc(custOf(x.cust).name)}</b></td><td>${esc(x.act)}</td><td>${x.out}</td><td class="nw">${dstr(x.next)}</td><td>${st(x.status)}</td>`,
+  detail:x=>`<h2>${esc(custOf(x.cust).name)}</h2><p class="ds">${x.id} &middot; ${x.contract}</p>${kv([['Unit',x.unit],['Activity',x.act],['Date',dstr(x.date)],['Outcome',x.out],['Next action',dstr(x.next)],['Priority',x.pri],['Owner',x.owner],['Status',x.status],['Notes','Reviewed by Operations']])}<div class="foot">${x.status==='Open'?`<button class="btn gr" data-closefu="${x.id}">Mark closed</button>`:''}${open360(x.contract)}</div>`})};
+V.legal=()=>{const l=S.legal;return listView({key:'lg',title:'Legal Notices',sub:'Overdue cases, notices and approvals',actions:'<button class="btn g" data-act="sp">Open list in SharePoint</button>',
+  kpis:kpi('Cases',l.length)+kpi('Overdue amount (AED)',fmt(l.reduce((a,x)=>a+x.amt,0)),'r')+kpi('Avg days overdue',Math.round(l.reduce((a,x)=>a+x.days,0)/Math.max(1,l.length)),'a')+kpi('Pending approval',l.filter(x=>x.approval!=='Approved').length),
+  filters:['All','Open','Closed'],match:(x,f)=>f==='All'||(f==='Open'?x.open:!x.open),rows:l,id:x=>x.id,text:x=>x.id,
+  cols:[['Case'],['Customer'],['Unit'],['Overdue (AED)','num'],['Days','num'],['Notice status']],cells:x=>`<td><b>${x.id}</b></td><td>${esc(custOf(x.cust).name)}</td><td>${x.unit}</td><td class="num">${fmt(x.amt)}</td><td class="num">${x.days} d</td><td>${st(x.status)}</td>`,
+  detail:x=>`<h2>${esc(custOf(x.cust).name)}</h2><p class="ds">${x.id} &middot; ${x.contract}</p>${kv([['Record type','Internal pre-notice review'],['Unit',x.unit],['Overdue (AED)',fmt(x.amt)],['Installments',x.n],['Days overdue',x.days],['Oldest due',dstr(x.old)],['Notice status',x.status],['Approval',x.approval],['Case status',x.open?'Open - Verification Required':'Closed']])}<div class="foot">${x.approval==='Not requested'?`<button class="btn n" data-legal="${x.id}">Request approval</button>`:''}${open360(x.contract)}</div>`})};
+V.cancellations=()=>{const c=S.cancels,s=k=>c.reduce((a,x)=>a+x[k],0);return listView({key:'can',title:'Cancellation &amp; Refunds',sub:'Cancelled contracts, forfeits, refunds and settlement',actions:'<button class="btn g" data-act="sp">Open list in SharePoint</button>',
+  kpis:kpi('Cancellations',c.length)+kpi('Collected (AED)',fmt(s('coll')))+kpi('Forfeited (AED)',fmt(s('forf')),'g')+kpi('Refunded (AED)',fmt(s('ref')),'a')+kpi('Pending (AED)',fmt(s('pending')),'r'),
+  filters:['All','Settled','Pending'],match:(x,f)=>f==='All'||(f==='Settled'?x.status==='Settled':x.status!=='Settled'),rows:c,id:x=>x.id,text:x=>x.id,
+  cols:[['ID'],['Customer'],['Unit'],['Value (AED)','num'],['Pending (AED)','num'],['Settlement']],cells:x=>`<td class="nw">${x.id}</td><td>${esc(custOf(x.cust).name)}</td><td>${x.unit}</td><td class="num">${fmt(x.value)}</td><td class="num">${fmt(x.pending)}</td><td>${st(x.status)}</td>`,
+  detail:x=>`<h2>${esc(custOf(x.cust).name)}</h2><p class="ds">${x.id}</p>${kv([['Unit',x.unit],['Reason','Contract cancelled'],['Contract value',fmt(x.value)],['Collected',fmt(x.coll)],['Forfeited',fmt(x.forf)],['Refunded',fmt(x.ref)],['Pending',fmt(x.pending)],['Settlement',x.status],['Review',x.status==='Settled'?'Closed':'Review Required']])}<div class="foot">${x.status!=='Settled'?`<button class="btn gr" data-settle="${x.id}">Mark settled</button>`:''}</div>`})};
+V.reconciliation=()=>{const r=S.recon;return listView({key:'rec',title:'Reconciliation',sub:'Operations vs accounting differences to review',actions:'<button class="btn g" data-act="sp">Open list in SharePoint</button>',
+  kpis:kpi('Issues',r.length)+kpi('Open',r.filter(x=>x.status.startsWith('Open')).length,'r')+kpi('High priority',r.filter(x=>x.pri==='High').length,'a')+kpi('Total difference (AED)',fmt(r.reduce((a,x)=>a+x.diff,0))),
+  filters:['All','High','Medium','Low'],match:(x,f)=>f==='All'||x.pri===f,rows:r,id:x=>x.id,text:x=>x.id,
+  cols:[['ID'],['Category'],['Unit'],['Difference','num'],['Priority'],['Review']],cells:x=>`<td class="nw">${x.id}</td><td>${x.cat}</td><td>${x.unit}</td><td class="num">${fmt(x.diff)}</td><td>${x.pri}</td><td>${st(x.status)}</td>`,
+  detail:x=>`<h2>${x.cat}</h2><p class="ds">${x.id} &middot; ${x.contract}</p>${kv([['Unit',x.unit],['Installment',x.contract.replace('PP','IS')+'-01'],['Ops amount',fmt(x.diff)],['Unified amount','0'],['Difference',fmt(x.diff)],['Priority',x.pri],['Owner team',x.team],['Review',x.status],['Action',x.cat==='Accounting credit verification'?'Verify amount against signed schedule':'Correct the source record']])}<div class="foot">${x.status.startsWith('Open')?`<button class="btn gr" data-resolve="${x.id}">Mark resolved</button>`:''}${open360(x.contract)}</div>`})};
+V.plans=()=>{const t=S.templates[S.sel.tpl||0],tot=t.steps.reduce((a,s)=>a+s.pct,0),c=ctOf(S.sel.genId),prev=S.sel.prev;
+ return ph('Payment Plans','Templates (steps of % with month offset) &middot; preview and generate the installment schedule of a contract','<button class="btn" data-act="sp">Open templates list</button>')+
+ `<div class="grid3" style="align-items:start"><div class="panel" style="padding-bottom:10px"><h3>Templates</h3>${S.templates.map((x,i)=>`<div class="tpl ${i===(S.sel.tpl||0)?'on':''}" data-tpl="${i}">${esc(x.name)}<small>${x.steps.reduce((a,s)=>a+s.pct,0)}% &middot; ${x.steps.length} steps</small></div>`).join('')}
+ <h3 style="margin-top:14px">Add a step</h3><div style="padding:0 10px;display:grid;gap:6px"><input class="inp" id="stLabel" placeholder="Down payment" aria-label="Step label"><div class="row2"><input class="inp" id="stPct" placeholder="%" inputmode="decimal" aria-label="Percent"><input class="inp" id="stM" placeholder="Months after start" inputmode="numeric" aria-label="Months after start"></div><p class="err" id="stErr"></p><button class="btn g" data-act="addstep">+ Add step</button></div></div>
+ <div class="panel"><h3>Steps &middot; ${esc(t.name)} &nbsp;(total ${tot}%)</h3><table><thead><tr><th>#</th><th>Step</th><th class="num">%</th><th>Timing</th><th></th></tr></thead><tbody>${t.steps.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.label)}</td><td class="num">${s.pct}%</td><td>Month ${s.m}</td><td><button class="x" data-delstep="${i}" aria-label="Remove step">&times;</button></td></tr>`).join('')}</tbody></table><p class="${tot===100?'ok-msg':'err'}" style="padding:0 10px">${tot===100?'&check; Template totals 100%.':'Template totals '+tot+'%. It must total 100% before use.'}</p></div>
+ <div class="panel"><h3>Generate schedule</h3><div style="padding:0 10px;display:grid;gap:6px"><input class="inp" id="genId" placeholder="Contract Plan ID" value="${esc(S.sel.genId||'')}" list="ctl2" aria-label="Contract Plan ID"><datalist id="ctl2">${S.contracts.slice(0,40).map(x=>`<option value="${x.id}">`).join('')}</datalist><div class="note">${c?'Contract value AED '+fmt(c.value)+' &middot; booked '+dstr(c.booked):S.sel.genId?'Contract not found':'Enter a contract plan ID'}</div><input class="inp" id="genStart" placeholder="Start date YYYY-MM-DD (blank = booking date)" aria-label="Start date"><div class="row2"><button class="btn n" data-act="preview">Preview</button><button class="btn g" data-act="create">Create installments</button></div></div>
+ <table style="margin-top:8px"><thead><tr><th>#</th><th>Step</th><th>Due date</th><th class="num">Amount (AED)</th></tr></thead><tbody>${prev?prev.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.l)}</td><td>${dstr(p.d)}</td><td class="num">${fmt(p.a)}</td></tr>`).join(''):''}</tbody></table>${prev?'':'<p class="sm" style="padding:10px">Preview shows here.</p>'}</div></div>`};
+V.reschedule=()=>{const f=S.sel.rsf||'Pending',list=S.resched.filter(r=>f==='All'||r.status===f),cur=S.resched.find(r=>r.id===S.sel.rs)||list[0];
+ return ph('Rescheduling','Request a new due date &middot; Control approves &middot; the installment date is updated and logged','<button class="btn" data-act="sp">Open list in SharePoint</button>')+
+ `<div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)"><div class="panel" style="padding:12px;display:grid;gap:8px;align-content:start"><h3 style="padding:0">New request</h3><input class="inp" id="rsInst" placeholder="Installment ID" value="${esc(S.sel.rsInst||'')}" aria-label="Installment ID"><div class="note">${(()=>{const x=S.inst.find(i=>i.id===S.sel.rsInst);return x?'Current due '+dstr(x.due)+' · AED '+fmt(x.amt-x.paid)+' open':'Enter an installment ID (or press Reschedule on the Installments screen).'})()}</div><input class="inp" id="rsDate" placeholder="New due date YYYY-MM-DD" aria-label="New due date"><textarea class="inp" id="rsWhy" rows="3" placeholder="Reason for rescheduling" aria-label="Reason"></textarea><p class="err" id="rsErr"></p><button class="btn g" data-act="rssubmit">Submit request</button><p class="sm">Approval updates the installment due date, keeps the original date in the request and writes the change to the change log.</p></div>
+ <div><div class="pills">${['Pending','Approved','Rejected','All'].map(x=>`<button class="pill ${x===f?'on':''}" data-pill="rsf" data-v="${x}">${x}</button>`).join('')}</div><div class="panel"><div class="tw" style="max-height:300px"><table><thead><tr><th>Installment</th><th>Contract</th><th>Current</th><th>Proposed</th><th>Status</th></tr></thead><tbody>${list.map(r=>`<tr class="rw ${cur&&r.id===cur.id?'sel':''}" data-rs="${r.id}"><td class="nw">${r.inst}</td><td class="nw">${r.contract}</td><td>${dstr(r.cur)}</td><td>${dstr(r.prop)}</td><td>${st(r.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="sm" style="padding:14px">No requests in this view.</td></tr>'}</tbody></table></div></div>
+ <div class="panel" style="padding:12px;margin-top:10px">${cur?`<h3 style="padding:0 0 6px">${cur.id} &middot; ${st(cur.status)}</h3><p class="sm">Reason: ${esc(cur.reason)}</p><p class="sm">Requested by: ${esc(cur.by)}</p><div class="grid3" style="margin-top:8px">${cur.status==='Pending'?`<button class="btn gr" data-rsdo="Approved">Approve</button><button class="btn rd" data-rsdo="Rejected">Reject</button>`:''}${open360(cur.contract).replace('btn g','btn')}</div>`:'<h3 style="padding:0">Select a request</h3>'}</div></div></div>`};
+function docsBlock(cid){const have=S.docs[cid]||[];return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Required documents &mdash; ${have.length} of ${S.docTypes.length} uploaded</b></div><div class="docs-req">${S.docTypes.map(d=>`<div class="dr ${have.includes(d)?'ok':'no'}"><i class="ti ${have.includes(d)?'ti-circle-check':'ti-circle-dashed'}"></i>${esc(d)}<span class="sm" style="margin-left:auto">${have.includes(d)?esc(fileName(cid,d)):'Missing'}</span></div>`).join('')}</div>`}
+const ab={'Sales Offer':'SO','Reservation Form':'RF','Customer Information (CI)':'CI','KYC Form':'KYC','Emirates ID':'EID','Passport':'PASS','Payment Plan':'PPL','SPA':'SPA','Receipt':'RCT','Addendum':'ADD','NOC':'NOC','Registration Certificate':'REG'};
+const fileName=(cid,d)=>cid.replace('PP-','')+'-'+ab[d]+'-01.pdf';
+V.docs=()=>{const q=(S.sel.dq||'').toLowerCase(),list=S.contracts.filter(c=>!q||(c.id+' '+c.unit+' '+custOf(c.cust).name).toLowerCase().includes(q)),c=ctOf(S.sel.doc)||list[0];
+ return ph('Contract Documents','Pick a contract &rarr; see missing documents &rarr; upload. File names are generated automatically (e.g. OPS-TWA-1510-01-SPA-01.pdf).','<a class="btn g" href="documents.html" style="text-decoration:none">Open document generator</a>')+
+ `<div class="grid3" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);align-items:start"><div class="panel"><div style="padding:8px"><input class="search" style="width:100%" placeholder="Search plan, unit or customer" data-q="dq" value="${esc(S.sel.dq||'')}" aria-label="Search contracts"></div><div class="tw" style="max-height:600px">${list.slice(0,LIMIT).map(x=>`<div class="tpl ${c&&x.id===c.id?'on':''}" data-doc="${x.id}" style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eeece6;border-radius:0"><span>${x.id}<small>${esc(custOf(x.cust).name)}</small></span><span style="text-align:right">Unit ${x.unit}<small style="color:var(--green)">${x.status}</small></span></div>`).join('')}</div></div>
+ <div class="panel" style="padding:12px">${c?`<h3 style="padding:0 0 8px">${c.id}</h3>${docsBlock(c.id)}`:'<h3>Select a contract</h3>'}</div>
+ <div class="panel" style="padding:12px;display:grid;gap:8px"><h3 style="padding:0">Upload a document</h3><label class="sm" for="docType">Document type</label><select class="inp" id="docType">${S.docTypes.map(d=>`<option>${esc(d)}</option>`).join('')}</select><span class="sm">${c?'Will be saved as '+esc(fileName(c.id,S.docTypes[0])):''}</span><label class="drop" for="docFile"><i class="ti ti-paperclip"></i> Attach file<br><span class="sm" id="docPicked">There is nothing attached.</span></label><input type="file" id="docFile" accept=".pdf,image/*" style="display:none"><textarea class="inp" rows="2" placeholder="Notes (optional)" aria-label="Notes"></textarea><p class="err" id="docErr"></p><button class="btn g" data-act="upload">Upload</button><p class="sm">One file per upload (PDF or image). In this demo the file stays on your device: only its name is recorded. Customer documents are saved once per customer and appear on all their contracts.</p></div></div>`};
+V.reports=()=>{const col=S.receipts.reduce((a,r)=>a+r.amt,0),out=S.inst.reduce((a,x)=>a+x.amt-x.paid,0),od=overdue(),val=totals().val;
+ const months=[];for(let i=11;i>=0;i--){const d=new Date(addM(TODAY,-i));months.push({l:MON[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2),v:S.receipts.filter(r=>{const x=new Date(r.date);return x.getUTCFullYear()===d.getUTCFullYear()&&x.getUTCMonth()===d.getUTCMonth()}).reduce((a,r)=>a+r.amt,0)})}
+ const ag=[['1-30 days',0,30],['31-60 days',31,60],['61-90 days',61,90],['Over 90 days',91,1e9]].map(b=>{const xs=od.filter(x=>{const d=(TODAY-x.due)/864e5;return d>=b[1]&&d<=b[2]});return {l:b[0]+' ('+xs.length+')',v:xs.reduce((a,x)=>a+x.amt-x.paid,0)}});
+ const up=[];for(let i=0;i<6;i++){const d=new Date(addM(TODAY,i));up.push({l:MON[d.getUTCMonth()]+' '+d.getUTCFullYear(),v:S.inst.filter(x=>{const q=new Date(x.due);return q.getUTCFullYear()===d.getUTCFullYear()&&q.getUTCMonth()===d.getUTCMonth()}).reduce((a,x)=>a+x.amt-x.paid,0)})}
+ const bars=(arr,cls)=>{const m=Math.max(...arr.map(a=>a.v),1);return arr.map(a=>`<div class="hb"><span>${a.l}</span><i class="${cls}" style="width:${a.v/m*100}%"></i><span class="num">${fmt(a.v)}</span></div>`).join('')};
+ const floors=[];for(let f=1;f<=28;f++){const u=S.units.filter(x=>x.floor===f);floors.push({f,a:u.filter(x=>x.status==='Available').length,n:u.length})}
+ return ph('Reports','Collections, overdue aging, upcoming dues and inventory by floor &middot; refreshed 26 Nov 2026','<button class="btn" data-act="refresh">Refresh</button>')+
+ `<div class="kpis">${kpi('Collected to date (AED)',fmt(col),'g')}${kpi('Outstanding (AED)',fmt(out))}${kpi('Overdue (AED)',fmt(od.reduce((a,x)=>a+x.amt-x.paid,0)),'r')}${kpi('Collection rate',(col/val*100).toFixed(1)+'%','y')}${kpi('Available units',S.units.filter(u=>u.status==='Available').length+' / '+S.units.length)}</div>
+ <div class="grid2"><div class="cardp"><h3>Collections by month (AED) &middot; last 12 months</h3>${bars(months,'')}</div><div><div class="cardp" style="margin-bottom:10px"><h3>Overdue aging (AED)</h3>${bars(ag,'r')}</div><div class="cardp"><h3>Upcoming dues (AED) &middot; next 6 months</h3>${bars(up,'o')}</div></div></div>
+ <div class="cardp" style="margin-top:10px"><h3>Inventory by floor (available / total)</h3><div class="tw" style="max-height:260px">${floors.map(x=>`<div class="hb" style="grid-template-columns:3em minmax(0,1fr) 8em"><span>${x.f}${['th','st','nd','rd'][(x.f%10<4&&(x.f<11||x.f>13))?x.f%10:0]}</span><div class="trk"><i style="width:${x.a/x.n*100}%"></i></div><span>${x.a} / ${x.n} available</span></div>`).join('')}</div></div>`};
+V.admin=()=>{const f=S.sel.lf||'All',map={Document:'Document',Receipt:'Receipt',Cheque:'Cheque',Installment:'Installment',Contract:'Reservation',Unit:'Unit'};const logs=S.log.filter(l=>f==='All'||l.what.includes(map[f]));
+ return ph('Administration','Users, roles and the audit trail of every change made from OCCS')+
+ `<div class="kpis">${kpi('Your role','Control','y')}${kpi('Active users',S.users.filter(u=>u.a).length)}${kpi('Changes logged',S.log.length)}${kpi('Changes today',S.log.filter(l=>l.t>=TODAY).length)}</div>
+ <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)"><div class="panel" style="padding:12px"><h3 style="padding:0 0 8px">Users &amp; roles</h3>${S.users.map((u,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #eeece6"><span>${esc(u.n)}<span class="sm">${esc(u.e)}</span></span><span class="st ok">${u.r}</span><button class="st ${u.a?'ok':'bad'}" style="border:0" data-useract="${i}">${u.a?'Active':'Inactive'}</button></div>`).join('')}
+ <div class="row2" style="margin-top:12px;grid-template-columns:1fr 1fr 1fr"><select class="inp" id="roleSel" aria-label="Role"><option>OPM</option><option>Control</option><option>Viewer</option></select><button class="btn n" data-act="setrole">Set role</button><button class="btn gr" data-act="activate">Activate</button></div><p class="sm">New users: add a row in the roles list (email, role, active) and share the app with them.</p><div class="row2"><button class="btn" data-act="sp">Open roles list</button><button class="btn" data-act="sp">Open change log list</button></div></div>
+ <div><div class="pills">${['All','Document','Receipt','Cheque','Installment','Contract','Unit'].map(x=>`<button class="pill ${x===f?'on':''}" data-pill="lf" data-v="${x}" style="min-width:70px">${x}</button>`).join('')}</div><div class="panel"><div class="tw"><table><thead><tr><th>When</th><th>What</th><th>Record</th><th>By</th></tr></thead><tbody>${logs.map(l=>{const d=new Date(l.t);return `<tr><td class="nw">${dstr(l.t)} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</td><td>${esc(l.what)}<span class="sm">${esc(l.det)}</span></td><td class="nw">${esc(l.rec)}</td><td class="sm" style="display:table-cell">${esc(l.by)}</td></tr>`}).join('')}</tbody></table></div></div></div></div>`};
+
+function route(){let h=(location.hash||'#command').slice(1);h=ALIAS[h]||h;if(!V[h])h='command';return h}
+function render(){const v=route();$('#side').innerHTML=navHtml(v);$('#main').innerHTML=V[v]();$('#side').classList.remove('open');document.title='OCCS · '+NAV.find(n=>n[0]===v)[1]}
+window.addEventListener('hashchange',()=>{render();$('#main').scrollTop=0;window.scrollTo(0,0)});
+const go=v=>{if(location.hash==='#'+v)render();else location.hash=v};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,tr,[data-tpl],[data-doc],.al,.ug');if(!t)return;const d=t.dataset;
+  if(t.id==='menuBtn'){$('#side').classList.toggle('open');return}
+  if(t.id==='resetBtn'){S=build();render();toast('Demo data reset');return}
+  if(d.go){go(d.go);return}
+  if(d.open360){S.sel.contract=d.open360;S.sel.ctab='Overview';go('contracts');return}
+  if(d.pill){S.sel[d.pill]=d.v;render();return}
+  if(d.row){S.sel[d.key]=d.row;render();return}
+  if(d.unit){S.sel.unit=d.unit;render();return}
+  if(d.utab){S.sel.utab=d.utab;render();return}
+  if(d.ctab){S.sel.ctab=d.ctab;render();return}
+  if(d.uact){const u=unitOf(S.sel.unit)||S.units[0];if(u.status==='Sold'){toast('Sold units cannot change status here');return}const from=u.status;u.status=d.uact;logIt('Unit updated','Unit: '+from+' → '+u.status,u.id);render();toast('Unit '+u.no+' set to '+u.status);return}
+  if(d.task){return}
+  if(d.pay){const x=S.inst.find(i=>i.id===d.pay),a=parseFloat($('#payAmt').value),dt=Date.parse($('#payDate').value+'T00:00:00Z');if(!(a>0)||a>x.amt-x.paid+.001){$('#payErr').textContent='Enter an amount between 0 and the open balance.';return}if(isNaN(dt)){$('#payErr').textContent='Enter the date as YYYY-MM-DD.';return}
+    x.paid=Math.round((x.paid+a)*100)/100;const id='RC-'+String(S.receipts.length+1).padStart(5,'0');S.receipts.push({id,date:dt,contract:x.contract,unit:x.unit,cust:x.cust,inst:x.id,amt:a,method:S.sel.pm||'Bank Transfer',ref:$('#payRef').value||'Manual entry'});logIt('Receipt posted','Receipt: '+id+' · AED '+fmt2(a),x.contract);render();toast('Payment saved as '+id);return}
+  if(d.resched){S.sel.rsInst=d.resched;go('reschedule');return}
+  if(d.chq){const x=S.cheques.find(c=>c.no===d.no);if(d.chq==='Bounced'){const w=$('#bounceWhy').value.trim();if(!w){$('#chqErr').textContent='Enter a bounce reason first.';return}x.why=w}if(d.chq==='Deposited')x.dep=TODAY;if(d.chq==='Cleared'){if(x.status!=='Deposited'){$('#chqErr').textContent='Deposit the cheque before marking it cleared.';return}x.clr=TODAY}x.status=d.chq;logIt('Cheque '+d.chq.toLowerCase(),'Cheque: '+x.no,x.contract);render();toast('Cheque '+x.no+' marked '+d.chq.toLowerCase());return}
+  if(d.closefu){const x=S.follows.find(f=>f.id===d.closefu);x.status='Closed';x.out='Completed';logIt('Follow-up closed',x.id,x.contract);render();return}
+  if(d.legal){const x=S.legal.find(f=>f.id===d.legal);x.approval='Requested';logIt('Legal notice approval requested',x.id,x.contract);render();toast('Approval requested');return}
+  if(d.settle){const x=S.cancels.find(f=>f.id===d.settle);x.forf=Math.round(x.coll*.25);x.ref=x.coll-x.forf;x.pending=0;x.status='Settled';logIt('Cancellation settled',x.id,x.id);render();return}
+  if(d.resolve){const x=S.recon.find(f=>f.id===d.resolve);x.status='Resolved';logIt('Reconciliation resolved',x.id,x.contract);render();return}
+  if(d.tpl!==undefined&&t.classList.contains('tpl')&&!d.doc){S.sel.tpl=+d.tpl;S.sel.prev=null;render();return}
+  if(d.doc){S.sel.doc=d.doc;render();return}
+  if(d.delstep){S.templates[S.sel.tpl||0].steps.splice(+d.delstep,1);render();return}
+  if(d.rs){S.sel.rs=d.rs;render();return}
+  if(d.rsdo){const r=S.resched.find(x=>x.id===(S.sel.rs||S.resched.filter(y=>y.status===(S.sel.rsf||'Pending'))[0].id));r.status=d.rsdo;if(d.rsdo==='Approved'){const x=S.inst.find(i=>i.id===r.inst);if(x)x.due=r.prop}logIt('Rescheduling '+d.rsdo.toLowerCase(),'Installment: '+r.inst+' · '+dstr(r.cur)+' → '+dstr(r.prop),r.contract);render();toast('Request '+d.rsdo.toLowerCase());return}
+  if(d.useract){const u=S.users[+d.useract];u.a=!u.a;logIt('User '+(u.a?'activated':'deactivated'),u.e,'Roles');render();return}
+  if(d.act)act(d.act);
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.task){S.tasks[t.dataset.task]=t.checked;render();return}
+  if(t.dataset.ignore&&t.value){S.ignored.push({k:t.dataset.ignore,d:t.value==='Permanently'?'Permanently':'For '+t.value});render();toast('Alert ignored');return}
+  if(t.id==='docFile'){$('#docPicked').textContent=t.files[0]?t.files[0].name:'There is nothing attached.'}
+  if(t.id==='docType'){const c=ctOf(S.sel.doc)||S.contracts[0];t.nextElementSibling.textContent='Will be saved as '+fileName(c.id,t.value)}
+  if(t.id==='genId'){S.sel.genId=t.value.trim();S.sel.prev=null;render()}
+  if(t.id==='rsInst'){S.sel.rsInst=t.value.trim();render()}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unignore]');if(b){S.ignored=S.ignored.filter(i=>i.k!==b.dataset.unignore);render()}});
+let qt;document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.q)return;clearTimeout(qt);qt=setTimeout(()=>{S.sel[t.dataset.q]=t.value;const pos=t.selectionStart,key=t.dataset.q;render();const n=document.querySelector(`[data-q="${key}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},180)});
+function act(a){
+  if(a==='sp'||a==='csv'||a==='edit'||a==='newunit'||a==='newchq'||a==='logfu'){toast('In the live app this opens the SharePoint list or form. Disabled in the demo.');return}
+  if(a==='refresh'){toast('Data refreshed');return}
+  if(a==='addstep'){const l=$('#stLabel').value.trim(),p=parseFloat($('#stPct').value),m=parseInt($('#stM').value,10);if(!l||!(p>0)||isNaN(m)||m<0){$('#stErr').textContent='Enter a label, a percent above 0 and a month offset of 0 or more.';return}S.templates[S.sel.tpl||0].steps.push({label:l,pct:p,m});S.templates[S.sel.tpl||0].steps.sort((a,b)=>a.m-b.m);render();return}
+  if(a==='preview'||a==='create'){const c=ctOf(($('#genId').value||'').trim());if(!c){S.sel.genId=$('#genId').value.trim();render();return}const t=S.templates[S.sel.tpl||0],tot=t.steps.reduce((s,x)=>s+x.pct,0);if(tot!==100){toast('The template must total 100% first');return}const sd=$('#genStart').value?Date.parse($('#genStart').value+'T00:00:00Z'):c.booked;if(isNaN(sd)){toast('Enter the start date as YYYY-MM-DD');return}
+    S.sel.genId=c.id;S.sel.prev=t.steps.map(s=>({l:s.label,d:addM(sd,s.m),a:Math.round(c.value*s.pct/100)}));if(a==='create'){logIt('Installments generated','Plan: '+t.name+' · '+t.steps.length+' steps',c.id);toast('Schedule created for '+c.id+' (demo log only)')}render();return}
+  if(a==='rssubmit'){const i=$('#rsInst').value.trim(),x=S.inst.find(z=>z.id===i),nd=Date.parse($('#rsDate').value+'T00:00:00Z'),w=$('#rsWhy').value.trim();const er=$('#rsErr');if(!x){er.textContent='Installment ID not found.';return}if(isNaN(nd)){er.textContent='Enter the new due date as YYYY-MM-DD.';return}if(!w){er.textContent='Enter a reason.';return}
+    const id='RS-'+String(S.resched.length+1).padStart(4,'0');S.resched.unshift({id,inst:x.id,contract:x.contract,cur:x.due,prop:nd,reason:w,by:'Operations',status:'Pending'});S.sel.rs=id;S.sel.rsf='Pending';logIt('Rescheduling requested','Installment: '+x.id,x.contract);render();toast('Request '+id+' submitted');return}
+  if(a==='upload'){const c=ctOf(S.sel.doc)||S.contracts[0],f=$('#docFile').files[0],ty=$('#docType').value;if(!f){$('#docErr').textContent='Attach a file first.';return}if(!S.docs[c.id].includes(ty))S.docs[c.id].push(ty);logIt('Document uploaded',ab[ty]+': → '+fileName(c.id,ty),c.id);render();toast('Saved as '+fileName(c.id,ty));return}
+  if(a==='setrole'||a==='activate'){toast('Role changes are recorded in the roles list in the live app');return}
+}
+render();
+}
+</script>
+</body>
+</html>

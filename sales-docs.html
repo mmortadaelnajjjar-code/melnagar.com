@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Document Suite · Demo</title>
+
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:800;font-display:swap;src:url(fonts/barlow-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+:root{--ink:#23262c;--ink2:#3a3e46;--gold:#b8962e;--gold2:#d9bf6a;--paper:#f3f2ee;--line:#e2dfd6;--mut:#6b6f76;--green:#1d7a46;--red:#b3261e;--navy:#14243b;
+ --en:"Barlow","Segoe UI",sans-serif;--ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#d9d7d1;font-family:var(--en);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ar{font-family:var(--ar);direction:rtl}
+/* toolbar */
+.tb{position:sticky;top:0;z-index:20;background:#1b1f24;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tb .in{max-width:1180px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb h1{font-size:16px;margin:0 12px 0 0;font-weight:700;letter-spacing:.02em}
+.tb h1 small{display:block;font-weight:500;color:#9aa7b2;font-size:11px;letter-spacing:.04em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tab{font:600 13px var(--en);border:1px solid #3a434c;background:transparent;color:#cfd6dc;border-radius:999px;padding:6px 12px;cursor:pointer}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#1b1f24}
+.act{display:flex;gap:8px;align-items:center}
+.btn{font:700 13px var(--en);border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:#19c89b;color:#0d1b16;border:0}.btn.o{border:1px solid #19c89b;color:#19c89b;background:transparent}
+@media(max-width:700px){.tb{position:static}.tb .in{gap:8px}.tb h1{flex:1 1 100%}.tabs{flex-wrap:nowrap;overflow-x:auto;order:3;flex:1 1 100%;scrollbar-width:none}.tab{white-space:nowrap}.act{flex:1 1 100%}}
+.demo{font:700 11px var(--en);background:#fbf0c9;color:#6d5410;border-radius:6px;padding:4px 8px}
+.desk{padding:22px 10px 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.doc{display:none;flex-direction:column;gap:22px;align-items:center}.doc.on{display:flex}
+/* page */
+.page{width:210mm;min-height:297mm;background:#fff;position:relative;padding:11mm 11mm 24mm;box-shadow:0 6px 24px rgba(0,0,0,.18);overflow:hidden;font-size:10.5px}
+@media (max-width:820px){.desk{padding:12px 0 60px}.scale{transform-origin:top center}}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:9px;border-bottom:2px solid var(--gold);margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{width:44px;height:44px}
+.logo b{display:block;font-size:17px;line-height:1.05;color:var(--ink)}
+.logo span{display:block;font-size:9px;letter-spacing:.15em;color:var(--gold);font-weight:700;margin-top:2px}
+.ttl{text-align:right}
+.ttl h2{margin:0;font-size:25px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.ttl .ar{font-size:13px;font-weight:600;margin-top:2px}
+.ttl .pill{display:inline-block;margin-top:6px;font-size:9px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:4px 12px}
+.pill.dark{background:var(--ink);color:#fff}.pill.line{border:1.4px solid var(--gold);color:var(--gold)}
+.ttl .sub{font-size:10px;color:var(--gold);font-weight:600;margin-top:2px}
+/* blocks */
+.bar{display:grid;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.bar>div{padding:6px 9px;border-right:1px solid rgba(255,255,255,.12)}
+.bar.dark{background:var(--ink);color:#fff}.bar.dark .k{color:#c9cdd3}
+.bar.light{background:var(--paper)}.bar.light>div{border-right:1px solid #fff}
+.k{font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.k .ar{font-size:8.5px;letter-spacing:0;text-transform:none;font-weight:600}
+.v{font-size:11.5px;font-weight:600;margin-top:3px;min-height:14px}
+.sec{display:flex;align-items:center;gap:8px;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;margin:9px 0 5px;padding-left:7px;border-left:3px solid var(--gold)}
+.sec .ar{margin-left:auto;font-size:12px;text-transform:none;letter-spacing:0}
+.sec .opt{text-transform:none;color:var(--gold);font-size:11.5px;border-bottom:1px dashed var(--gold);padding-bottom:1px}
+.sec .meter{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:9.5px}
+.sec .meter i{display:block;width:120px;height:7px;border-radius:9px;background:var(--gold)}
+.grid{display:grid;gap:5px}
+.cell{background:var(--paper);border-radius:6px;padding:6px 9px;min-height:36px}
+.cell.blank{min-height:38px}
+.cell.dk{background:var(--ink);color:#fff}.cell.dk .k{color:var(--gold2)}
+.cell.unit .k{color:var(--gold2)}
+.price .v{font-size:15px;font-weight:700}
+.strike{text-decoration:line-through;color:var(--ink2)}
+.neg{color:var(--green)}
+.note{font-size:8.5px;color:var(--mut);margin-top:2px}
+.final{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:7px;padding:12px 16px;margin:7px 0}
+.final .l b{color:var(--gold2);font-size:11px;letter-spacing:.05em}
+.final .l div{font-size:10px;color:#d6d9dd;margin-top:6px}
+.final .r{font-size:30px;font-weight:800}.final .r small{font-size:14px;color:var(--gold2);font-weight:700;margin-right:6px}
+table.t{width:100%;border-collapse:collapse;font-size:10px}
+table.t th{background:var(--ink);color:#fff;text-align:left;font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 7px}
+table.t td{padding:6px 7px;border-bottom:1px solid var(--line)}
+table.t .r{text-align:right}
+table.t tr.tot td,table.t tr.sub td{background:#f6efd9;font-weight:700}
+.terms{background:#fbf8ef;border-left:3px solid var(--gold);padding:7px 10px;font-size:9.5px;color:var(--ink2);line-height:1.5;margin:7px 0;border-radius:0 6px 6px 0}
+.terms ul{margin:0;padding-left:14px}
+.terms .em{color:var(--red)}
+.sig{border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin-top:8px}
+.sig .who{font-weight:700;color:var(--gold);font-size:10.5px}
+.sig .line{display:flex;align-items:flex-end;gap:8px;margin-top:20px;font-size:9px;font-weight:600}
+.sig .line i{flex:1;border-bottom:1px solid var(--ink)}
+.code{position:absolute;left:11mm;right:11mm;bottom:15mm;font-size:8px;color:var(--mut);display:flex;justify-content:space-between}
+.ft{position:absolute;left:11mm;right:11mm;bottom:5mm;height:8mm;display:flex;align-items:center;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(110deg,var(--ink) 0 72%,transparent 72%),linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;padding:0 12px;gap:18px}
+.ft .w{margin-left:auto;color:#1b1f24;font-weight:700}
+.wm{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:120px;font-weight:800;color:rgba(184,150,46,.06);transform:rotate(-28deg);pointer-events:none;letter-spacing:.05em}
+/* bilingual boxed sections (CI / Reservation / KYC) */
+.box{border:1px solid var(--line);border-radius:7px;margin-top:8px;overflow:hidden}
+.box>.bh{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;font-weight:700;font-size:11px;border-bottom:1px solid var(--line);background:#fafaf8}
+.box>.bh .ar{font-size:12px}
+.box .bb{padding:7px 9px}
+.f{padding:4px 0 6px}
+.f .k{text-transform:none;letter-spacing:0;font-size:8.5px;color:var(--mut);font-weight:600}
+.f .v{font-size:11px;min-height:14px}
+.fl{display:grid;gap:0 12px}
+.fl>.f{border-bottom:1px solid #f0eee8}
+.radio{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:9.5px;font-weight:600;margin-top:3px}
+.radio span::before{content:"";display:inline-block;width:9px;height:9px;border:1.2px solid var(--ink2);border-radius:50%;margin-right:4px;vertical-align:-1px}
+.radio .on::before{background:var(--ink2);box-shadow:inset 0 0 0 2px #fff}
+.bi{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.bi>div{padding:7px 9px;line-height:1.5;font-size:9.8px}
+.bi>div+div{border-left:1px solid var(--line);font-size:10.2px}
+.bi .n{font-weight:700;margin-right:4px}
+.hl{background:#f8f2df}
+.cap{text-transform:uppercase;font-size:10.5px;letter-spacing:.03em}
+.kyc .f .k{text-transform:uppercase;letter-spacing:.04em;font-size:7.8px}
+.kyc .box{border-radius:3px}
+.kyc .bh{background:#fff;border-left:3px solid var(--gold)}
+.small{font-size:8.6px;color:var(--mut);line-height:1.45;margin-top:5px}
+/* payment plan */
+.pp .phd{background:var(--navy);color:#fff;border-radius:9px 9px 0 0;padding:10px 14px;display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--gold)}
+.pp .phd .lg{background:#fff;border-radius:6px;padding:4px 8px}
+.pp .phd .lg .logo svg{width:30px;height:30px}.pp .phd .lg .logo b{font-size:11px}.pp .phd .lg .logo span{font-size:6.5px}
+.pp .phd h2{margin:0;font-size:17px;font-weight:600;white-space:nowrap}.pp .phd .s{white-space:nowrap}.pp .phd .lg .logo b{white-space:nowrap}.pp .phd .lg .logo span{white-space:nowrap}
+.pp .phd .s{font-size:9px;letter-spacing:.12em;color:var(--gold2);margin-top:3px}
+.pp .phd .badge{white-space:nowrap;margin-left:auto;background:var(--gold);color:var(--navy);font-weight:800;font-size:9px;letter-spacing:.08em;border-radius:999px;padding:6px 14px}
+.pp .sum{background:#f7f8fa;border:1px solid #e6e8ec;border-top:0;border-radius:0 0 9px 9px;padding:10px 14px;display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:12px}
+.pp .sum .k{font-size:7.8px}
+.pp .sum .cust{font-size:15px;font-weight:700;margin:3px 0}
+.pp .sum .mini{font-size:9.5px;color:var(--mut);line-height:1.5}
+.pp .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:9.5px}.pp .kv span{color:var(--mut);font-size:8px;letter-spacing:.06em}.pp .kv b{text-align:right}
+.pp .net{text-align:right}.pp .net .big{font-size:22px;font-weight:800}.pp .net .big small{font-size:11px;color:var(--gold);margin-right:4px}
+.pp .meta{display:flex;justify-content:space-between;font-size:8.5px;margin:7px 0 4px;color:var(--mut)}.pp .meta b{color:var(--ink)}
+.pp table.t{font-size:9.2px}.pp table.t td{padding:2.6px 7px}.pp table.t th{background:var(--navy);padding:5px 7px}
+.pp .grp td{background:#f7f2e3;font-weight:800;letter-spacing:.1em;font-size:8.8px;border-left:3px solid var(--gold)}
+.tag{font-size:7.5px;font-weight:800;letter-spacing:.05em;border-radius:3px;padding:1px 5px;background:#e8eef7;color:#2a4a7a}
+.tag.dp{background:#dfe8f6}.tag.post{background:#e1f3ea;color:#1d6b44}
+.cur{color:var(--mut);font-size:7.5px;margin-right:2px}
+.pp .hov{display:flex;align-items:center;justify-content:space-between;border:1px solid #cfe7df;border-left:4px solid #1e8a6b;border-radius:7px;padding:9px 12px;margin:7px 0;background:#f3faf7}
+.pp .hov .t1{font-size:8px;letter-spacing:.2em;color:#1e8a6b;font-weight:800}.pp .hov .t2{font-size:13px;font-weight:700;margin-top:2px}.pp .hov .t3{font-size:8.5px;color:var(--mut)}
+.pp .tot{display:flex;justify-content:space-between;background:var(--navy);color:#fff;border-radius:5px;padding:8px 12px;font-weight:700;font-size:10.5px}
+.pp .cards{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:7px;margin-top:7px}
+.pp .cards>div{border:1px solid #e1e3e7;border-radius:7px;padding:7px 10px;border-left:3px solid var(--navy)}
+.pp .cards .big{font-size:17px;font-weight:800;margin:3px 0}
+.pp .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}.pp .cards3>div{border:1px dashed #cfd3d9;border-radius:7px;padding:7px 10px}.pp .cards3 .big{font-size:13px;font-weight:800;margin-top:3px}
+.prog{height:8px;background:#e6e7ea;border-radius:9px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--gold)}
+.esc{display:flex;gap:14px;align-items:center;border:1px solid #e1e3e7;border-radius:6px;padding:6px 10px;margin-top:7px;font-size:9.5px}.esc span{color:var(--mut);font-size:8px;letter-spacing:.08em}
+
+/* compaction */
+.box{margin-top:6px}.box>.bh{padding:4px 8px;font-size:10px}.box>.bh .ar{font-size:10.5px}.box .bb{padding:5px 8px}
+.f{padding:2px 0 3px}.f .v{min-height:12px;font-size:10px}.fl>.f{min-height:30px}
+.bi>div{padding:4px 8px;font-size:8.5px;line-height:1.42}.bi>div+div{font-size:8.9px}
+.res .bi>div{font-size:8px;line-height:1.3;padding:3px 8px}.res .bi>div+div{font-size:8.3px}.res .fl>.f{min-height:24px}.res .hd{margin-bottom:7px}.res .box>.bh{padding:3px 8px}.res .box{margin-top:5px}
+.kyc .bi>div{font-size:8.3px}
+.pp table.t{font-size:8.6px}.pp table.t td{padding:1.4px 7px;line-height:1.25}.tag{font-size:7px;padding:0 4px}
+.radio{font-size:8.8px;gap:2px 10px}
+@media print{
+ body{background:#fff}.tb,.screen-only{display:none!important}.desk{padding:0;gap:0}
+ .doc{display:none!important}.doc.on{display:block!important}
+ .page{box-shadow:none;margin:0;height:296.5mm;min-height:0;page-break-after:always;break-after:page}
+ .doc.on .page:last-child{page-break-after:auto;break-after:auto}
+ @page{size:A4;margin:0}
+}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<body>
+<div class="tb screen-only"><div class="in">
+ <h1>Sales Document Suite<small>6 linked documents · one unit · synthetic data</small></h1>
+ <div class="tabs" id="tabs"></div>
+ <div class="act"><span class="demo">Demo copy</span><button class="btn o" id="pdf" type="button">Download PDF</button><a class="btn g" href="index.html#projects">← Portfolio</a></div>
+</div></div>
+<div class="desk" id="desk"></div>
+
+<script>
+const LOGO=`<div class="logo"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="9" fill="#23262c"/><path d="M10 34V18l7-4v20M19 34V10l8 4v20M29 34V20l5 2v12" fill="none" stroke="#c9a640" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 34h28" stroke="#c9a640" stroke-width="2.2"/></svg><div><b>Real Estate Development</b><span>SAMPLE · TOWERS A · B · C</span></div></div>`;
+const FT=`<div class="ft"><span>☎ +971 4 000 0000</span><span>✉ Office 100, Sample Street, Dubai</span><span>@SampleDevelopment</span><span class="w">www.example.com</span></div>`;
+const U={no:'C-0604',tower:'Tower C',floor:'6th',type:'3 BHK',area:'2,281.87',view:'Sea View',ho:'Q4 – 2029',hoLong:'December 2029 / ديسمبر 2029'};
+const P={orig:2396000,basic:.06,cash:.15}; P.afterBasic=Math.round(P.orig*(1-P.basic)); P.final=Math.round(P.afterBasic*(1-P.cash)/1000)*1000;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const K=(en,ar)=>`<div class="k"><span>${en}</span>${ar?`<span class="ar">${ar}</span>`:''}</div>`;
+const page=(inner,o={})=>`<section class="page ${o.cls||''}">${o.wm?`<div class="wm">${o.wm}</div>`:''}${inner}${o.code?`<div class="code"><span>${o.code}</span><span>${o.pg||''}</span></div>`:''}${FT}</section>`;
+const head=(title,extra)=>`<div class="hd">${LOGO}<div class="ttl"><h2>${title}</h2>${extra||''}</div></div>`;
+
+/* ---------- pricing block shared by offer & quotation ---------- */
+function pricing(q){
+ const bd=P.orig*P.basic, cd=P.afterBasic*P.cash, save=P.orig-P.final;
+ return `
+ <div class="sec">${q?'Indicative pricing':'Pricing'}</div>
+ <div class="grid price" style="grid-template-columns:1fr 1fr 1fr">
+  <div class="cell">${K('Original price')}<div class="v strike">AED ${fmt(P.orig)}</div></div>
+  <div class="cell">${K('Basic discount · 6%')}<div class="v neg">− AED ${fmt(bd)}</div><div class="note">On original price</div></div>
+  <div class="cell">${K('Cash discount · 15%')}<div class="v neg">− AED ${fmt(cd)}</div><div class="note">On AED ${fmt(P.afterBasic)} after basic discount</div></div>
+ </div>
+ <div class="final"><div class="l"><b>FINAL CASH PRICE</b><div>AED ${(P.final/2281.87).toFixed(2)} / sq.ft · Full cash</div></div><div class="r"><small>AED</small>${fmt(P.final)}</div></div>
+ <div class="sec">Proposed payment plan <span class="opt">Full Cash Settlement</span><span class="meter">100% CASH <i></i></span></div>
+ <table class="t"><thead><tr><th>Particulars</th><th>%</th><th>Due date / term</th><th class="r">Each payment (AED)</th><th class="r">Total (AED)</th></tr></thead>
+ <tbody><tr><td>Full Cash Settlement</td><td>100%</td><td>Approved settlement date</td><td class="r">${fmt(P.final)}</td><td class="r">${fmt(P.final)}</td></tr>
+ <tr class="tot"><td>Total</td><td>100%</td><td>Full cash settlement</td><td></td><td class="r">AED ${fmt(P.final)}</td></tr></tbody></table>
+ <div class="sec">Cash settlement${q?' (indicative)':''}</div>
+ <div class="grid price" style="grid-template-columns:1fr 1fr 1fr">
+  <div class="cell">${K('Settlement type')}<div class="v">Full Cash</div><div class="note">No separate down payment</div></div>
+  <div class="cell">${K('Cash payment due')}<div class="v">AED ${fmt(P.final)}</div><div class="note">Approved settlement date</div></div>
+  <div class="cell dk">${K('Total savings')}<div class="v">AED ${fmt(save)}</div><div class="note" style="color:#c9cdd3">${(save/P.orig*100).toFixed(2)}% effective discount</div></div>
+ </div>`;
+}
+const unitBar=(u=U,hl)=>`<div class="sec">Unit details</div><div class="bar light" style="grid-template-columns:repeat(6,1fr)">
+ <div style="background:#23262c;color:#fff" class="unit">${K('Unit no.').replace('class="k"','class="k" style="color:#d9bf6a"')}<div class="v">${u.no}</div></div>
+ <div>${K('Floor')}<div class="v">${u.floor}</div></div><div>${K('Type')}<div class="v">${u.type}</div></div>
+ <div>${K('Gross area')}<div class="v">${u.area}${hl?' sq.ft':''}</div></div><div>${K('View')}<div class="v">${u.view}</div></div><div>${K('Handover')}<div class="v">${u.ho}</div></div></div>`;
+
+/* ---------- 1. Sales Offer ---------- */
+function offer(){return page(`
+ ${head('SALES OFFER','<span class="pill dark">OFFICIAL OFFER · TOWER C</span>')}
+ <div class="bar dark" style="grid-template-columns:repeat(4,1fr)"><div>${K('Offer ref.')}<div class="v">OFF-20261123-C0604</div></div><div>${K('Issue date')}<div class="v">23 Nov 2026</div></div><div>${K('Valid until')}<div class="v">24 Nov 2026</div></div><div>${K('Prepared by')}<div class="v"></div></div></div>
+ ${unitBar()}
+ <div class="sec">Client</div>
+ <div class="grid" style="grid-template-columns:2fr 1.2fr"><div class="cell blank">${K('Client name')}</div><div class="cell blank">${K('Phone')}</div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:5px"><div class="cell blank">${K('Broker company')}</div><div class="cell blank">${K('Broker name')}</div></div>
+ ${pricing(false)}
+ <div class="terms">This offer is valid until the date above; price, payment plan and availability may change after that, and the unit isn’t held until reserved. Reservation requires a signed Reservation Form and receipt of the reservation amount. All payments go to the project escrow account only. Figures are in AED, exclude government and registration fees, and are subject to the SPA. <span class="em">Please note that the price is rounded to the nearest AED 1,000.</span></div>
+ <div class="sig"><div class="who">PRIMARY CLIENT</div><div class="line">Signature <i></i></div></div>
+ <div class="sig" style="display:flex;gap:24px"><div style="flex:1"><div class="who">Client name</div><div class="line">Name <i></i></div></div><div style="width:34%"><div class="who">Date</div><div class="line">Date <i></i></div></div></div>
+ `,{code:'Document code DOC-OPS-02 · Generated 23 Nov 2026 · Valid only when signed by the customer · operations@example.com'})}
+
+/* ---------- 2. Sales Quotation ---------- */
+function quotation(){return page(`
+ ${head('SALES QUOTATION','<span class="pill line">PRELIMINARY PROPOSAL · NOT A RESERVATION</span>')}
+ <div class="bar light" style="grid-template-columns:repeat(4,1fr)"><div>${K('Quotation ref.')}<div class="v">QUO-20261123-C0604</div></div><div>${K('Issue date')}<div class="v">23 Nov 2026</div></div><div>${K('Valid until')}<div class="v">24 Nov 2026</div></div><div>${K('Prepared by')}<div class="v">—</div></div></div>
+ ${unitBar(U,true)}
+ <div class="sec">Prepared for</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="cell blank">${K('Client name')}</div><div class="cell blank">${K('Phone')}</div><div class="cell blank">${K('Broker')}</div></div>
+ ${pricing(true)}
+ <div class="terms"><ul><li>This quotation is a preliminary, non-binding proposal issued for discussion purposes only.</li><li>The unit stays available to other clients until a Reservation Form is signed and the reservation amount is received.</li><li>Prices, availability and payment terms may change. See the validity date above.</li><li>Figures are in AED and exclude government, registration and service fees unless stated. No payment should be made against this document.</li></ul></div>
+ <div class="bar light" style="grid-template-columns:repeat(3,1fr)"><div>${K('Prepared by')}<div class="v">—</div></div><div>${K('Broker')}<div class="v"></div></div><div>${K('Enquiries')}<div class="v">operations@example.com</div></div></div>
+ `,{wm:'PRELIMINARY',code:'Document code DOC-OPS-02 · Generated 23 Nov 2026 · Preliminary quotation, no signature required',pg:'Page 1 of 1'})}
+
+/* ---------- 3. Payment Plan Proposal ---------- */
+function plan(){
+ const price=2252000,orig=2396000,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const mo=k=>{const d=new Date(Date.UTC(2026,10+k,1));return MON[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+ const rows=[];let cum=0;const add=(type,cls,name,m,pct)=>{const a=price*pct;cum+=a;rows.push({type,cls,name,m,pct,a,cum})};
+ add('DOWN PAYMENT','dp','Down Payment',mo(0),.10);
+ for(let i=1;i<=36;i++)add('MONTHLY','','Pre-Handover Monthly '+String(i).padStart(2,'0'),mo(i),.30/36);
+ const pre=rows.length;
+ for(let i=1;i<=48;i++)add('POST · MONTHLY','post','Post-Handover Monthly '+String(i).padStart(2,'0'),mo(36+i),.50/48);
+ const tr=(r,i)=>`<tr><td>${i+1}</td><td><span class="tag ${r.cls}">${r.type}</span></td><td>${i===0?'<b>'+r.name+'</b>':r.name}</td><td>${r.m}</td><td class="r">${(r.pct*100).toFixed(2)}%</td><td class="r"><span class="cur">AED</span>${i===0?'<b>'+fmt(r.a)+'</b>':fmt(r.a)}</td><td class="r"><span class="cur">AED</span>${fmt(r.cum)}</td></tr>`;
+ const th=`<thead><tr><th>#</th><th>Type</th><th>Particulars</th><th>Due month</th><th class="r">% Net</th><th class="r">Amount</th><th class="r">Cumulative</th></tr></thead>`;
+ const hdr=`<div class="phd"><div class="lg">${LOGO}</div><div><h2>Tower C · Payment Plan Proposal</h2><div class="s">SPECIAL PAYMENT PLAN (7-YEARS) 3-BHK · UNIT ${U.no}</div></div><span class="badge">PROPOSAL — NOT A CONTRACT</span></div>`;
+ const p1=page(`<div class="pp">${hdr}
+  <div class="sum"><div>${K('Prepared for')}<div class="cust">Valued Customer</div><div class="mini">Unit ${U.no} · 3 BHK · Sea View · Floor 6th<br>Sales: — · Broker: —</div></div>
+   <div class="kv"><span>PROPOSAL REF.</span><b>PPP-20261123-C0604</b><span>GROSS AREA</span><b>2,282 sq.ft</b><span>INSTALLMENTS</span><b>${rows.length+1}</b><span>PLAN LENGTH</span><b>Nov 2026 → Nov 2033</b></div>
+   <div class="net">${K('Net sale price')}<div class="strike" style="font-size:9.5px">AED ${fmt(orig)}</div><div style="color:var(--green);font-size:9px;font-weight:700">6.0% discount · AED ${fmt(orig-price)}</div><div class="big"><small>AED</small>${fmt(price)}</div>${K('Handover')}<div style="color:var(--green);font-weight:800;font-size:12px">Q4 - 2029</div></div></div>
+  <div class="meta"><span><b>ISSUED</b> 23 Nov 2026 &nbsp; <b>VALID UNTIL</b> 30 Nov 2026</span><i>Due months are indicative; exact due dates are fixed in the SPA.</i></div>
+  <table class="t">${th}<tbody><tr class="grp"><td colspan="7">BEFORE HANDOVER</td></tr>${rows.slice(0,pre).map(tr).join('')}<tr class="grp"><td colspan="7">AFTER HANDOVER</td></tr>${rows.slice(pre,48).map((r,i)=>tr(r,i+pre)).join('')}</tbody></table></div>`,
+  {code:'PPP-20261123-C0604 · Issued 23 Nov 2026 · Valid until 30 Nov 2026',pg:'DOC-OPS-02'});
+ const before=price*.5,after=price*.5;
+ const p2=page(`<div class="pp">${hdr}
+  <div class="meta" style="margin-top:9px"><b>PAYMENT SCHEDULE CONTINUED — PAGE 2 OF 2</b></div>
+  <table class="t">${th}<tbody>${rows.slice(48).map((r,i)=>tr(r,i+48)).join('')}
+   <tr class="sub"><td colspan="4">Installments subtotal <span style="font-weight:400;color:var(--mut)">(excluding handover payment)</span></td><td class="r">90.00%</td><td class="r"><span class="cur">AED</span>${fmt(price*.9)}</td><td></td></tr></tbody></table>
+  <div class="hov"><div><div class="t1">HANDOVER PAYMENT</div><div class="t2">Payable on handover of the unit</div><div class="t3">Expected handover · Q4 - 2029</div></div><b>10.00%</b><b style="font-size:17px"><span class="cur" style="color:var(--gold)">AED</span>${fmt(price*.1)}</b></div>
+  <div class="tot"><span>Total plan value</span><span>100.00% &nbsp;&nbsp; <span style="color:var(--gold2)">AED</span> ${fmt(price)}</span></div>
+  <div class="cards"><div>${K('Before handover')}<div class="big">50.0%</div><div class="note">AED ${fmt(before)}</div></div><div style="border-left-color:#1e8a6b">${K('After handover')}<div class="big" style="color:#1e8a6b">50.0%</div><div class="note">AED ${fmt(after)}</div></div><div style="border-left-color:var(--gold)">${K('Collected by handover')}<div class="prog"><i style="width:50%"></i></div><b style="color:#8a6d16;font-size:10.5px">50.0% of the price is paid on / before handover</b></div></div>
+  <div class="cards3"><div>${K('Down payment')}<div class="big">AED ${fmt(price*.1)}</div></div><div>${K('Reservation (part of the down payment)')}<div class="big">AED 10,000</div></div><div>${K('Down payment balance at SPA')}<div class="big">AED ${fmt(price*.1-10000)}</div></div></div>
+  <div class="esc"><span>ESCROW ACCOUNT</span><b>IBAN AE00 0000 0000 0000 0000 000</b><span style="margin-left:auto">Sample Escrow Bank · Tower C</span></div>
+  <div class="small">This proposal is indicative and non-binding. Prices, availability and the payment plan are subject to final approval and to the Sale &amp; Purchase Agreement. All amounts in UAE Dirham (AED). Contact: operations@example.com</div></div>`,
+  {code:'PPP-20261123-C0604 · Issued 23 Nov 2026 · Valid until 30 Nov 2026',pg:'DOC-OPS-02'});
+ return p1+p2;
+}
+
+/* ---------- bilingual helpers ---------- */
+const F=(en,ar,v='',extra='')=>`<div class="f"><div class="k"><span>${en}</span>${ar?`<span class="ar">${ar}</span>`:''}</div><div class="v">${v}</div>${extra}</div>`;
+const R=(opts,on=-1)=>`<div class="radio">${opts.map((o,i)=>`<span class="${i===on?'on':''}">${o}</span>`).join('')}</div>`;
+const BOX=(en,ar,inner,o={})=>`<div class="box"><div class="bh"><span>${en}</span><span class="ar">${ar}</span></div><div class="bb" ${o.np?'style="padding:0"':''}>${inner}</div></div>`;
+const BI=(en,ar,n,cls='')=>`<div class="bi ${cls}"><div>${n?`<span class="n">${n}.</span>`:''}${en}</div><div class="ar">${n?`<span class="n">${'١٢٣٤٥٦٧٨'[n-1]}.</span>`:''}${ar}</div></div>`;
+const refBar=(items)=>`<div class="bar dark" style="grid-template-columns:repeat(${items.length},1fr)">${items.map(x=>`<div>${K(x[0],x[1])}<div class="v">${x[2]}</div></div>`).join('')}</div>`;
+
+/* ---------- 4. Client Information Form ---------- */
+function ci(){return page(`
+ ${head('Client Information Form','<div class="ar">نموذج بيانات العميل</div>')}
+ ${refBar([['Customer ID','رقم العميل',''],['CI Reference','مرجع النموذج','CI-20261123-C0604'],['Date','التاريخ','23 Nov 2026'],['Unit','الوحدة',U.no],['Project','المشروع','Tower C']])}
+ ${BOX('A. Client Details','أ. بيانات العميل',`<div class="fl" style="grid-template-columns:repeat(3,1fr)">${F('Full Name (English)','الاسم بالإنجليزية')}${F('Full Name (Arabic)','الاسم بالعربية')}${F('Nationality','الجنسية')}${F('Identity Document Type','نوع مستند الهوية')}${F('Identity File Reference','مرجع ملف الهوية')}${F('Joint Purchaser?','هل يوجد مشترٍ مشارك؟','',R(['Yes / نعم','No / لا']))}</div>`)}
+ ${BOX('B. Contact & Correspondence','ب. بيانات التواصل والمراسلات',`<div class="fl" style="grid-template-columns:repeat(3,1fr)">${F('Mobile','رقم الهاتف')}${F('Alternate Number','رقم بديل')}${F('Email','البريد الإلكتروني')}${F('Correspondence Address','عنوان المراسلة')}${F('City / Country','المدينة / الدولة')}${F('P.O. Box','صندوق البريد')}</div>
+  <div class="fl" style="grid-template-columns:1fr 2fr">${F('Preferred Language','لغة المراسلة','',R(['English','عربي']))}${F('Preferred Contact Channel','وسيلة التواصل المفضلة','',R(['Email','Phone Call','WhatsApp','SMS']))}</div>`)}
+ ${BOX('C. Unit & Commercial Details','ج. بيانات الوحدة والتعاقد',`<div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('Unit Type','نوع الوحدة','3 BHK')}${F('Area (sq.ft)','المساحة','2,281.87')}${F('Purchase Price','سعر الشراء','AED 2,252,000')}${F('Reservation Amount','مبلغ الحجز','AED 10,000')}</div>
+  <div class="fl" style="grid-template-columns:2fr 1fr 2fr">${F('Payment Plan','خطة السداد','Special Payment Plan (7-Years) 3-BHK')}${F('Sales Agent','مندوب المبيعات')}${F('Project Handover','موعد تسليم المشروع',U.hoLong)}</div>
+  <div class="fl" style="grid-template-columns:1fr 1fr">${F('Broker Company','شركة الوساطة')}${F('Broker Name','اسم الوسيط')}</div>`)}
+ ${BOX('D. Consent & Declaration','د. الموافقة والإقرار',`
+  ${BI('I confirm that the information provided in this form is true and complete, and I undertake to notify the Developer in writing of any change to my contact details within <b>30 days</b>. Notices are subject to the notice provisions of the applicable agreement and law.','أقر بأن البيانات الواردة في هذا النموذج صحيحة وكاملة، وألتزم بإخطار المطوّر كتابيًا بأي تغيير في بيانات التواصل خلال <b>30 يومًا</b>. تخضع الإشعارات لأحكام التبليغ الواردة في الاتفاقية والقانون المعمول بهما.',1)}
+  ${BI('I consent to the Developer processing my personal data for the purposes of this transaction, contract administration, handover and regulatory compliance, and to sharing it with the escrow trustee and the competent authorities where required by law.','أوافق على معالجة المطوّر لبياناتي الشخصية لأغراض هذه الصفقة وإدارة العقد والتسليم والامتثال التنظيمي، وعلى مشاركتها مع أمين حساب الضمان والجهات المختصة متى تطلّب القانون ذلك.',2)}
+  <div style="padding:6px 9px;border-top:1px solid var(--line)"><div class="k" style="text-transform:none;letter-spacing:0"><span>Marketing Communications</span><span class="ar">الرسائل التسويقية</span></div>${R(['I consent / أوافق','I do not consent / لا أوافق'])}</div>
+  ${BI('Joint purchasers complete and sign a separate CI and KYC linked to the same transaction. Commercial details must match the approved offer. This review does not constitute compliance clearance.','يستكمل كل مشترٍ مشارك نموذجي CI وKYC ويوقّعهما مع ربطهما بنفس المعاملة. تُطابق البيانات التجارية عرض السعر المعتمد. ولا تُعد مراجعة البيانات موافقة امتثال.',0,'hl')}`,{np:1})}
+ ${BOX('E. Signatures','هـ. التوقيعات',`<div class="k" style="text-transform:none;letter-spacing:0"><span>Client</span><span class="ar">العميل</span></div><div style="height:30px;border-bottom:1px solid var(--ink)"></div><div class="k" style="text-transform:none;letter-spacing:0;margin-top:4px;color:var(--ink)"><span>Signature &amp; Date / <span class="ar" style="display:inline">التوقيع والتاريخ</span></span></div>`)}
+ `,{code:'DOC-OPS-02 · CI · Rev. 02 · CI-20261123-C0604 · Generated 23 Nov 2026'})}
+
+/* ---------- 5. Reservation Agreement ---------- */
+function reservation(){
+ const T=(n,en,ar,entext,artext)=>`<div class="bh" style="border-top:1px solid var(--line);background:#f6f5f1"><span>${n}. ${en}</span><span class="ar">${'١٢٣٤٥٦'[n-1]}. ${ar}</span></div><div class="bi" style="border-top:0">${'<div>'+entext+'</div><div class="ar">'+artext+'</div>'}</div>`;
+ return page(`<div class="res">
+ ${head('Reservation Agreement','<div class="ar">اتفاقية حجز وحدة</div>')}
+ ${refBar([['Reservation Ref.','مرجع الحجز','OPS-TWC-RF-0604-01'],['Date','التاريخ','23 Nov 2026'],['Unit','الوحدة',U.no],['Project','المشروع','Tower C']])}
+ ${BOX('Developer Details','بيانات المطوّر',`<div class="fl" style="grid-template-columns:2fr 1fr 1fr">${F('Developer','المطوّر','Sample Real Estate Development L.L.C<br><span class="ar" style="display:block;text-align:left">شركة التطوير العقاري (نموذج) ذ.م.م</span>')}${F('License','الترخيص','000000')}${F('Project Registration','تسجيل المشروع','DEMO-000')}</div><div style="text-align:center;font-weight:700;font-size:10px">operations@example.com</div>`)}
+ ${BOX('Purchaser Details','بيانات المشتري',`<div class="fl" style="grid-template-columns:repeat(3,1fr)">${F('Primary Purchaser','المشتري الأول')}${F('ID / Passport','الهوية / الجواز')}${F('Phone','الهاتف')}${F('Email','البريد الإلكتروني')}${F('Address','العنوان')}${F('City / Emirate','المدينة / الإمارة')}</div>`)}
+ ${BOX('Unit & Payment Details','بيانات الوحدة والسداد',`<div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('Unit Type','نوع الوحدة','3 BHK')}${F('Gross Area (sq.ft)','المساحة','2,281.87')}${F('View','الإطلالة','Sea View')}${F('Handover','التسليم',U.ho)}${F('Purchase Price','ثمن الوحدة','AED 2,252,000')}${F('Reservation Amount','مبلغ الحجز','AED 10,000')}${F('Down Payment Due','موعد الدفعة المقدمة','Due upon SPA signing')}${F('Payment Plan','خطة السداد','Special Payment Plan (7-Years) 3-BHK')}</div><div class="fl" style="grid-template-columns:1fr 1.5fr 1fr">${F('Escrow Trustee','أمين حساب الضمان','Sample Escrow Bank')}${F('Escrow IBAN','آيبان حساب الضمان','AE00 0000 0000 0000 0000 000')}${F('Escrow Account','رقم حساب الضمان','ESC-0000-C')}${F('Sales Agent','موظف المبيعات')}${F('Broker Name','اسم الوسيط')}${F('Broker Company','شركة الوساطة')}</div>`)}
+ <div class="box"><div class="bh"><span>Terms &amp; Conditions</span><span class="ar">الشروط والأحكام</span></div>
+ ${T(1,'Introduction','تمهيد','This is a binding preliminary reservation agreement preceding the signing of the Sale and Purchase Agreement (SPA) approved by the regulatory authority. It does not transfer ownership or any real right; it confirms the parties’ serious intent to proceed with the contract. The reservation amount evidences the Purchaser’s serious intent, forms part of the Unit price, is deducted from the Down Payment and is deposited in full into the project escrow account.','هذه الاتفاقية حجز مبدئي ملزم تمهيدًا لتوقيع اتفاقية البيع والشراء (SPA) المعتمدة لدى الجهة التنظيمية، ولا يترتب عليها نقل ملكية أو أي حق عيني، وإنما تثبت جدية الطرفين في المضي في التعاقد. ويُعد مبلغ الحجز دليلًا على جدية المشتري، وجزءًا من ثمن الوحدة، ويُخصم من الدفعة المقدمة، ويُودع كاملًا في حساب الضمان الخاص بالمشروع.')}
+ ${T(2,'Purchaser Obligations','التزامات المشتري','(a) Within seven (7) days of signing, the Purchaser shall sign the payment plan, pay the balance of the Down Payment after deducting the reservation amount, and submit all KYC documents. (b) The Purchaser shall sign the SPA within fifteen (15) days of receiving it, failing which this Agreement is deemed cancelled. (c) The Purchaser acknowledges having reviewed the approved plans and specifications and has not relied on promotional materials.','(أ) يلتزم المشتري خلال سبعة (7) أيام من التوقيع بتوقيع خطة السداد وسداد باقي الدفعة المقدمة بعد خصم مبلغ الحجز، وتقديم مستندات «اعرف عميلك» (KYC). (ب) يلتزم المشتري بتوقيع اتفاقية البيع والشراء خلال خمسة عشر (15) يومًا من استلامها، وإلا اعتُبرت هذه الاتفاقية ملغاة. (ج) يقر المشتري باطلاعه على المخططات والمواصفات المعتمدة، وبأنه لم يعتمد على أي مواد ترويجية.')}
+ ${T(3,'Developer’s Obligations','التزامات المطوّر','The Developer shall deliver the SPA for signature within fifteen (15) days of this Agreement, shall not offer the Unit to any third party while the reservation is in effect, and shall deposit all amounts received into the project escrow account stated above.','يلتزم المطوّر بتسليم اتفاقية البيع والشراء للتوقيع خلال خمسة عشر (15) يومًا من هذه الاتفاقية، وبعدم عرض الوحدة على الغير طوال سريان الحجز، وبإيداع جميع المبالغ المستلمة في حساب الضمان المذكور أعلاه.')}
+ ${T(4,'Cancellation & Non-Compliance','الإلغاء وعدم الالتزام','Failure to fulfil Clause 2(a), or to sign and return the SPA within the period under Clause 2(b), is deemed a refusal to conclude the transaction. The reservation is then cancelled without notice or judicial action, and the Developer may re-offer the Unit.','يُعد عدم الالتزام بالبند 2(أ)، أو عدم توقيع اتفاقية البيع والشراء وإعادتها خلال المهلة المحددة في البند 2(ب)، رفضًا لإتمام التعاقد، ويُلغى الحجز دون حاجة إلى إنذار أو إجراء قضائي، ويحق للمطوّر إعادة عرض الوحدة.')}
+ ${T(5,'Notices','المراسلات','Correspondence sent to the addresses stated in this Agreement (email, phone and address) is deemed valid and received.','تُعد المراسلات المرسلة إلى العناوين الواردة في هذه الاتفاقية (البريد الإلكتروني والهاتف والعنوان) صحيحة ومستلمة.')}
+ ${T(6,'Governing Law and Jurisdiction','القانون الواجب التطبيق والاختصاص القضائي','This Agreement is governed by the laws of the United Arab Emirates and the courts of Dubai have jurisdiction over any dispute.','تخضع هذه الاتفاقية لقوانين دولة الإمارات العربية المتحدة، وتختص محاكم دبي بالنظر في أي نزاع.')}
+ </div>
+ ${BOX('Signatures','التوقيعات',`<div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">${['Developer Signatory|المفوّض عن المطوّر|Signature &amp; Stamp|التوقيع والختم','Primary Purchaser|المشتري الأول|Signature &amp; Date|التوقيع والتاريخ'].map(s=>{const a=s.split('|');return `<div><div class="k" style="text-transform:none;letter-spacing:0"><span>${a[0]}</span><span class="ar">${a[1]}</span></div><div style="height:26px;border-bottom:1px solid var(--ink)"></div><div class="k" style="text-transform:none;letter-spacing:0;color:var(--ink);margin-top:3px"><span>${a[2]} / <span class="ar" style="display:inline">${a[3]}</span></span></div></div>`}).join('')}</div>`)}
+ </div>`,{code:'DOC-OPS-02 · OPS-TWC-RF-0604-01 · 23 Nov 2026'})}
+
+/* ---------- 6. KYC (3 pages) ---------- */
+function kyc(){
+ const H=head('Know Your Customer (KYC) Form','<div class="sub">Customer Due Diligence (CDD) and AML/CFT Compliance Requirements</div><div class="ar" style="color:var(--gold)">استمارة اعرف عميلك · العناية الواجبة</div>');
+ const top=`<div class="bar light" style="grid-template-columns:repeat(3,1fr)"><div>${K('Customer ID / CRM ref.','رقم العميل / مرجع النظام')}<div class="v"></div></div><div>${K('KYC ref.','مرجع النموذج')}<div class="v">KYC-20261123-C0604</div></div><div>${K('Unit / Project','الوحدة / المشروع')}<div class="v">${U.no} / Tower C</div></div></div>`;
+ const sig=`<div class="sig" style="border:0;padding:0 0 0 2px"><div class="line" style="margin-top:14px;max-width:320px">Customer signature / <span class="ar">توقيع العميل</span> <i></i></div></div>`;
+ const decl=(n,en,ar)=>BI(en,ar,n);
+ const p1=page(`<div class="kyc">${H}${top}
+  ${BOX('A. Customer Type','أ. نوع العميل',`<div class="fl" style="grid-template-columns:1fr 1fr">${F('CUSTOMER TYPE','نوع العميل','',R(['Natural Person / شخص طبيعي','Legal Person / شخص اعتباري']))}${F('PURPOSE OF TRANSACTION','الغرض من التعامل','',R(['End Use','Investment','Resale','Other']))}</div>`)}
+  ${BOX('B. Identification — Natural Person','ب. بيانات الهوية — شخص طبيعي',`<div class="fl" style="grid-template-columns:repeat(3,1fr)">${F('FULL NAME (AS PER PASSPORT)','الاسم الكامل كما بجواز السفر')}${F('NATIONALITY','الجنسية')}${F('SECOND NATIONALITY (IF ANY)','جنسية ثانية (إن وجدت)')}${F('DATE OF BIRTH','تاريخ الميلاد')}${F('PLACE / COUNTRY OF BIRTH','محل الميلاد')}${F('ROLE IN TRANSACTION','الصفة في المعاملة')}${F('PASSPORT NO.','رقم جواز السفر')}${F('PASSPORT ISSUE / EXPIRY','تاريخ الإصدار / الانتهاء')}${F('COUNTRY OF ISSUE','جهة الإصدار')}${F('EMIRATES ID NO.','رقم الهوية الإماراتية')}${F('EMIRATES ID EXPIRY','انتهاء الهوية')}${F('UAE RESIDENCY STATUS','حالة الإقامة','',R(['Resident','Non-Resident','Citizen']))}</div><div class="fl" style="grid-template-columns:2fr 1fr">${F('PERMANENT ADDRESS (COUNTRY OF RESIDENCE)','العنوان الدائم في بلد الإقامة')}${F('ADDRESS IN UAE (IF ANY)','العنوان في الإمارات')}</div>`)}
+  ${BOX('C. Identification — Legal Person & Beneficial Owner','ج. الشخص الاعتباري والمالك المستفيد',`<div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('COMPANY / ENTITY NAME','اسم الشركة أو المنشأة')}${F('TRADE LICENSE NO.','رقم الرخصة التجارية')}${F('ISSUING AUTHORITY','جهة الإصدار')}${F('COUNTRY OF INCORPORATION','بلد التأسيس')}${F('REGISTERED ADDRESS','العنوان المسجل')}${F('BUSINESS ACTIVITY','النشاط التجاري')}${F('AUTHORIZED SIGNATORY','المفوض بالتوقيع')}${F('CAPACITY','الصفة')}</div>
+   <div class="hl" style="padding:5px 7px;font-size:8.2px;font-weight:700;color:#7a5f12;display:flex;justify-content:space-between;margin:3px -9px"><span>BENEFICIAL OWNER(S) — IDENTIFY OWNERSHIP AND CONTROL; ATTACH THE FULL OWNERSHIP STRUCTURE</span><span class="ar">المالك المستفيد — تحديد الملكية والسيطرة</span></div>
+   <div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('UBO 1 — FULL NAME','الاسم الكامل')}${F('NATIONALITY','الجنسية')}${F('PASSPORT / EID NO.','رقم الجواز / الهوية')}${F('OWNERSHIP / CONTROL %','نسبة الملكية أو السيطرة')}${F('UBO 2 — FULL NAME','الاسم الكامل')}${F('NATIONALITY','الجنسية')}${F('PASSPORT / EID NO.','رقم الجواز / الهوية')}${F('OWNERSHIP / CONTROL %','نسبة الملكية أو السيطرة')}</div>
+   <div class="fl" style="grid-template-columns:1fr 1fr">${F('OTHER CONTROL / BASIS OF IDENTIFICATION','السيطرة بوسائل أخرى / أساس التحديد')}${F('ADDITIONAL UBO / ANNEX REFERENCE','مرجع ملحق الملاك المستفيدين الإضافيين')}${F('LICENCE EXPIRY','انتهاء الرخصة')}${F('SIGNATORY AUTHORITY / DOCUMENT REF.','مستند تفويض الموقّع ومرجعه')}</div>`)}
+  <div class="small">Complete B for individuals; C for entities and disclosed beneficial owners. Each joint purchaser completes a separate KYC. Contact details are held in the linked CI.</div>
+  ${BOX('Supporting documents attached','المستندات المرفقة',R(['Passport / جواز','EID / هوية','Address proof / إثبات عنوان','Licence / رخصة','Ownership chart / هيكل ملكية','Authority / تفويض']))}
+  ${BOX('G. Customer Declarations & Consent','ز. إقرارات العميل والموافقة',decl(1,'I confirm that all information and documents provided in this form are true, complete and accurate as at the date of signing, and that I am acting on my own behalf and for my own benefit unless disclosed otherwise in the Beneficial Owner section.','أقر بأن جميع البيانات والمستندات الواردة في هذا النموذج صحيحة وكاملة ودقيقة في تاريخ التوقيع، وبأنني أتصرف لحسابي الشخصي ولمصلحتي الخاصة، ما لم أفصح عن خلاف ذلك في قسم المالك المستفيد.'),{np:1})}
+  ${sig}</div>`,{code:'KYC · 1 / 3 · Rev. 02 · Customer ID: ................',pg:'1 / 3'});
+ const p2=page(`<div class="kyc">${H}${top}
+  ${BOX('D. Financial Profile & Source of Funds','د. الملف المالي ومصدر الأموال',`<div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('EMPLOYMENT STATUS','الحالة الوظيفية','',R(['Employed','Self-Employed','Business Owner','Retired']))}${F('OCCUPATION / JOB TITLE','المهنة / المسمى الوظيفي')}${F('EMPLOYER / COMPANY NAME','جهة العمل')}${F('ANNUAL INCOME (AED) — IF REQUIRED','الدخل السنوي — عند الطلب','',R(['<250K','250K–1M','1M–5M','>5M']))}</div>
+   <div class="fl" style="grid-template-columns:1fr 1fr">${F('SOURCE OF WEALTH (OVERALL)','مصدر الثروة','',R(['Salary / Employment','Business Profits','Investments','Inheritance / Gift','Sale of Property','Other']))}${F('SOURCE OF FUNDS FOR THIS PURCHASE','مصدر أموال هذه الصفقة','',R(['Salary / Savings','Mortgage / Bank Finance','Sale of Asset','Business Income','Inheritance / Gift / Loan','Other']))}</div>
+   <div class="fl" style="grid-template-columns:repeat(4,1fr)">${F('BANK NAME (IF APPLICABLE)','اسم البنك')}${F('ACCOUNT HOLDER (IF APPLICABLE)','اسم صاحب الحساب')}${F('PAYMENT COUNTRY','بلد التحويل')}${F('PAYMENT METHOD','وسيلة الدفع','',R(['Bank Transfer','Cheque','Card','Mortgage']))}</div>
+   <div class="fl hl" style="grid-template-columns:1fr 1fr 1fr;margin:0 -9px;padding:0 9px">${F('TRANSACTION VALUE (AED)','قيمة الصفقة','AED 2,252,000')}${F('RESERVATION AMOUNT','مبلغ الحجز','AED 10,000')}${F('WILL ANY PAYMENT BE MADE BY A THIRD PARTY?','هل سيسدد طرف ثالث أي دفعة؟','',R(['No','Yes → separate declaration required']))}</div>`)}
+  <div class="terms">All payments must be made from an account held in the Purchaser's own name into the project escrow account. Cash payments are not accepted. Third-party payments require a separate signed Third-Party Payment Declaration and prior written approval.<div class="ar" style="margin-top:3px">تُسدَّد جميع المبالغ من حساب باسم المشتري نفسه إلى حساب الضمان الخاص بالمشروع. لا تُقبل المدفوعات النقدية، ويُشترط لسداد أي طرف ثالث إقرار منفصل موقّع وموافقة خطية مسبقة.</div></div>
+  ${BOX('E. Politically Exposed Person (PEP) Declaration','هـ. إقرار الشخص السياسي الممثّل للمخاطر',`<div class="fl" style="grid-template-columns:1fr 1fr">${F('ARE YOU CURRENTLY, OR HAVE YOU EVER BEEN, ENTRUSTED WITH A PROMINENT PUBLIC FUNCTION?','هل تشغل حاليًا أو سبق أن شغلت منصبًا عامًا بارزًا؟','',R(['No / لا','Yes — Domestic','Yes — Foreign','Yes — Int’l Organisation']))}${F('IF YES — POSITION, ORGANISATION, COUNTRY, START / END DATES','إن نعم — المنصب والجهة والدولة وتاريخ البداية والنهاية')}${F('IS ANY IMMEDIATE FAMILY MEMBER OR CLOSE ASSOCIATE A PEP?','هل أحد أفراد أسرتك أو المقربين منك شخص سياسي ممثل للمخاطر؟','',R(['No / لا','Yes / نعم']))}${F('IF YES — NAME, RELATIONSHIP, POSITION, COUNTRY AND DATES','إن نعم — الاسم والعلاقة والمنصب والدولة والتواريخ')}${F('EXPLAIN FUNDS FOR THIS PURCHASE / SUPPORTING EVIDENCE REFERENCE','شرح مصدر أموال هذه الصفقة / مرجع المستند الداعم')}${F('THIRD-PARTY PAYER NAME, RELATIONSHIP AND DECLARATION REF. (IF YES)','اسم الطرف الثالث وعلاقته ومرجع إقراره')}</div>`)}
+  ${BOX('F. Sanctions & Criminal Record Declaration','و. إقرار العقوبات والسجل الجنائي',`<div class="fl" style="grid-template-columns:1fr 1fr">${F('ARE YOU, ANY JOINT PURCHASER, OR ANY BENEFICIAL OWNER LISTED ON THE UAE LOCAL TERRORIST LIST, THE UN CONSOLIDATED LIST, OR ANY OTHER SANCTIONS LIST?','هل أنت أو أي مشترٍ مشارك أو مالك مستفيد مدرج في قوائم الإرهاب المحلية أو قوائم الأمم المتحدة أو أي قوائم عقوبات أخرى؟','',R(['No / لا','Yes / نعم']))}${F('HAVE YOU EVER BEEN CONVICTED OF, OR ARE YOU UNDER INVESTIGATION FOR, ANY FINANCIAL CRIME, MONEY LAUNDERING OR TERRORISM FINANCING OFFENCE?','هل سبق أن أُدنت أو تخضع حاليًا للتحقيق في أي جريمة مالية أو غسل أموال أو تمويل إرهاب؟','',R(['No / لا','Yes — details attached']))}</div>`)}
+  <div class="small">Customer declarations do not replace independent screening. Internal screening results and approval are recorded separately and are not included in the customer copy.</div>
+  ${BOX('G. Customer Declarations & Consent','ز. إقرارات العميل والموافقة',decl(2,'I confirm that the funds used in this transaction are derived from lawful sources consistent with the source of funds declared in this form, are not the proceeds of any crime, and are not intended for money laundering, terrorist or proliferation financing, or the evasion of any applicable sanctions.','أقر بأن الأموال المستخدمة في هذه الصفقة متأتية من مصادر مشروعة تتفق مع مصدر الأموال المفصح عنه في هذا النموذج، وليست متحصلات جريمة، ولا يُقصد بها غسل الأموال أو تمويل الإرهاب أو انتشار التسلح أو التهرب من أي عقوبات معمول بها.'),{np:1})}
+  ${sig}</div>`,{code:'KYC · 2 / 3 · Rev. 02 · Customer ID: ................',pg:'2 / 3'});
+ const p3=page(`<div class="kyc">${H}
+  ${BOX('G. Declarations — Continued','ز. الإقرارات — تابع',
+   decl(3,'I undertake to notify the Developer in writing promptly, and in any event within thirty (30) days, of any change to the information provided, including any change in nationality, residency, beneficial ownership or PEP status, or any designation on a sanctions list, and to provide updated documents upon request.','ألتزم بإخطار المطوّر كتابيًا فورًا، وفي جميع الأحوال خلال ثلاثين (30) يومًا، بأي تغيير يطرأ على البيانات المقدمة، بما في ذلك تغيّر الجنسية أو الإقامة أو الملكية المستفيدة أو صفة الشخص السياسي ممثل المخاطر أو الإدراج على أي قائمة عقوبات، وبتقديم المستندات المحدّثة عند الطلب.')+
+   decl(4,'I agree that the Developer will verify my identity and screen me, any joint purchaser and any beneficial owner against sanctions lists, PEP databases and adverse media at onboarding and throughout the relationship, and may obtain information from third parties for this purpose.','أوافق على قيام المطوّر بالتحقق من هويتي وفحص بياناتي وبيانات أي مشترٍ مشارك أو مالك مستفيد مقابل قوائم العقوبات وقواعد بيانات الأشخاص السياسيين ممثلي المخاطر والأخبار السلبية، عند بدء التعامل وطوال مدته، وعلى حصوله على معلومات من أطراف ثالثة لهذا الغرض.')+
+   decl(5,'I acknowledge that the Developer must, under the UAE laws on combating money laundering, terrorist financing and proliferation financing (the “AML Laws”), collect, verify, process and retain my data and documents for at least five (5) years from the end of the relationship or completion of the transaction, and may disclose them to the competent authorities when required, without prior notice to me.','أقر بأن المطوّر ملزم، بموجب تشريعات الدولة لمواجهة غسل الأموال وتمويل الإرهاب وانتشار التسلح («تشريعات مكافحة غسل الأموال»)، بجمع بياناتي ومستنداتي والتحقق منها ومعالجتها والاحتفاظ بها مدة لا تقل عن خمس (5) سنوات من انتهاء علاقة العمل أو إتمام المعاملة، وبجواز الإفصاح عنها للجهات المختصة عند الطلب دون إخطار مسبق لي.')+
+   decl(6,'I acknowledge that the Developer may decline, suspend or terminate the transaction where due diligence cannot be completed or where it suspects that the transaction or funds are linked to a crime, that it is obliged to report suspicious transactions to the UAE Financial Intelligence Unit, and that it is prohibited from informing me of any such report.','أقر بأنه يحق للمطوّر رفض المعاملة أو تعليقها أو إنهاؤها في حال تعذّر استكمال إجراءات العناية الواجبة أو الاشتباه في ارتباط المعاملة أو الأموال بجريمة، وبأنه ملزم بالإبلاغ عن المعاملات المشبوهة لوحدة المعلومات المالية بالدولة، وبأنه محظور عليه إبلاغي بذلك.')+
+   decl(7,'I acknowledge that providing false, misleading or incomplete information may constitute an offence under the AML Laws, and may entitle the Developer to cancel the reservation and deal with the amounts paid in accordance with the SPA and the applicable regulations.','أقر بأن تقديم معلومات كاذبة أو مضللة أو ناقصة قد يشكل جريمة بموجب تشريعات مكافحة غسل الأموال، ويخوّل المطوّر إلغاء الحجز والتصرف في المبالغ المسددة وفقًا لاتفاقية البيع والشراء والأنظمة المعمول بها.'),{np:1})}
+  <div class="terms">This form is completed in accordance with the UAE AML/CFT framework applicable to Designated Non-Financial Businesses and Professions (DNFBPs), including the applicable federal decree-law, its executive regulation and the beneficial-owner rules.<div class="ar" style="margin-top:3px">يُستوفى هذا النموذج وفقًا لإطار مكافحة غسل الأموال وتمويل الإرهاب المطبق على الأعمال والمهن غير المالية المحددة، بما في ذلك المرسوم بقانون الاتحادي المعمول به ولائحته التنفيذية وقواعد المالك المستفيد.</div></div>
+  ${BOX('H. Signature','ح. التوقيع',`<div class="fl" style="grid-template-columns:1fr 1fr">${F('PURCHASER / AUTHORISED SIGNATORY','المشتري / المفوض بالتوقيع')}${F('CAPACITY / AUTHORITY REFERENCE','الصفة / مرجع التفويض')}</div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:6px"><div class="hl" style="padding:7px"><b style="font-size:9px;color:#7a5f12">I SIGN ALL THREE PAGES AND LINKED SIGNED ANNEXES.</b><div class="ar" style="font-weight:700;font-size:10px;color:#7a5f12">أوقّع على الصفحات الثلاث والملاحق الموقّعة المرتبطة بها.</div><div style="height:24px;border-bottom:1px solid var(--ink)"></div><div class="k" style="margin-top:3px;text-transform:none;letter-spacing:0"><span>Signature / <span class="ar" style="display:inline">التوقيع</span></span></div></div>
+   <div style="padding:7px"><div class="k" style="text-transform:none;letter-spacing:0"><span>DATE / <span class="ar" style="display:inline">التاريخ</span></span></div><div style="height:22px;border-bottom:1px solid var(--ink)"></div><div class="k" style="margin-top:8px;text-transform:none;letter-spacing:0"><span>Place of signing / <span class="ar" style="display:inline">مكان التوقيع</span></span></div><div style="height:18px;border-bottom:1px solid var(--ink)"></div></div></div>`)}
+  </div>`,{code:'KYC · 3 / 3 · Rev. 02 · Customer ID: ................',pg:'3 / 3'});
+ return p1+p2+p3;
+}
+
+const DOCS=[['quotation','Sales Quotation',quotation],['offer','Sales Offer',offer],['plan','Payment Plan',plan],['reservation','Reservation Agreement',reservation],['ci','Client Information',ci],['kyc','KYC Form',kyc]];
+const desk=document.getElementById('desk');
+desk.innerHTML=DOCS.map(d=>`<div class="doc" id="d-${d[0]}">${d[2]()}</div>`).join('');
+document.getElementById('tabs').innerHTML=DOCS.map(d=>`<button class="tab" data-d="${d[0]}" type="button">${d[1]}</button>`).join('');
+let cur='offer';
+function show(id){cur=id;document.querySelectorAll('.doc').forEach(e=>e.classList.toggle('on',e.id==='d-'+id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.d===id));history.replaceState(null,'','#'+id);fit()}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.d)});
+/* scale A4 pages to small screens */
+function fit(){const w=window.innerWidth,pw=210*3.78;const s=Math.min(1,(w-16)/pw);document.querySelectorAll('.doc.on .page').forEach(p=>{p.style.transform=s<1?`scale(${s})`:'';p.style.transformOrigin='top center';p.style.marginBottom=s<1?`${-(1-s)*p.offsetHeight}px`:''})}
+addEventListener('resize',fit);
+const h=location.hash.slice(1);show(DOCS.some(d=>d[0]===h)?h:'offer');
+/* PDF: pre-rendered files */
+let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
+document.getElementById('pdf').addEventListener('click',async()=>{const name=`docs/${cur}.pdf`,file=`Sample_${DOCS.find(d=>d[0]===cur)[1].replace(/ /g,'_')}_C0604.pdf`;
+ try{if(dl){const r=await fetch(name);await dl.save({filename:file,data:await r.blob()});return}}catch(_){}
+ const a=document.createElement('a');a.href=name;a.download=file;document.body.appendChild(a);a.click();a.remove()});
+</script>
+</body>
+</html>
